@@ -61,8 +61,13 @@
   html, body { margin: 0; padding: 0; overflow-x: clip; }
   :root {
     /* 아래쪽 탭 바·안전 영역만큼 빼고, 보이는 높이 안에서만 화면을 짠다 (가로 잘림 방지) */
+    --safe-bottom: 0px;
     --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-    --view-h: calc(100dvh - var(--safe-bottom));
+    --app-h: 100vh;
+    --app-w: 100vw;
+    /* 화면 높이(px)는 JS syncViewportVars()가 --app-h/--app-w 로 넣는다. 구형 TV 브라우저에서 무효인 단위에 의존하지 않는다 */
+    --view-h: calc(100vh - var(--safe-bottom));
+    --view-h: calc(var(--app-h, 100vh) - var(--safe-bottom));
     --logo-size: clamp(2.2rem, 10vw, 4rem);
     --pad-h: 7.9rem;
     --pad-big-w: 7.2rem; --pad-big-h: 4.1rem; --pad-big-font: 2.4rem;
@@ -74,23 +79,23 @@
   }
   /* 가로(높이가 짧을 때)·강제 가로: 위아래 장식을 줄여 보드가 화면 안에 다 들어오게 */
   body.compact {
-    --logo-size: min(3.4rem, 14dvh);
-    --pad-big-w: 6.2rem; --pad-big-h: min(3.6rem, 15dvh); --pad-big-font: 2rem;
-    --pad-small-w: 4.7rem; --pad-small-h: min(2.3rem, 10dvh); --pad-small-font: .95rem;
+    --logo-size: min(3.4rem, calc(var(--app-h) * 0.14));
+    --pad-big-w: 6.2rem; --pad-big-h: min(3.6rem, calc(var(--app-h) * 0.15)); --pad-big-font: 2rem;
+    --pad-small-w: 4.7rem; --pad-small-h: min(2.3rem, calc(var(--app-h) * 0.1)); --pad-small-font: .95rem;
     --pad-small-bottom: calc(var(--pad-big-h) + .55rem);
     --pad-h: calc(var(--pad-big-h) + var(--pad-small-h) + .95rem);
     --pad-soft-left: 5.3rem; --pad-hard-right: 5.3rem;
-    --side-w: 8.6rem; --hold-h: min(34px, 9dvh); --next-h: min(72px, 16dvh);
+    --side-w: 8.6rem; --hold-h: min(34px, calc(var(--app-h) * 0.09)); --next-h: min(72px, calc(var(--app-h) * 0.16));
     --game-top-btn-h: 2.2rem; --player-name: .9rem;
-    --duo-btn-h: min(3rem, 14dvh);
+    --duo-btn-h: min(3rem, calc(var(--app-h) * 0.14));
   }
   /* 강제 가로에서는 돌린 화면의 높이가 실제 화면 너비라 단위를 바꿔 쓴다 */
   body.forced-landscape {
-    --logo-size: min(3.4rem, 14dvw);
-    --pad-big-h: min(3.6rem, 15dvw);
-    --pad-small-h: min(2.3rem, 10dvw);
-    --hold-h: min(34px, 9dvw); --next-h: min(72px, 16dvw);
-    --duo-btn-h: min(3rem, 14dvw);
+    --logo-size: min(3.4rem, calc(var(--app-w) * 0.14));
+    --pad-big-h: min(3.6rem, calc(var(--app-w) * 0.15));
+    --pad-small-h: min(2.3rem, calc(var(--app-w) * 0.1));
+    --hold-h: min(34px, calc(var(--app-w) * 0.09)); --next-h: min(72px, calc(var(--app-w) * 0.16));
+    --duo-btn-h: min(3rem, calc(var(--app-w) * 0.14));
   }
   body {
     position: relative;
@@ -114,7 +119,7 @@
   #fireflies { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   body.forced-landscape #frame {
     position: fixed; top: calc(var(--view-h) / 2); left: 50%;
-    width: var(--view-h); height: 100dvw; min-height: 0;
+    width: var(--view-h); height: var(--app-w); min-height: 0;
     transform: translate(-50%, -50%) rotate(90deg);
     overflow: auto;
   }
@@ -486,7 +491,7 @@
   #screen-game[data-players="5"] .game-main { gap: .25rem; padding: .12rem .2rem; }
   .duo-pads.trio-pads { gap: .4rem; padding: 0 .4rem .35rem; }
   .duo-pads.trio-pads .duo-pad { gap: .3rem; }
-  .duo-pads.trio-pads .duo-pad button { min-height: min(3.1rem, 12dvh); font-size: 1.1rem; border-radius: 13px; }
+  .duo-pads.trio-pads .duo-pad button { min-height: min(3.1rem, calc(var(--app-h) * 0.12)); font-size: 1.1rem; border-radius: 13px; }
   #screen-game[data-players="5"] .duo-pads.trio-pads .duo-pad { gap: .22rem; }
   #screen-game[data-players="5"] .duo-pads.trio-pads .duo-pad button { font-size: .95rem; border-radius: 11px; }
   #touchArea.pads-hidden { display: none; }
@@ -570,7 +575,7 @@
     min-height: 4.3rem !important; font-size: 1.55rem !important; border-radius: 18px;
   }
   body.phone-game.compact .duo-pads .duo-pad.is-me button {
-    min-height: min(3.4rem, 15dvh) !important; font-size: 1.3rem !important;
+    min-height: min(3.4rem, calc(var(--app-h) * 0.15)) !important; font-size: 1.3rem !important;
   }
   /* 여럿이 하기에서도 내 옆 정보(홀드·다음·점수)는 얇은 띠로 그대로 보인다 */
   body.phone-game #screen-game[data-mode="trio"] .player-col.is-me .side-panel { display: flex; width: 2.95rem; }
@@ -622,7 +627,7 @@
   /* 강제 가로에서는 카운트다운·결과·색종이도 같이 돌아가야 잘리지 않는다 */
   body.forced-landscape .overlay, body.forced-landscape #confetti {
     inset: auto; top: calc(var(--view-h) / 2); left: 50%;
-    width: var(--view-h); height: 100dvw;
+    width: var(--view-h); height: var(--app-w);
     transform: translate(-50%, -50%) rotate(90deg);
   }
   .count-num { font-size: clamp(5rem, 22vw, 10rem); font-weight: 900; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.5), 0 0 44px rgba(34,211,238,.8); }
@@ -781,7 +786,7 @@
   #resultOverlay { background: radial-gradient(ellipse 85% 70% at 50% 42%, rgba(24,48,88,.30), rgba(6,16,38,.72)); }
   .result-card {
     display: flex; flex-direction: column; align-items: center; gap: .85rem;
-    max-width: min(94vw, 36rem); max-height: 96dvh; overflow: hidden;
+    max-width: min(94vw, 36rem); max-height: calc(var(--app-h) * 0.96); overflow: hidden;
     padding: 1.5rem 2.2rem 1.7rem; border-radius: 30px; text-align: center;
     background: linear-gradient(165deg, rgba(84,130,196,.72), rgba(24,48,92,.82) 55%, rgba(14,32,66,.88));
     border: 1px solid rgba(253,224,71,.55);
@@ -946,7 +951,7 @@
     .sub-row button { flex: 1 1 0; min-width: 0; padding: .58rem .1rem; font-size: .9rem; }
   }
   /* 가로 폰 첫 화면: 위아래를 줄여 메뉴가 잘리지 않게 */
-  body.compact { --logo-size: min(3.2rem, 13.5dvh, 7.2vw); }
+  body.compact { --logo-size: min(3.2rem, calc(var(--app-h) * 0.135), 7.2vw); }
   body.compact .wrap { padding: .45rem .9rem 1.2rem; }
   body.compact .topbar { flex-wrap: nowrap; }
   body.compact .sound-toggles { flex-wrap: nowrap; }
@@ -958,7 +963,7 @@
   body.compact .multi-card { padding: .45rem .75rem .55rem; }
   body.compact .sub-row { margin-top: .45rem; }
   body.compact .sub-row button { padding: .38rem .3rem; }
-  body.forced-landscape { --logo-size: min(3.2rem, 13.5dvw); }
+  body.forced-landscape { --logo-size: min(3.2rem, calc(var(--app-w) * 0.135)); }
 
   /* 핸드폰 게임: 내 보드는 크게 왼쪽, 상대 보드는 오른쪽에 작게 세로로 쌓인다 */
   body.phone-game #screen-game .game-main {
@@ -971,14 +976,14 @@
   body.phone-game #screen-game[data-players="3"] { --opp-w: clamp(4.7rem, 21.5vw, 6.1rem); --opp-rows: 2; }
   body.phone-game #screen-game[data-players="4"] { --opp-w: clamp(4.3rem, 19.5vw, 5.5rem); --opp-rows: 3; }
   body.phone-game #screen-game[data-players="5"] { --opp-w: clamp(4.05rem, 18.5vw, 5.1rem); --opp-rows: 4; }
-  body.phone-game.compact #screen-game[data-players="2"] { --opp-w: clamp(4.9rem, 31dvh, 7.2rem); }
+  body.phone-game.compact #screen-game[data-players="2"] { --opp-w: clamp(4.9rem, calc(var(--app-h) * 0.31), 7.2rem); }
   body.phone-game.compact #screen-game[data-players="3"],
   body.phone-game.compact #screen-game[data-players="4"],
-  body.phone-game.compact #screen-game[data-players="5"] { --opp-w: clamp(4.1rem, 25dvh, 5.8rem); }
-  body.phone-game.forced-landscape #screen-game[data-players="2"] { --opp-w: clamp(4.9rem, 31dvw, 7.2rem); }
+  body.phone-game.compact #screen-game[data-players="5"] { --opp-w: clamp(4.1rem, calc(var(--app-h) * 0.25), 5.8rem); }
+  body.phone-game.forced-landscape #screen-game[data-players="2"] { --opp-w: clamp(4.9rem, calc(var(--app-w) * 0.31), 7.2rem); }
   body.phone-game.forced-landscape #screen-game[data-players="3"],
   body.phone-game.forced-landscape #screen-game[data-players="4"],
-  body.phone-game.forced-landscape #screen-game[data-players="5"] { --opp-w: clamp(4.1rem, 25dvw, 5.8rem); }
+  body.phone-game.forced-landscape #screen-game[data-players="5"] { --opp-w: clamp(4.1rem, calc(var(--app-w) * 0.25), 5.8rem); }
   body.phone-game #screen-game .player-col.is-me { grid-column: 1; grid-row: 1 / -1; min-width: 0; min-height: 0; }
   body.phone-game #screen-game .player-col.is-other {
     display: flex !important; grid-column: 2; min-width: 0; min-height: 0;
@@ -1003,12 +1008,12 @@
   body.forced-landscape #fireflies, body.forced-landscape .danger-edge,
   body.forced-landscape #comboFlash {
     inset: auto; top: calc(var(--view-h) / 2); left: 50%;
-    width: var(--view-h); height: 100dvw;
+    width: var(--view-h); height: var(--app-w);
     transform: translate(-50%, -50%) rotate(90deg);
   }
   body.forced-landscape .bg-wrap { transition: none; }
   /* 가로 폰 첫 화면이 높이 안에 다 들어가게 위아래를 더 줄인다 */
-  body.compact { --logo-size: min(2.6rem, 11.5dvh, 7.2vw); }
+  body.compact { --logo-size: min(2.6rem, calc(var(--app-h) * 0.115), 7.2vw); }
   body.compact .wrap { padding-top: .35rem; }
   body.compact h1.logo { margin-top: .15rem; }
   body.compact .rotate-btn { margin-top: .3rem; padding: .3rem 1.15rem; font-size: .95rem; }
@@ -1019,7 +1024,7 @@
   body.compact .multi-start { min-height: 2rem; }
   body.compact .sub-row { margin-top: .4rem; }
   body.compact .sub-row button { padding: .3rem .3rem; }
-  body.forced-landscape { --logo-size: min(2.6rem, 11.5dvw); }
+  body.forced-landscape { --logo-size: min(2.6rem, calc(var(--app-w) * 0.115)); }
   body.forced-landscape .sound-toggles { flex: none; }
   body.forced-landscape .sound-toggles button { flex: none; font-size: .85rem; padding: .32rem .7rem; }
   body.forced-landscape .menu .big, body.forced-landscape .multi-card .big { font-size: 1.18rem; }
@@ -1047,7 +1052,7 @@
   body.in-game #walkers { z-index: 0; }
   body.forced-landscape #walkers {
     inset: auto; top: calc(var(--view-h) / 2); left: 50%;
-    width: var(--view-h); height: 100dvw;
+    width: var(--view-h); height: var(--app-w);
     transform: translate(-50%, -50%) rotate(90deg);
   }
   #screen-home { display: flex; flex-direction: column; min-height: var(--view-h); padding-bottom: .35rem; }
@@ -1055,7 +1060,7 @@
   .walker-lane { flex: 1 1 auto; min-height: 78px; }
   body.compact .walker-lane { min-height: 54px; }
   /* 가로 폰 홈: 메뉴를 조금 더 줄여 아래 땅이 남고, 한 화면에 다 들어가게 */
-  body.compact { --logo-size: min(2.35rem, 10.5dvh, 7.2vw); }
+  body.compact { --logo-size: min(2.35rem, calc(var(--app-h) * 0.105), 7.2vw); }
   body.compact .wrap { padding-top: .3rem; }
   body.compact .sound-toggles button { min-height: 1.95rem; padding: .26rem .65rem; }
   body.compact .rotate-btn { margin-top: .26rem; padding: .26rem 1.1rem; font-size: .92rem; }
@@ -1065,7 +1070,7 @@
   body.compact .multi-row { margin-top: .26rem; }
   body.compact .sub-row { margin-top: .36rem; }
   body.compact .sub-row button { padding: .28rem .3rem; }
-  body.forced-landscape { --logo-size: min(2.35rem, 10.5dvw); }
+  body.forced-landscape { --logo-size: min(2.35rem, calc(var(--app-w) * 0.105)); }
   /* 세로 폰 홈: 메뉴를 조금 줄여 아래 땅을 넓힌다 (걷는 몸 전체가 버튼 아래에서만 지나가게) */
   @media (max-width: 640px) {
     .subtitle { margin-top: .4rem; padding: .38rem .75rem; }
@@ -1175,7 +1180,7 @@
   /* 기기가 아직 세로일 때(가로 고정 실패) — 화면을 90도 돌려 가로 게임패드로 보여 준다 */
   body.pad-rot90 #screen-remote {
     position: fixed !important; left: 50%; top: 50%;
-    width: 100dvh; height: 100dvw;
+    width: var(--app-h); height: var(--app-w);
     transform: translate(-50%, -50%) rotate(90deg);
     transform-origin: center center; z-index: 30;
   }
@@ -1391,15 +1396,27 @@
   /* ---------- 4) 방 참가 화면: 1탭 초간편 ---------- */
   .join-lead { margin: .1rem 0 .3rem; text-align: center; font-size: 1rem; color: #fde68a; line-height: 1.45; }
   .join-lead b { color: #fff; }
-  .join-code-box { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+  .join-code-box { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: nowrap; }
   .join-code-big {
-    font-size: 3.1rem; letter-spacing: .22em; color: #fff; padding: .05em .2em .05em .4em; border-radius: 18px;
+    font-size: clamp(2rem, 11vw, 3.1rem); letter-spacing: .22em; color: #fff; padding: .05em .2em .05em .4em; border-radius: 18px;
     background: linear-gradient(180deg, rgba(12,74,110,.65), rgba(8,30,66,.8)); border: 2px solid rgba(125,211,252,.65);
+    white-space: nowrap; min-width: 0;
   }
   .join-code-edit {
+    flex: none; white-space: nowrap;
     border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(34,66,110,.75);
-    color: #e0f2fe; font-weight: 800; font-size: .9rem; padding: .45rem .8rem; min-height: 2.4rem;
+    color: #e0f2fe; font-weight: 800; font-size: .9rem; padding: .45rem .78rem; min-height: 2.4rem;
   }
+  /* v3.1: 연결 진단 배지 한 줄 (TV·폰 공통) */
+  .join-diag { margin: .25rem 0 0; min-height: 1.05em; font-size: .74rem; font-weight: 800; line-height: 1.4; color: #93c5fd; text-align: center; word-break: keep-all; }
+  .join-diag.warn { color: #fcd34d; }
+  .join-diag.err { color: #fca5a5; }
+  .v3-diag { width: 100%; text-align: center; font-size: clamp(.72rem, 1.05vw, .95rem); font-weight: 800; color: #bae6fd; opacity: .95; padding: .2rem .6rem 0; line-height: 1.35; }
+  .v3-diag.warn { color: #fde68a; }
+  .v3-diag.err { color: #fca5a5; }
+  .v3-pw-diag { margin: 0; font-size: .74rem; font-weight: 800; color: #93c5fd; text-align: center; line-height: 1.35; word-break: keep-all; }
+  .v3-pw-diag.warn { color: #fcd34d; }
+  .v3-pw-diag.err { color: #fca5a5; }
   .join-row { display: flex; flex-direction: column; gap: .2rem; }
   .join-go { padding: 1.05rem 1rem; font-size: 1.45rem; border-radius: 18px;
     background: linear-gradient(90deg,#10b981,#06b6d4 55%,#2563eb);
@@ -1741,6 +1758,43 @@
   body.v3-tv-game #screen-game[data-v3fit="strip"] .side-panel .combo-bar { margin-top: 1px; height: .3rem; }
   body.v3-tv-game #screen-game[data-players="5"] .player-name { font-size: .68rem; padding: 1px 7px; }
 
+  /* ---------- v3.1: 폰↔폰 대전 참가자 폰 — 내 보드 + 상대 보드 + 엄지 끝 버튼 한 화면 ---------- */
+  .pad-body { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+  .pad-boards { display: none; min-height: 0; min-width: 0; box-sizing: border-box; }
+  body.pad-boards-on .pad-boards { display: flex; }
+  .pb-me { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .pb-opps { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 0; }
+  .pb-opp { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 0; }
+  .pb-tag { font-size: .66rem; font-weight: 900; color: #fde047; line-height: 1.15; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .pb-opp .pb-tag { color: #a5f3fc; font-size: .6rem; }
+  .pb-canvas { display: block; border-radius: 7px; background: rgba(6,18,42,.66); box-shadow: 0 0 0 1px rgba(255,255,255,.24), 0 4px 12px rgba(2,10,28,.45); }
+  /* 세로(또는 pad-portrait): 위=보드, 아래=버튼(고정 높이) */
+  body.pad-boards-on:not(.pad-landscape) .pad-boards { flex: 1 1 0; padding: 4px 8px 2px; flex-direction: row; gap: 6px; }
+  body.pad-boards-on:not(.pad-landscape) .pad-body > .v3-pad-zone { flex: 0 0 calc(var(--app-h) * 0.45); min-height: 230px; }
+  /* 가로(또는 화면 90도 회전 pad-rot90): 왼쪽=보드, 오른쪽=버튼 */
+  body.pad-boards-on.pad-landscape .pad-body { flex-direction: row; }
+  body.pad-boards-on.pad-landscape .pad-boards { flex: 0 0 31%; padding: 3px 3px 3px 6px; flex-direction: row; gap: 4px; }
+  body.pad-boards-on.pad-landscape .pad-body > .v3-pad-zone { flex: 1 1 0; }
+  body.pad-boards-on.pad-landscape .pb-tag { font-size: .56rem; }
+  body.pad-boards-on.pad-landscape .pb-opp .pb-tag { font-size: .52rem; }
+  body.pad-boards-on.pad-landscape .pad-zone .v3-pad-upper { flex-basis: 30%; }
+  /* 세로 참가자 화면: 상단 바가 한 줄에 다 들어오게 (점수는 내 보드 라벨에 표시) */
+  body.pad-boards-on:not(.pad-landscape) .pad-top { gap: .25rem; padding: .2rem .3rem; }
+  body.pad-boards-on:not(.pad-landscape) .pad-top button { padding: .14rem .4rem; font-size: .78rem; min-height: 1.7rem; }
+  body.pad-boards-on:not(.pad-landscape) .pad-id { font-size: .84rem; }
+  body.pad-boards-on:not(.pad-landscape) .pad-id .conn-badge { display: none; }
+  body.pad-boards-on:not(.pad-landscape) .pad-stats { display: none; }
+  /* ---------- v3.1: 1~2인 넓은 사이드 패널 — 소파에서 잘 보이게 화면 높이에 비례해 크게, 짧은 화면에선 자동 축소 ---------- */
+  body.v3-tv-game #screen-game .side-panel.big-panel { gap: clamp(3px, calc(var(--app-h) * 0.008), 11px); }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mini-box { padding: clamp(3px, calc(var(--app-h) * 0.0065), 9px) clamp(4px, calc(var(--app-h) * 0.008), 11px); }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mini-box .label { font-size: clamp(.62rem, calc(var(--app-h) * 0.019), 1.28rem); letter-spacing: .08em; }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mini-box .value { font-size: clamp(1rem, calc(var(--app-h) * 0.04), 2.7rem); line-height: 1.12; }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mini-box canvas.hold-canvas { height: clamp(30px, calc(var(--app-h) * 0.088), 96px); }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mini-box canvas.next-canvas { height: clamp(60px, calc(var(--app-h) * 0.235), 256px); max-height: none; }
+  body.v3-tv-game #screen-game .side-panel.big-panel .mission-value { font-size: clamp(.6rem, calc(var(--app-h) * 0.018), 1.2rem) !important; line-height: 1.35; }
+  body.v3-tv-game #screen-game .side-panel.big-panel .fever-bar,
+  body.v3-tv-game #screen-game .side-panel.big-panel .combo-bar { height: clamp(4px, calc(var(--app-h) * 0.009), 10px); margin-top: clamp(2px, calc(var(--app-h) * 0.004), 5px); }
+
 </style>
 </head>
 <body>
@@ -1778,6 +1832,7 @@
           <p class="v3-hint" id="tvRoomHint">폰으로 QR을 찍으면 바로 연결돼요 · 먼저 들어온 폰이 방장(1P)이에요</p>
         </div>
       </div>
+      <div class="v3-diag" id="tvDiagBadge" aria-live="off"></div>
       <footer class="v3-tv-foot">
         <button type="button" class="v3-foot-link" id="tvSoloDirect">TV 혼자 바로하기</button>
         <span class="v3-dot">·</span>
@@ -1965,6 +2020,7 @@
       </div>
       <button type="button" class="btn-3d font-display join-go" id="joinGo">입장! ▶</button>
       <p class="join-status" id="joinStatus" role="status"></p>
+      <p class="join-diag" id="joinDiag" aria-live="off"></p>
     </section>
   </main>
 
@@ -2058,6 +2114,7 @@
         <button type="button" class="v3-chip" data-trio="5">5명</button>
       </div>
       <div class="v3-pw-state" id="pwState">상대가 QR을 찍거나 방 코드를 입력하면 자동으로 연결돼요 (1/2)</div>
+      <p class="v3-pw-diag" id="pwDiag" aria-live="off"></p>
       <button type="button" class="v3-pw-start font-display" id="pwStart" disabled>▶ 시작! (상대 입장을 기다리는 중)</button>
     </section>
   </main>
@@ -2071,19 +2128,29 @@
       <button type="button" id="hapticBtn" aria-pressed="true" title="버튼 진동 켜기/끄기">📳 진동</button>
       <button type="button" id="remoteOriBtn" aria-label="가로·세로 조작 화면 전환">🔄 세로로</button>
     </div>
-    <div class="pad-zone v3-pad-zone" id="remotePad">
-      <div class="v3-pad-upper">
-        <button type="button" class="rpad-rot v3-pad-rot" data-a="rotate" aria-label="회전">⟳<small>회전</small></button>
-        <button type="button" class="rpad-soft v3-pad-soft" data-a="soft" aria-label="아래로 꾹 누르기">▼<small>아래 꾹</small></button>
-      </div>
-      <div class="v3-pad-lower">
-        <div class="v3-pad-side v3-pad-left">
-          <button type="button" class="rpad-left v3-pad-dir" data-a="left" data-repeat="1" aria-label="왼쪽으로">◀</button>
-          <button type="button" class="rpad-hold v3-pad-hold" data-a="hold" aria-label="홀드 보관·바꾸기">⇄<small>홀드</small></button>
+    <div class="pad-body" id="padBody">
+      <!-- v3.1: 폰↔폰 대전(방장도 폰)일 때 참가자 폰에도 내 보드 + 상대 보드(미니)를 보여 준다 -->
+      <div class="pad-boards" id="padBoards" aria-label="내 보드와 상대 보드">
+        <div class="pb-me" id="pbMeWrap">
+          <span class="pb-tag pb-tag-me" id="pbMeTag">내 보드</span>
+          <canvas class="pb-canvas" id="pbMe" aria-label="내 보드"></canvas>
         </div>
-        <div class="v3-pad-side v3-pad-right">
-          <button type="button" class="rpad-hard v3-pad-hard" data-a="hard" aria-label="쾅! 한 번에 내리기">쾅!<small>↓ 한 번에</small></button>
-          <button type="button" class="rpad-right v3-pad-dir" data-a="right" data-repeat="1" aria-label="오른쪽으로">▶</button>
+        <div class="pb-opps" id="pbOpps"></div>
+      </div>
+      <div class="pad-zone v3-pad-zone" id="remotePad">
+        <div class="v3-pad-upper">
+          <button type="button" class="rpad-rot v3-pad-rot" data-a="rotate" aria-label="회전">⟳<small>회전</small></button>
+          <button type="button" class="rpad-soft v3-pad-soft" data-a="soft" aria-label="아래로 꾹 누르기">▼<small>아래 꾹</small></button>
+        </div>
+        <div class="v3-pad-lower">
+          <div class="v3-pad-side v3-pad-left">
+            <button type="button" class="rpad-left v3-pad-dir" data-a="left" data-repeat="1" aria-label="왼쪽으로">◀</button>
+            <button type="button" class="rpad-hold v3-pad-hold" data-a="hold" aria-label="홀드 보관·바꾸기">⇄<small>홀드</small></button>
+          </div>
+          <div class="v3-pad-side v3-pad-right">
+            <button type="button" class="rpad-hard v3-pad-hard" data-a="hard" aria-label="쾅! 한 번에 내리기">쾅!<small>↓ 한 번에</small></button>
+            <button type="button" class="rpad-right v3-pad-dir" data-a="right" data-repeat="1" aria-label="오른쪽으로">▶</button>
+          </div>
         </div>
       </div>
     </div>
@@ -6050,12 +6117,15 @@ function showScreen(name){
 }
 /* 가로(높이가 짧을 때)·강제 가로에서는 compact 배치를 켜서 화면이 잘리지 않게 한다 */
 function syncCompact(){
+  syncViewportVars();
   const shortLandscape = window.matchMedia("(orientation: landscape) and (max-height: 600px)").matches;
   const forced = document.body.classList.contains("forced-landscape");
   document.body.classList.toggle("compact", shortLandscape || forced);
   // 화면 크기로 구분한다: 폰 화면(phone-game)에서는 내 보드 크게·상대 보드 작게, 내 조작 버튼만,
   // TV·큰 화면에서는 모든 보드가 다 나오고 조작 버튼은 안 나온다 (조작은 폰에서)
-  document.body.classList.toggle("phone-game", shortLandscape || forced || window.innerWidth <= 640);
+  // 960×540 같은 16:9 소형 TV 화면은 폰 가로(높이 ≤ 500px)와 구분해 TV 레이아웃을 유지한다
+  const phoneLandscape = shortLandscape && window.innerHeight <= 500 && window.innerWidth < 1024;
+  document.body.classList.toggle("phone-game", phoneLandscape || forced || window.innerWidth <= 640);
   if (typeof syncUiScale === "function") syncUiScale();
 }
 function clickSound(){ setTimeout(() => { sound.ensure(); sound.click(); }, 0); }
@@ -8239,6 +8309,10 @@ const room = {
   lastSnap: null, paletteIdx: 0, over: false, round: 1, players: [],
   // --- v2 ---
   inputSeq: 0, lastSnapMid: -1, maxHostMid: 0, wantBoard: false, padMode: "landscape", orientInfo: "", _rotToastShown: false,
+  hostIsPhone: false, oppBoards: null, myIdx: 0, matchPlayers: null,
+  // --- v3.1 진단 ---
+  lastPeerError: "", connectTries: 0, iceState: "", joinHelloTries: 0,
+  hostPeerTries: 0, hostPeerErrAt: 0, lastIceError: "", hostConnCount: 0,
 };
 try { if (localStorage.getItem(ROOM_PAD_KEY) === "portrait") room.padMode = "portrait"; } catch (e) {}
 window.__tetrisRoom = room;
@@ -8306,10 +8380,127 @@ function tvRoomBindOnce(){
   bindTap($("tvRoomExit"), () => { sound.stopBgm(); go("home"); });
   bindTap($("tvRoomStart"), () => tvRoomStartGame());
 }
+/* v3.1: 같은 방 코드로 시그널링(PeerJS) 호스트를 (다시) 연다 — 실패하면 자동 재시도, QR 코드는 그대로 */
+function tvOpenHostPeer(code){
+  if (ROOM_FORCE_LOCAL || typeof window.Peer !== "function"){
+    room.signal = ROOM_FORCE_LOCAL ? "local" : "error";
+    room.signalDetail = ROOM_FORCE_LOCAL ? "forced" : "nopeerjs";
+    renderTvLobby();
+    return;
+  }
+  let peer;
+  room.hostPeerTries = (room.hostPeerTries || 0) + 1;
+  try { peer = new window.Peer(ROOM_PEER_PREFIX + code, { debug: 0 }); }
+  catch (e) { peer = null; room.signal = "error"; room.signalDetail = "init"; room.hostPeerErrAt = Date.now(); renderTvLobby(); return; }
+  if (!peer){ room.signal = "error"; room.signalDetail = "nopeer"; room.hostPeerErrAt = Date.now(); renderTvLobby(); return; }
+  room.hostPeer = peer;
+  room.signal = "connecting"; room.signalDetail = "";
+  renderTvLobby();
+  peer.on("open", () => {
+    if (room.hostPeer !== peer) return;
+    room.signal = "ready"; room.signalDetail = ""; room.hostPeerErrAt = 0;
+    renderTvLobby();
+  });
+  peer.on("connection", conn => { if (room.hostPeer === peer) tvHostAttachConn(conn); });
+  peer.on("disconnected", () => {
+    if (room.hostPeer !== peer) return;
+    room.signal = "connecting"; room.signalDetail = "disconnected"; renderTvLobby();
+    try { peer.reconnect(); } catch (e) {}
+  });
+  peer.on("error", err => {
+    if (room.hostPeer !== peer) return;
+    const type = (err && err.type) || "error";
+    room.signalDetail = type; room.hostPeerErrAt = Date.now();
+    if (type === "unavailable-id"){ // 같은 코드를 다른 사람이 쓰는 중 → 새 코드로 다시 뽑는다
+      room.signal = "retry"; renderTvLobby();
+      try { peer.destroy(); } catch (e) {}
+      room.hostPeer = null;
+      setTimeout(() => { if (room.hostActive && room.hostPeer === null) tvRoomNewCode(); }, 450);
+      return;
+    }
+    room.signal = "error";
+    renderTvLobby();
+    // 서버 연결 실패(network/server-error/…)는 조금 뒤 같은 코드로 다시 연다
+    if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed" || type === "webrtc" || type === "negotiation-failed"){
+      setTimeout(() => {
+        if (room.hostActive && !room.hostOnPhone && room.hostPeer === peer) tvReopenHostPeer();
+      }, 5000);
+    }
+  });
+}
+function tvReopenHostPeer(){
+  if (!room.hostActive || room.hostOnPhone) return;
+  const old = room.hostPeer; room.hostPeer = null;
+  if (old){ try { old.destroy(); } catch (e) {} }
+  room.signal = "connecting"; room.signalDetail = "";
+  tvOpenHostPeer(room.code);
+}
+/* v3.1: 한 줄 진단 배지 — 시그널링/방 찾기/ICE 상태를 TV·폰에 그대로 보여 준다 */
+function tvDiagState(){
+  const parts = []; let level = "";
+  if (ROOM_FORCE_LOCAL){ parts.push("연결모드: 로컬 전용(?transport=local) — 다른 기기 폰 접속 불가"); level = "err"; }
+  else if (typeof window.Peer !== "function"){ parts.push("PeerJS 스크립트 로드 실패"); level = "err"; }
+  else if (room.signal === "ready") parts.push("시그널링 🟢 연결됨");
+  else if (room.signal === "connecting"){ parts.push("시그널링 ⏳ 연결 중…" + (room.signalDetail ? " (" + room.signalDetail + ")" : "")); level = "warn"; }
+  else if (room.signal === "retry"){ parts.push("방 코드 다시 뽑는 중…"); level = "warn"; }
+  else { parts.push("시그널링 🔴 실패" + (room.signalDetail ? " (" + room.signalDetail + ")" : "") + " · 5초마다 자동 재시도 " + (room.hostPeerTries || 0) + "회"); level = "err"; }
+  parts.push("방 " + (room.code || "----") + " · 연결된 폰 " + (typeof v3OnlineMembers === "function" ? v3OnlineMembers().length : 0) + "명");
+  const rc = Object.keys(room.inputRecv || {}).map(k => (Number(k) + 1) + "P " + room.inputRecv[k]).join(", ");
+  if (rc) parts.push("입력 받음: " + rc);
+  if (room.inputDropped) parts.push("유실 " + room.inputDropped);
+  if (room.lastIceError) { parts.push("ICE: " + room.lastIceError); if (level !== "err") level = "warn"; }
+  return { text: "🔎 진단: " + parts.join(" · "), level };
+}
+function phoneDiagState(){
+  if (!room.phoneActive && !room.joined) return { text: "", level: "" };
+  const parts = []; let level = "";
+  const peer = room.phonePeer;
+  if (room.joined){ parts.push("연결 🟢 " + (room.via === "p2p" ? "P2P" : "로컬")); }
+  if (ROOM_FORCE_LOCAL){ parts.push("로컬 전용(?transport=local)"); if (!room.joined) level = "err"; }
+  else if (typeof window.Peer !== "function"){ parts.push("PeerJS 스크립트 없음"); level = "err"; }
+  else if (!peer || peer.destroyed){ parts.push("시그널링 ⏳ 다시 연결 중" + (room.lastPeerError ? " (" + room.lastPeerError + ")" : "")); if (!room.joined) level = "warn"; }
+  else if (peer.open) parts.push("시그널링 🟢 연결됨");
+  else { parts.push("시그널링 ⏳ 연결 중…" + (room.lastPeerError && room.lastPeerError !== "disconnected" ? " (" + room.lastPeerError + ")" : "")); if (!room.joined) level = "warn"; }
+  if (room.joined){
+    parts.push("입력 보냄 " + (room.inputSent || 0) + (room.inputLost ? " · 실패 " + room.inputLost : ""));
+  }
+  if (!room.joined){
+    if (room.lastPeerError === "peer-unavailable"){
+      parts.push("TV가 시그널링 서버에 없음 — TV 화면 진단 배지 확인 (시도 " + (room.connectTries || 0) + "회)");
+      level = "err";
+    } else if (room.iceState === "failed" || room.lastPeerError === "ice-failed" || room.lastPeerError === "webrtc"){
+      parts.push("ICE 실패 — 공유기·방화벽에서 P2P 차단 (시도 " + (room.connectTries || 0) + "회)");
+      level = "err";
+    } else {
+      const conn = room.conn;
+      parts.push("TV 찾는 중" + (conn ? " · 연결 " + (conn.open ? "열림" : "대기") : "") + (room.iceState ? " · ICE " + room.iceState : "") + " (시도 " + (room.connectTries || 0) + "회)");
+      if (!level) level = "warn";
+    }
+  }
+  return { text: "🔎 진단: " + parts.join(" · "), level };
+}
+function updateDiagBadges(){
+  const tvD = $("tvDiagBadge");
+  if (tvD && room.hostActive && !room.hostOnPhone && tvD.offsetParent !== null){
+    const d = tvDiagState(); tvD.textContent = d.text; tvD.className = "v3-diag" + (d.level ? " " + d.level : "");
+  }
+  const pwD = $("pwDiag");
+  if (pwD && room.hostOnPhone && room.hostActive && pwD.offsetParent !== null){
+    const d = tvDiagState(); pwD.textContent = d.text; pwD.className = "v3-pw-diag" + (d.level ? " " + d.level : "");
+  }
+  const jD = $("joinDiag");
+  if (jD && room.phoneActive && !room.hostOnPhone){
+    const rj = $("screen-roomjoin");
+    if (rj && !rj.classList.contains("hidden")){
+      const d = phoneDiagState(); jD.textContent = d.text; jD.className = "join-diag" + (d.level ? " " + d.level : "");
+    } else if (jD.textContent){ jD.textContent = ""; }
+  }
+}
 function tvRoomNewCode(){
   tvRoomStopHostTransports();
   room.hostActive = true;
   room.members = []; room.roster = []; room.round = 1; room.lastStateAt = 0;
+  room.inputRecv = {}; room.inputApplied = {}; room.inputDropped = 0;
   let code;
   do { code = String(1000 + Math.floor(Math.random() * 9000)); } while (code === room.code);
   room.code = code;
@@ -8319,42 +8510,7 @@ function tvRoomNewCode(){
   renderTvLobby();
   drawRoomQr(room.url);
   // PeerJS(WebRTC DataChannel, 무료 클라우드 시그널링) 호스트
-  if (!ROOM_FORCE_LOCAL && typeof window.Peer === "function"){
-    let peer;
-    try { peer = new window.Peer(ROOM_PEER_PREFIX + code, { debug: 0 }); }
-    catch (e) { peer = null; room.signal = "error"; room.signalDetail = "init"; }
-    if (peer){
-      room.hostPeer = peer;
-      peer.on("open", () => {
-        if (room.hostPeer !== peer) return;
-        room.signal = "ready"; room.signalDetail = "";
-        renderTvLobby();
-      });
-      peer.on("connection", conn => { if (room.hostPeer === peer) tvHostAttachConn(conn); });
-      peer.on("disconnected", () => {
-        if (room.hostPeer !== peer) return;
-        room.signal = "connecting"; renderTvLobby();
-        try { peer.reconnect(); } catch (e) {}
-      });
-      peer.on("error", err => {
-        if (room.hostPeer !== peer) return;
-        const type = (err && err.type) || "error";
-        if (type === "unavailable-id"){ // 같은 코드를 다른 사람이 쓰는 중 → 새 코드로 다시 뽑는다
-          room.signal = "retry"; renderTvLobby();
-          try { peer.destroy(); } catch (e) {}
-          room.hostPeer = null;
-          setTimeout(() => { if (room.hostActive && room.hostPeer === null) tvRoomNewCode(); }, 450);
-          return;
-        }
-        room.signal = "error"; room.signalDetail = type;
-        renderTvLobby();
-      });
-    }
-  } else {
-    room.signal = ROOM_FORCE_LOCAL ? "local" : "error";
-    room.signalDetail = ROOM_FORCE_LOCAL ? "forced" : "nopeerjs";
-    renderTvLobby();
-  }
+  tvOpenHostPeer(code);
   clearInterval(room.hostTimer);
   room.hostTimer = setInterval(tvHostHeartbeat, 2000);
 }
@@ -8387,30 +8543,45 @@ function tvHostAttachConn(conn){
   conn.on("open", () => {
     try { conn.send({ v: 1, room: room.code, from: "tv", to: "*", mid: ++room.hostMid, t: "hello" }); } catch (e) {}
   });
-  conn.on("data", data => {
-    // v2 초경량 입력 패킷: "i<seq><actionCode>" (예: i57L) — JSON 봉투를 만들지 않는다
-    if (typeof data === "string"){
-      if (data.length >= 3 && data.charCodeAt(0) === 105){ // 'i'
-        if (!room.hostActive) return;
-        const mem = room.members.find(m => m.conn === conn);
-        if (!mem) return;
-        const code = data.charAt(data.length - 1);
-        const seq = +data.slice(1, data.length - 1) || 0;
-        if (!mem.seenSeq) mem.seenSeq = new Set();
-        if (mem.seenSeq.has(seq)) return;                       // 중복 입력 방지
-        mem.seenSeq.add(seq);
-        if (mem.seenSeq.size > 400){ mem.seenSeq.delete(mem.seenSeq.values().next().value); }
-        mem.lastSeen = Date.now();
-        const a = ROOM_INPUT_ACTION[code];
-        if (a) tvHostApplyInput(mem, a);
+  conn._onData = (c, data) => {
+    if (!room.hostActive || data == null) return;
+    // v3.1: 어떤 형태로 와도 처리 — 문자열(JSON 또는 옛 초경량 "i57L"), 바이너리(ArrayBuffer/Uint8Array→텍스트), JSON 객체
+    let d = data;
+    if (typeof d === "object"){
+      const isBin = (typeof ArrayBuffer !== "undefined" && (d instanceof ArrayBuffer || ArrayBuffer.isView(d)));
+      const isBlob = (typeof Blob !== "undefined" && d instanceof Blob);
+      if (d.room === undefined && (isBin || isBlob)){
+        if (isBlob){ try { d.arrayBuffer().then(buf => { try { c._onData(c, buf); } catch (e) {} }); } catch (e) {} return; }
+        try { d = new TextDecoder("utf-8").decode(isBin ? (ArrayBuffer.isView(d) ? d : new Uint8Array(d)) : d); } catch (e) { return; }
+      } else if (d.room === undefined){
         return;
       }
-      try { data = JSON.parse(data); } catch (e) { return; }
     }
-    let env = data;
-    if (!room.hostActive || !env || env.room !== room.code || !env.from || String(env.from) === "tv") return;
-    tvHostHandle(String(env.from), "p2p", env, conn);
-  });
+    if (typeof d === "string"){
+      // 옛 초경량 입력 패킷: "i<seq><actionCode>" (예: i57L)
+      if (d.length >= 3 && d.length <= 12 && d.charCodeAt(0) === 105){ // 'i'
+        let mem = room.members.find(m => m.conn === c);
+        if (!mem && c._memRid){ mem = room.members.find(m => m.rid === c._memRid); if (mem) mem.conn = c; }
+        if (!mem){ room.inputDropped = (room.inputDropped || 0) + 1; return; }
+        const code = d.charAt(d.length - 1);
+        const seq = +d.slice(1, d.length - 1) || 0;
+        if (!mem.seenSeq) mem.seenSeq = new Set();
+        if (!mem.seenSeq.has(seq)){
+          mem.seenSeq.add(seq);
+          if (mem.seenSeq.size > 400){ mem.seenSeq.delete(mem.seenSeq.values().next().value); }
+          mem.lastSeen = Date.now();
+          const a = ROOM_INPUT_ACTION[code];
+          if (a) tvHostApplyInput(mem, a);
+        }
+        return;
+      }
+      try { d = JSON.parse(d); } catch (e) { return; }
+    }
+    const env = d;
+    if (!env || env.room !== room.code || !env.from || String(env.from) === "tv") return;
+    tvHostHandle(String(env.from), "p2p", env, c);
+  };
+  conn.on("data", data => { try { conn._onData(conn, data); } catch (e) {} });
   conn.on("close", () => {
     let changed = false;
     room.members.forEach(m => {
@@ -8418,7 +8589,12 @@ function tvHostAttachConn(conn){
     });
     if (changed){ renderTvLobby(); renderTvConnMini(); }
   });
-  conn.on("error", () => {});
+  conn.on("error", err => {
+    const type = (err && err.type) || "error";
+    if (type === "webrtc" || type === "negotiation-failed" || type === "ice-failed" || type === "connection-closed"){ room.lastIceError = type; }
+    try { updateDiagBadges(); } catch (e) {}
+  });
+  try { conn.on("iceStateChanged", st => { if (st === "failed"){ room.lastIceError = "ICE failed (" + (conn.peer || "phone") + ")"; } try { updateDiagBadges(); } catch (e) {} }); } catch (e) {}
 }
 function tvHostHandle(rid, via, msg, conn){
   const now = Date.now();
@@ -8434,7 +8610,7 @@ function tvHostHandle(rid, via, msg, conn){
       mem = { rid, nick: cleanNick(msg.nick, idx), idx, via: via === "p2p" ? "p2p" : "local", conn: via === "p2p" ? conn : null,
               localOk: via === "local", online: true, lastSeen: now, seenMid: new Set(), joinedAt: now,
               wantBoard: !!msg.wb, lastSnapSig: "", seenSeq: null };
-      if (via === "p2p" && conn) conn._memRid = rid;
+      if (via === "p2p" && conn){ conn._memRid = rid; room.lastIceError = ""; room.hostConnCount = (room.hostConnCount || 0) + 1; }
       room.members.push(mem);
       room.members.sort((a, b) => a.idx - b.idx);
       try { sound.ensure(); sound.join(); } catch (e) {}
@@ -8518,9 +8694,14 @@ function renderTvConnMini(){
   el.title = "연결된 폰 상태 — 🟢 연결됨 · 🔴 끊김(자동 재연결 중)";
 }
 function tvHostApplyInput(mem, a){
-  if (mode !== "room" || paused || counting || roundOver) return;
-  const pl = players.find(p => p.rid === mem.rid);
-  if (!pl || !pl.human || !pl.game.alive) return;
+  if (!mem) return false;
+  room.inputRecv = room.inputRecv || {};
+  room.inputRecv[mem.idx] = (room.inputRecv[mem.idx] || 0) + 1;
+  if (mode !== "room" || paused || counting || roundOver) return false;
+  // v3.1: rid 로 먼저 찾고, 어긋나면 자리(idx) 순서로 한 번 더 찾는다 (참가자 입력이 조용히 버려지지 않게)
+  let pl = players.find(p => p.rid === mem.rid);
+  if (!pl && mem.idx != null) pl = players.find(p => p.idx === mem.idx && p.human);
+  if (!pl || !pl.human || !pl.game.alive) return false;
   try { sound.ensure(); } catch (e) {}
   switch (a){
     case "left": pl.game.move(-1); break;
@@ -8531,7 +8712,11 @@ function tvHostApplyInput(mem, a){
     case "soft": pl.game.softDropStep(); break;
     case "softOn": pl.soft = true; break;
     case "softOff": pl.soft = false; break;
+    default: return false;
   }
+  room.inputApplied = room.inputApplied || {};
+  room.inputApplied[pl.idx] = (room.inputApplied[pl.idx] || 0) + 1;
+  return true;
 }
 function tvRoomStartGame(){
   if (!room.hostActive || mode === "room") return;
@@ -8609,11 +8794,32 @@ function buildRoomSnapshot(pl, i, withBoard){
 function roomHostTick(ts){
   if (ts - room.lastStateAt < 110) return; // 약 9Hz (v1 11Hz → 경량화)
   room.lastStateAt = ts;
+  // v3.1: 폰↔폰 대전(방장도 폰)이면 참가자 폰에도 보드를 그려야 하므로
+  //       내 보드(200바이트 격자 문자열) + 상대 보드(바뀐 것만)를 스냅샷에 실어 보낸다
+  const p2p = !!room.hostOnPhone;
+  let grids = null;
+  if (p2p){
+    grids = players.map(pl => {
+      const b = pl.game.board; let rows = "";
+      for (let y = 0; y < ROWS; y++){ const row = b[y]; for (let x = 0; x < COLS; x++) rows += (row[x] || "."); }
+      return rows;
+    });
+  }
   players.forEach((pl, i) => {
     const mem = room.members.find(m => m.rid === pl.rid);
     if (!mem || !mem.online) return;
-    const snap = buildRoomSnapshot(pl, i, !!mem.wantBoard);
-    const sig = snap.b + "|" + (snap.p ? snap.p.join(",") : "-") + "|" + snap.s + "|" + snap.l + "|" + snap.lv + "|" + snap.cb + "|" + snap.a + "|" + snap.h + "|" + snap.n + "|" + snap.sh + "|" + snap.fv;
+    const snap = buildRoomSnapshot(pl, i, p2p || !!mem.wantBoard);
+    let sig = snap.b + "|" + (snap.p ? snap.p.join(",") : "-") + "|" + snap.s + "|" + snap.l + "|" + snap.lv + "|" + snap.cb + "|" + snap.a + "|" + snap.h + "|" + snap.n + "|" + snap.sh + "|" + snap.fv;
+    if (p2p && grids){
+      if (!mem._obSig) mem._obSig = {};
+      let obChanged = false; const ob = {};
+      for (let j = 0; j < grids.length; j++){
+        if (j === i) continue;
+        if (mem._obSig[j] !== grids[j]){ mem._obSig[j] = grids[j]; ob[j] = grids[j]; obChanged = true; }
+      }
+      if (obChanged) snap.ob = ob;
+      sig += "|" + grids.join("");
+    }
     if (mem.lastSnapSig === sig) return; // 바뀐 게 없으면 안 보낸다 (dirty 전송)
     mem.lastSnapSig = sig;
     tvHostSend(mem, { t: "state", snap });
@@ -8747,6 +8953,8 @@ function startPhoneJoin(code, nick){
   room.seenMid.clear(); room.lastHostMsgAt = 0; room.lastSnap = null; room.over = false; room.players = [];
   room.lastPeerTry = 0; room.lastConnectTry = 0; room.joinStartedAt = Date.now();
   room.inputSeq = 0; room.lastSnapMid = -1; room.maxHostMid = 0; room._rotToastShown = false; room.orientInfo = room.orientInfo || "";
+  room.lastPeerError = ""; room.connectTries = 0; room.iceState = ""; room.joinHelloTries = 0;
+  room.inputSent = 0; room.inputLost = 0;
   phoneResetPeer();
   const st = $("joinStatus"); st.classList.remove("error"); st.textContent = "방 " + code + " 에 연결하는 중…";
   phoneOpenTransports();
@@ -8774,15 +8982,23 @@ function phoneOpenPeer(){
   peer.on("error", err => {
     if (room.phonePeer !== peer) return;
     const type = (err && err.type) || "error";
-    if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed" || type === "browser-incompatible"){
-      room.lastPeerError = type;
+    room.lastPeerError = type;
+    if (type === "peer-unavailable"){
+      // 시그널링은 됐는데 그 코드의 TV가 서버에 없음 (TV 시그널링 끊김/코드 바뀜/?transport=local 등)
+      room.lastConnectTry = Date.now() - 8000; // 약 4초 뒤 다시 시도
+      phoneUpdateBadge();
+      return;
+    }
+    if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed" || type === "browser-incompatible" || type === "webrtc" || type === "negotiation-failed"){
       phoneResetPeer();
       phoneUpdateBadge();
     }
   });
   peer.on("disconnected", () => {
     if (room.phonePeer !== peer) return;
+    room.lastPeerError = "disconnected";
     try { peer.reconnect(); } catch (e) {}
+    phoneUpdateBadge();
   });
 }
 function phoneConnectHost(peer){
@@ -8795,8 +9011,11 @@ function phoneConnectHost(peer){
   catch (e) { return; }
   room.conn = conn;
   room.lastConnectTry = Date.now();
+  room.connectTries = (room.connectTries || 0) + 1;
+  room.iceState = "";
   conn.on("open", () => {
     if (room.conn !== conn) return;
+    room.lastPeerError = "";
     phoneSendHello("p2p");
     phoneUpdateBadge();
   });
@@ -8808,13 +9027,17 @@ function phoneConnectHost(peer){
   });
   conn.on("error", err => {
     const type = (err && err.type) || "error";
+    room.lastPeerError = type;
     if (type === "peer-unavailable"){
-      room.lastPeerError = type;
       if (room.conn === conn) room.conn = null;
-      room.lastConnectTry = 0;
+      room.lastConnectTry = Date.now() - 8000;
+      phoneUpdateBadge();
+    } else if (type === "webrtc" || type === "negotiation-failed" || type === "connection-closed"){
+      room.iceState = "failed";
       phoneUpdateBadge();
     }
   });
+  try { conn.on("iceStateChanged", st => { room.iceState = st; if (st === "failed") room.lastPeerError = "ice-failed"; phoneUpdateBadge(); }); } catch (e) {}
 }
 function phoneResetPeer(){
   const conn = room.conn, peer = room.phonePeer;
@@ -8825,6 +9048,7 @@ function phoneResetPeer(){
 function phoneOnP2PClosed(){
   if (!room.phoneActive) return;
   if (room.via === "p2p") room.via = "none";
+  room.lastConnectTry = Date.now() - 8000;
   phoneUpdateBadge();
   phoneSendHello("local");
   clearTimeout(room.reconnectTimer);
@@ -8835,6 +9059,7 @@ function phoneOnP2PClosed(){
 }
 function phoneWatchdog(){
   if (!room.phoneActive) return;
+  try { updateDiagBadges(); } catch (e) {}
   const now = Date.now();
   const quiet = !room.lastHostMsgAt || now - room.lastHostMsgAt > 6000;
   const connOpen = !!(room.conn && room.conn.open);
@@ -8863,6 +9088,7 @@ function phoneWatchdog(){
   }
 }
 function phoneSendHello(via){
+  if (via === "local") room.joinHelloTries = (room.joinHelloTries || 0) + 1;
   const env = { v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "hello", nick: room.nick, wb: room.wantBoard ? 1 : 0 };
   phoneRawSend(env, via);
 }
@@ -8956,11 +9182,16 @@ function phoneOnStart(env){
 function phoneOnState(snap){
   if (!snap) return;
   room.lastSnap = snap;
+  if (snap.ob){
+    if (!room.oppBoards) room.oppBoards = {};
+    for (const k in snap.ob) room.oppBoards[k] = snap.ob[k];
+  }
   if ($("screen-remote").style.display !== "flex") return;
   drawPhoneMini(snap);
   $("remoteScore").textContent = (snap.s || 0).toLocaleString();
   $("remoteLines").textContent = (snap.l || 0) + "줄 · Lv." + (snap.lv || 1);
   $("remoteCombo").textContent = "콤보 " + Math.max(0, snap.cb == null ? -1 : snap.cb);
+  if (document.body.classList.contains("pad-boards-on")) drawPadBoards();
 }
 function phoneOnEv(env){
   switch (env.k){
@@ -9037,6 +9268,7 @@ function remoteInit(){
       e.preventDefault();
       if (active !== null) return; // 같은 버튼에 두 번째 손가락은 무시 (다른 버튼은 각자 손가락을 따로 잡는다 = 멀티터치)
       active = e.pointerId;
+      btn._pdAt = performance.now();
       try { btn.setPointerCapture(e.pointerId); } catch (err) {}
       btn.classList.add("pressed");
       if (a === "soft"){ phoneSendInput("softOn"); phoneSendInput("soft"); }
@@ -9057,6 +9289,13 @@ function remoteInit(){
     btn.addEventListener("pointercancel", up);
     btn.addEventListener("lostpointercapture", up);
     btn.addEventListener("contextmenu", e => e.preventDefault());
+    // 안전망: pointerdown 이 안 들어오는 브라우저에서는 click 으로라도 입력이 가게 (pointerdown 이 처리했으면 무시)
+    btn.addEventListener("click", e => {
+      if (btn._pdAt && performance.now() - btn._pdAt < 800) return;
+      e.preventDefault();
+      if (a === "soft"){ phoneSendInput("softOn"); phoneSendInput("soft"); phoneSendInput("softOff"); }
+      else fire();
+    });
   });
   // 폰에 블루투스 키보드·PC 테스트용 키 조작
   document.addEventListener("keydown", e => {
@@ -9114,6 +9353,11 @@ function syncPadLayout(){
   if (rot && !room._rotToastShown && room.orientInfo && room.orientInfo !== "locked" && room.orientInfo !== "trying"){
     room._rotToastShown = true;
     remoteToast("↻ 이 브라우저는 가로 고정이 안 돼서 화면을 돌려 보여요 — 폰을 옆으로 잡아 주세요", "info");
+  }
+  // 배치(회전 포함)가 끝난 뒤 보드 크기·그림을 맞춘다
+  if (document.body.classList.contains("pad-boards-on")){
+    try { resizePadBoards(); drawPadBoards(); } catch (e) {}
+    requestAnimationFrame(() => { try { resizePadBoards(); drawPadBoards(); } catch (e) {} });
   }
 }
 function requestPadOrientation(){
@@ -9203,6 +9447,148 @@ function drawPhoneMini(snap){
   }
 }
 
+/* ---------- v3.1: 폰↔폰 대전 참가자 폰 — 내 보드 + 상대 보드(미니) ---------- */
+function setPadBoardsMode(on){
+  document.body.classList.toggle("pad-boards-on", !!on);
+  if (on){
+    syncPadBoardsDom();
+    const run = () => { try { resizePadBoards(); drawPadBoards(); } catch (e) {} };
+    requestAnimationFrame(run);
+    setTimeout(run, 60);
+    setTimeout(run, 260);
+  }
+}
+function padBoardPlayerList(){
+  const src = (room.matchPlayers && room.matchPlayers.length) ? room.matchPlayers : (room.players || []);
+  const out = [];
+  src.forEach((p, k) => out.push({ idx: p.idx != null ? p.idx : k, nick: p.nick || ((p.idx != null ? p.idx : k) + 1) + "P" }));
+  out.sort((a, b) => a.idx - b.idx);
+  return out;
+}
+function syncPadBoardsDom(){
+  const oppBox = $("pbOpps"); if (!oppBox) return;
+  const me = room.myIdx != null ? room.myIdx : (room.idx || 0);
+  const all = padBoardPlayerList();
+  const meInfo = all.find(p => p.idx === me);
+  const meTag = $("pbMeTag");
+  if (meTag) meTag.textContent = "내 보드" + (meInfo ? " · " + meInfo.nick : "");
+  const opps = all.filter(p => p.idx !== me);
+  const sig = opps.map(p => p.idx + ":" + p.nick).join("|");
+  if (oppBox.dataset.sig !== sig){
+    oppBox.dataset.sig = sig;
+    oppBox.innerHTML = "";
+    opps.forEach(p => {
+      const d = document.createElement("div");
+      d.className = "pb-opp";
+      d.dataset.idx = String(p.idx);
+      const tag = document.createElement("span");
+      tag.className = "pb-tag";
+      tag.textContent = (p.idx + 1) + "P " + p.nick;
+      const c = document.createElement("canvas");
+      c.className = "pb-canvas";
+      d.append(tag, c);
+      oppBox.appendChild(d);
+    });
+  }
+}
+function resizePadBoards(){
+  if (!document.body.classList.contains("pad-boards-on")) return;
+  const box = $("padBoards"); if (!box) return;
+  const bw = box.clientWidth, bh = box.clientHeight;
+  if (bw < 40 || bh < 40) return;
+  syncPadBoardsDom();
+  const oppBox = $("pbOpps");
+  const oppEls = [...document.querySelectorAll("#pbOpps .pb-opp")];
+  const nOpp = oppEls.length;
+  const meC = $("pbMe"), meTag = $("pbMeTag");
+  const gap = 6;
+  const oppColW = nOpp ? Math.round(Math.min(bw * (nOpp === 1 ? 0.30 : 0.34), bh * (nOpp === 1 ? 0.46 : 0.66))) : 0;
+  if (oppBox) oppBox.style.width = nOpp ? oppColW + "px" : "0px";
+  const meAvailW = Math.max(40, bw - (nOpp ? oppColW + gap : 0));
+  const tagH = meTag ? Math.ceil(meTag.getBoundingClientRect().height || 14) + 3 : 0;
+  const meAvailH = Math.max(40, bh - tagH);
+  const cell = Math.max(4, Math.floor(Math.min(meAvailW / COLS, meAvailH / ROWS)));
+  const dpr = Math.min(window.devicePixelRatio || 2, 2);
+  if (meC){
+    const cw = cell * COLS, ch = cell * ROWS;
+    if (meC.width !== Math.round(cw * dpr) || meC.height !== Math.round(ch * dpr)){ meC.width = Math.round(cw * dpr); meC.height = Math.round(ch * dpr); }
+    meC.style.width = cw + "px"; meC.style.height = ch + "px";
+    meC._cell = cell; meC._dpr = dpr;
+  }
+  const slotH = Math.max(30, bh / Math.max(1, nOpp));
+  oppEls.forEach(d => {
+    const c = d.querySelector("canvas"); const tag = d.querySelector(".pb-tag");
+    if (!c) return;
+    const tH = tag ? Math.ceil(tag.getBoundingClientRect().height || 12) + 3 : 0;
+    const oc = Math.max(3, Math.floor(Math.min(oppColW / COLS, (slotH - tH - 4) / ROWS)));
+    const cw = oc * COLS, ch = oc * ROWS;
+    if (c.width !== Math.round(cw * dpr) || c.height !== Math.round(ch * dpr)){ c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); }
+    c.style.width = cw + "px"; c.style.height = ch + "px";
+    c._cell = oc; c._dpr = dpr;
+  });
+}
+function drawPadGrid(canvas, rows, cell, pal, piece, dim){
+  if (!canvas || !cell) return;
+  const dpr = canvas._dpr || 1;
+  const ctx = canvas.getContext("2d");
+  const W = cell * COLS, H = cell * ROWS;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(6,18,42,.66)";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(255,255,255,.10)";
+  ctx.lineWidth = 1;
+  for (let x = 1; x < COLS; x++){ ctx.beginPath(); ctx.moveTo(x * cell + .5, 0); ctx.lineTo(x * cell + .5, H); ctx.stroke(); }
+  for (let y = 1; y < ROWS; y++){ ctx.beginPath(); ctx.moveTo(0, y * cell + .5); ctx.lineTo(W, y * cell + .5); ctx.stroke(); }
+  const block = (cx, cy, color) => {
+    const pad = Math.max(0.6, cell * 0.08);
+    ctx.fillStyle = color;
+    ctx.fillRect(cx * cell + pad, cy * cell + pad, cell - pad * 2, cell - pad * 2);
+    ctx.fillStyle = "rgba(255,255,255,.28)";
+    ctx.fillRect(cx * cell + pad, cy * cell + pad, cell - pad * 2, Math.max(1, (cell - pad * 2) * 0.26));
+  };
+  if (rows){
+    for (let y = 0; y < ROWS; y++){
+      for (let x = 0; x < COLS; x++){
+        const ch = rows.charAt(y * COLS + x);
+        if (ch && ch !== ".") block(x, y, pal.colors[ch] || "#94a3b8");
+      }
+    }
+  }
+  if (piece && piece.length >= 4 && piece[0]){
+    const t = piece[0], px = piece[1] | 0, py = piece[2] | 0, rot = piece[3] | 0;
+    const color = pal.colors[t] || "#94a3b8";
+    try {
+      shapeCells(t, rot).forEach(c => {
+        const x = px + c.x, y = py + c.y;
+        if (x >= 0 && x < COLS && y >= 0 && y < ROWS) block(x, y, color);
+      });
+    } catch (e) {}
+  }
+  if (dim){ ctx.fillStyle = "rgba(4,10,24,.5)"; ctx.fillRect(0, 0, W, H); }
+}
+function drawPadBoards(){
+  if (!document.body.classList.contains("pad-boards-on")) return;
+  const t = $("screen-remote"); if (!t || t.style.display !== "flex") return;
+  const pal = PALETTES[(room.paletteIdx || 0) % PALETTES.length];
+  const snap = room.lastSnap;
+  const meC = $("pbMe");
+  const meTag = $("pbMeTag");
+  if (meTag){
+    const me = room.myIdx != null ? room.myIdx : (room.idx || 0);
+    const info = padBoardPlayerList().find(p => p.idx === me);
+    const txt = "내 보드" + (info ? " · " + info.nick : "") + (snap && snap.s != null ? " · " + (snap.s || 0).toLocaleString() + "점" : "");
+    if (meTag.textContent !== txt) meTag.textContent = txt;
+  }
+  if (meC) drawPadGrid(meC, snap ? snap.b : "", meC._cell, pal, snap ? snap.p : null, !!(snap && snap.a === 0));
+  document.querySelectorAll("#pbOpps .pb-opp").forEach(d => {
+    const c = d.querySelector("canvas"); if (!c) return;
+    const idx = +d.dataset.idx;
+    const rows = room.oppBoards ? room.oppBoards[idx] : "";
+    drawPadGrid(c, rows || "", c._cell, pal, null, false);
+  });
+}
+
 /* ============================================================
    방 정리 (홈으로 나갈 때)
    ============================================================ */
@@ -9251,6 +9637,10 @@ function roomLeaveAll(notify){
   window.__tetrisRoomDebug = () => ({
     role: room.hostActive ? "host" : (room.phoneActive ? "phone" : "none"),
     code: room.code, signal: room.signal, signalDetail: room.signalDetail,
+    lastPeerError: room.lastPeerError, connectTries: room.connectTries, iceState: room.iceState,
+    hostPeerTries: room.hostPeerTries, lastIceError: room.lastIceError, joinHelloTries: room.joinHelloTries,
+    diag: (room.hostActive || room.hostOnPhone) ? tvDiagState().text : phoneDiagState().text,
+    inputRecv: room.inputRecv || null, inputApplied: room.inputApplied || null, inputSent: room.inputSent || 0, inputLost: room.inputLost || 0, inputDropped: room.inputDropped || 0,
     members: room.members.map(m => ({ idx: m.idx, nick: m.nick, via: m.via, online: m.online })),
     roster: room.roster.slice(),
     joined: room.joined, via: room.via, idx: room.idx, nick: room.nick, round: room.round, over: room.over,
@@ -9269,13 +9659,30 @@ function applyPerfMode(){
   document.body.classList.toggle("perf-mode", !!options.perfMode);
   document.body.classList.toggle("tv-safe", !!options.tvSafe);
 }
+/* 실제 보이는 화면 높이·너비를 px로 CSS 변수(--app-h, --app-w)에 넣는다.
+   구형 스마트TV 브라우저(Chromium<108)는 dvh/dvw 단위를 몰라 --view-h 가 무효 → #screen-game 높이가 내용만큼(≈56%) 줄어
+   보드가 화면 위쪽에 작게 떴다. 이제 모든 브라우저에서 window.innerHeight 기준으로 화면을 꽉 채운다. */
+function syncViewportVars(){
+  const de = document.documentElement;
+  let w = window.innerWidth || (de && de.clientWidth) || 0;
+  let h = window.innerHeight || (de && de.clientHeight) || 0;
+  const vv = window.visualViewport;
+  if (vv && vv.height && (!h || vv.height < h)) h = vv.height;
+  w = Math.round(w); h = Math.round(h);
+  if (de){
+    if (h > 0) de.style.setProperty("--app-h", h + "px");
+    if (w > 0) de.style.setProperty("--app-w", w + "px");
+  }
+  return { w, h };
+}
 /* TV 해상도(720p·1080p·1440p·4K)에 맞춰 UI 배율을 자동 조절: 1080p=16px 기준, 화면 높이/너비에 비례 */
 function syncUiScale(){
+  syncViewportVars();
   const w = window.innerWidth, h = window.innerHeight;
   const body = document.body;
   if (!body) return;
   const phoneLayout = body.classList.contains("phone-game") || body.classList.contains("forced-landscape") || body.classList.contains("pad-rot90");
-  const tvLike = !phoneLayout && w >= 1000 && (w / Math.max(1, h)) >= 1.5;
+  const tvLike = !phoneLayout && w >= 900 && (w / Math.max(1, h)) >= 1.5;
   let scale = 1;
   if (tvLike) scale = Math.max(0.5, Math.min(2.5, Math.min(w / 1920, h / 1080)));
   const px = (16 * scale).toFixed(2) + "px";
@@ -9579,7 +9986,7 @@ function v3HapticPad(a){
 }
 
 /* ---------- TV / 폰 첫 화면 구분 ---------- */
-function v3IsTv(){ return window.innerWidth >= 1024 && window.innerWidth > window.innerHeight; }
+function v3IsTv(){ return window.innerWidth >= 900 && window.innerWidth > window.innerHeight; }
 function v3ApplyHomeMode(){
   const tv = v3IsTv();
   document.body.classList.toggle("v3-mode-tv", tv);
@@ -9609,7 +10016,7 @@ function showScreen(name){
   document.body.classList.toggle("in-game", name === "game" || name === "controller" || name === "remote" || name === "roomhost");
   document.body.classList.toggle("room-phone", name === "remote" || name === "roomjoin" || name === "hostmenu" || name === "waitjoin" || name === "pwait");
   document.body.classList.toggle("v3-home-on", name === "home");
-  if (name !== "remote") document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90");
+  if (name !== "remote"){ document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90", "pad-boards-on"); }
   $("screen-home").classList.toggle("hidden", name !== "home");
   $("screen-guide").classList.toggle("hidden", name !== "guide");
   $("screen-game").style.display = name === "game" ? "flex" : "none";
@@ -9734,6 +10141,7 @@ function renderTvLobby(){
   const urlEl = $("tvRoomUrl"); if (urlEl) urlEl.textContent = room.url || "";
   const sig = $("tvSignalBadge");
   if (sig){ const si = v3SignalInfo(); sig.className = "conn-badge " + si.cls; sig.textContent = si.text; sig.title = si.title; }
+  try { updateDiagBadges(); } catch (e) {}
   const hostRid = v3HostRid(); room.hostRid = hostRid;
   const online = v3OnlineMembers();
   const list = $("tvSlotList");
@@ -9781,7 +10189,7 @@ function tvRoomStartGame(){ v3HostHandleStartRequest(); }
 function tvHostBroadcastRoster(){
   const payload = tvRosterPayload();
   room.hostRid = v3HostRid();
-  room.members.forEach(m => { if (m.online && !m.self) tvHostSend(m, { t: "roster", players: payload, hostRid: room.hostRid, phase: room.phase, cfg: room.cfg }); });
+  room.members.forEach(m => { if (m.online && !m.self) tvHostSend(m, { t: "roster", players: payload, hostRid: room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0 }); });
   if (room.hostOnPhone) v3RenderPwait();
   else renderTvLobby();
   try { renderTvConnMini(); } catch (e) {}
@@ -9798,6 +10206,13 @@ function tvHostSend(mem, msg){
 function tvHostHeartbeat(){
   if (!room.hostActive) return;
   const now = Date.now();
+  // v3.1: 시그널링이 끊긴 채 남아 있으면 같은 방 코드로 다시 연다 (QR 코드는 그대로)
+  if (!room.hostOnPhone && !ROOM_FORCE_LOCAL && typeof window.Peer === "function"){
+    const p = room.hostPeer;
+    if (p && !p.open && !p.destroyed && room.hostPeerErrAt && now - room.hostPeerErrAt > 9000) tvReopenHostPeer();
+    else if (!p && room.signal === "error" && now - (room.hostPeerErrAt || 0) > 9000) tvReopenHostPeer();
+  }
+  try { updateDiagBadges(); } catch (e) {}
   let changed = false;
   room.members.forEach(m => {
     if (m.self){ m.online = true; m.lastSeen = now; return; }
@@ -9821,7 +10236,7 @@ function tvHostHandle(rid, via, msg, conn){
       mem = { rid, nick: cleanNick(msg.nick, idx), idx, via: via === "p2p" ? "p2p" : "local", conn: via === "p2p" ? conn : null,
               localOk: via === "local", online: true, lastSeen: now, seenMid: new Set(), joinedAt: now,
               wantBoard: !!msg.wb, lastSnapSig: "", seenSeq: null };
-      if (via === "p2p" && conn) conn._memRid = rid;
+      if (via === "p2p" && conn){ conn._memRid = rid; room.lastIceError = ""; room.hostConnCount = (room.hostConnCount || 0) + 1; }
       room.members.push(mem);
       room.members.sort((a, b) => a.idx - b.idx);
       try { sound.ensure(); sound.join(); } catch (e) {}
@@ -9839,7 +10254,7 @@ function tvHostHandle(rid, via, msg, conn){
       room.roster.push({ rid: mem.rid, nick: mem.nick });
     }
     tvHostSend(mem, { t: "welcome", idx: mem.idx, nick: mem.nick, code: room.code, players: tvRosterPayload(),
-      inGame, inRound, host: mem.rid === room.hostRid, phase: room.phase, cfg: room.cfg });
+      inGame, inRound, host: mem.rid === room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0 });
     tvHostBroadcastRoster();
     if (!room.hostOnPhone) v3MaybeAutoStart();
     return;
@@ -9983,8 +10398,8 @@ function roomOnRoundStart(){
   players.forEach((pl, i) => {
     const mem = room.members.find(m => m.rid === pl.rid);
     if (mem && !mem.self){
-      mem.lastSnapSig = "";
-      tvHostSend(mem, { t: "start", round, players: payload, you: i, palette: (round - 1) % PALETTES.length, cfg: room.cfg });
+      mem.lastSnapSig = ""; mem._obSig = null;
+      tvHostSend(mem, { t: "start", round, players: payload, you: i, palette: (round - 1) % PALETTES.length, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0 });
     }
   });
   try { renderTvConnMini(); } catch (e) {}
@@ -10082,11 +10497,17 @@ function v3ApplyBoardSize(pl, cell, dpr){
 function resizeBoards(){
   if (!players.length) return;
   const gameEl = $("screen-game");
+  const gmEl = $("gameMain");
   const tv = document.body.classList.contains("v3-tv-game");
   const phone = document.body.classList.contains("phone-game");
   const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   if (phone){
-    players.forEach(pl => { if (pl.els.col) pl.els.col.style.flex = "1"; });
+    gameEl.style.height = "";
+    if (gmEl) gmEl.style.height = "";
+    players.forEach(pl => {
+      if (pl.els.col){ pl.els.col.style.flex = "1"; pl.els.col.style.height = ""; }
+      if (pl.els.row) pl.els.row.style.height = "";
+    });
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     players.forEach(pl => {
       const shell = pl.els.shell;
@@ -10105,12 +10526,31 @@ function resizeBoards(){
     return;
   }
   // ---------- TV: 1~3인 = 왼쪽 초슬림 레일 + 보드+옆 패널 / 4~5인 = 상단 26px 바 + 보드 아래 슬림 스트립 ----------
-  players.forEach((pl, i) => { if (pl.els.col) pl.els.col.style.flex = mode === "solo" ? (i === 0 ? "1.35" : "0.8") : "1"; });
-  const fit = players.length >= 4 ? "strip" : "side";
+  // v3.1: dvh·rem·flex 측정에 기대지 않고 window.innerHeight 기준 px로 화면과 보드 높이를 직접 고정한다.
+  //       (구형 TV 브라우저는 dvh 미지원 → 게임 화면 높이가 내용 높이(≈56%)로 줄어 보드가 작게 뜨던 문제)
+  const vp = syncViewportVars();
+  const winH = vp.h || window.innerHeight || 1080;
+  const many = players.length >= 4;
+  const topPad = many ? 27 : 1;          // 4~5인: 상단 26px 바 + 1px / 1~3인: 위쪽 여백 1px
+  const bottomPad = 1;                   // .game-main 아래쪽 여백 1px
+  const rowHpx = Math.max(120, winH - topPad - bottomPad);
+  gameEl.style.height = winH + "px";
+  if (gmEl) gmEl.style.height = winH + "px";
+  players.forEach((pl, i) => {
+    if (pl.els.col){
+      pl.els.col.style.flex = mode === "solo" ? (i === 0 ? "1.35" : "0.8") : "1";
+      pl.els.col.style.height = rowHpx + "px";
+    }
+    if (pl.els.row) pl.els.row.style.height = rowHpx + "px";
+  });
+  const fit = many ? "strip" : "side";
   if (gameEl.dataset.v3fit !== fit) gameEl.dataset.v3fit = fit;
-  const basePanel = Math.round(remPx * 5.4);
-  const maxPanel = Math.round(remPx * 11);
+  const basePanel = Math.round(remPx * (players.length <= 2 ? 6 : 5.4));
+  const maxPanel = Math.round(remPx * (players.length === 1 ? 15 : players.length === 2 ? 13 : 11));
+  const minPanel = Math.round(remPx * 4.6);
   const gap = 4;
+  const stripHpx = 44;                   // 4~5인 보드 아래 슬림 스트립 높이
+  const availHpx = Math.max(60, rowHpx - (fit === "strip" ? stripHpx + 2 : 0));
   players.forEach(pl => {
     if (pl.els.panel) pl.els.panel.style.width = fit === "side" ? basePanel + "px" : "";
     if (pl.els.next){
@@ -10124,27 +10564,31 @@ function resizeBoards(){
   players.forEach(pl => {
     const row = pl.els.row;
     if (!row || !pl.view.canvas) return;
-    const rowW = row.clientWidth, rowH = row.clientHeight;
-    if (rowW < 40 || rowH < 40) return;
+    const rowW = row.clientWidth;
+    if (rowW < 40) return;
     const panel = pl.els.panel;
+    const availH = availHpx;
+    if (fit === "side" && panel){
+      // 세로만으로 최대 보드 폭을 잡고, 남는 가로 폭에 맞춰 패널 폭을 정한다
+      // (좁은 TV에서 3인일 때도 패널이 보드 높이를 잡아먹지 않게: 필요하면 basePanel 보다 좁힘)
+      const cellH = Math.max(6, Math.floor(availH / (ROWS / 0.992)));
+      const boardW = v3BoardDims(cellH)[0];
+      const need = rowW - gap - boardW;
+      const want = Math.round(need >= basePanel ? Math.min(need, maxPanel) : Math.max(need, minPanel));
+      if (Math.abs(panel.offsetWidth - want) > 1) panel.style.width = want + "px";
+    }
     const panelW = fit === "side" && panel ? panel.offsetWidth : 0;
-    const stripH = fit === "strip" && panel ? panel.offsetHeight : 0;
-    const availW = fit === "strip" ? rowW : rowW - panelW - gap;
-    const availH = fit === "strip" ? rowH - stripH - 2 : rowH;
+    const availW = Math.max(60, fit === "strip" ? rowW : rowW - panelW - gap);
     let cell = Math.max(6, Math.floor(Math.min(availH / (ROWS / 0.992), availW / (COLS / 0.992))));
     while (cell > 6){
       const d = v3BoardDims(cell);
       if (d[0] <= availW && d[1] <= availH) break;
       cell--;
     }
-    while (cell < 160){ const d = v3BoardDims(cell + 1); if (d[0] <= availW && d[1] <= availH) cell++; else break; }
+    while (cell < 260){ const d = v3BoardDims(cell + 1); if (d[0] <= availW && d[1] <= availH) cell++; else break; }
     v3ApplyBoardSize(pl, cell, dpr);
-    const d = v3BoardDims(cell);
     if (panel){
       if (fit === "side"){
-        const spare = rowW - (panel.offsetWidth || basePanel) - gap - d[0];
-        const want = Math.round(Math.max(basePanel, Math.min(basePanel + Math.max(0, spare), maxPanel)));
-        if (Math.abs(panel.offsetWidth - want) > 1) panel.style.width = want + "px";
         panel.classList.toggle("big-panel", panel.offsetWidth >= basePanel * 1.45);
         panel.classList.remove("strip-panel");
       } else {
@@ -10179,6 +10623,8 @@ function startPhoneJoin(code, nick){
   room.seenMid.clear(); room.lastHostMsgAt = 0; room.lastSnap = null; room.over = false; room.players = [];
   room.lastPeerTry = 0; room.lastConnectTry = 0; room.joinStartedAt = Date.now();
   room.inputSeq = 0; room.lastSnapMid = -1; room.maxHostMid = 0; room._rotToastShown = false; room.orientInfo = room.orientInfo || "";
+  room.lastPeerError = ""; room.connectTries = 0; room.iceState = ""; room.joinHelloTries = 0;
+  room.inputSent = 0; room.inputLost = 0;
   phoneResetPeer();
   const st = $("joinStatus"); if (st){ st.classList.remove("error"); st.textContent = "방 " + code + " 에 연결하는 중…"; }
   const hm = $("homeJoinMsg"); if (hm){ hm.classList.remove("error"); hm.textContent = "방 " + code + " 에 연결하는 중…"; }
@@ -10225,6 +10671,7 @@ function phoneUpdateBadge(){
     st.classList.remove("error");
     st.textContent = "방 " + room.code + " 연결 중… (" + (ROOM_FORCE_LOCAL ? "로컬 전용" : (room.via === "local" ? "로컬 연결됨, P2P 시도 중" : "연결 중")) + ")";
   }
+  try { updateDiagBadges(); } catch (e) {}
 }
 
 /* ---------- 폰: 호스트 → 폰 메시지 처리 ---------- */
@@ -10265,10 +10712,12 @@ function phoneOnWelcome(env){
   room.isHost = !!env.host;
   if (env.phase) room.phase = env.phase;
   if (env.cfg) room.cfg = env.cfg;
+  if (env.hp != null) room.hostIsPhone = !!env.hp;
   remoteInit();
   remoteUpdateRoster(env.players || room.players || []);
   if (env.inGame && env.inRound){
-    showScreen("remote"); applyPadModeUi(); syncPadLayout(); remoteInit();
+    room.oppBoards = {};
+    showScreen("remote"); setPadBoardsMode(room.hostIsPhone); applyPadModeUi(); syncPadLayout(); remoteInit();
     $("remoteNick").textContent = room.nick + " · " + (room.idx + 1) + "P";
   } else if (env.inGame){
     v3ShowWaitJoin();
@@ -10296,6 +10745,7 @@ function v3PhoneOnRoster(env){
   if (env.hostRid != null) room.hostRid = env.hostRid;
   if (env.phase) room.phase = env.phase;
   if (env.cfg) room.cfg = env.cfg;
+  if (env.hp != null) room.hostIsPhone = !!env.hp;
   const rp = $("remotePlayers"); if (rp) rp.textContent = room.players.map(p => p.nick).join(" · ");
   if (room.hostOnPhone && room.hostActive){ v3RenderPwait(); return; }
   if (!room.phoneActive || !room.joined) return;
@@ -10312,11 +10762,16 @@ function phoneOnStart(env){
   room.paletteIdx = env.palette || 0;
   room.phase = "playing";
   if (env.cfg) room.cfg = env.cfg;
+  if (env.hp != null) room.hostIsPhone = !!env.hp;
+  if (env.players && env.players.length) room.matchPlayers = env.players;
+  if (env.you != null) room.myIdx = env.you;
+  room.oppBoards = {};
   showScreen("remote");
+  setPadBoardsMode(room.hostIsPhone);
   applyPadModeUi(); syncPadLayout(); remoteInit();
   $("remoteNick").textContent = room.nick + " · " + (room.idx + 1) + "P";
   $("remoteOverlay").classList.remove("show");
-  remoteToast("라운드 " + room.round + " 시작! TV를 보세요", "join");
+  remoteToast(room.hostIsPhone ? ("라운드 " + room.round + " 시작! 아래 보드와 버튼으로 조작해요") : ("라운드 " + room.round + " 시작! TV를 보세요"), "join");
   v3Haptic("rotate");
   try { requestPadOrientation(); } catch (e) {}
   phoneCountdown(3);
@@ -10370,7 +10825,8 @@ function v3PhoneCleanupToHome(message){
   phoneResetPeer();
   if (room.phoneBc){ try { room.phoneBc.close(); } catch (e) {} room.phoneBc = null; }
   $("remoteOverlay").classList.remove("show");
-  document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90");
+  document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90", "pad-boards-on");
+  room.oppBoards = null; room.hostIsPhone = false;
   removeRoomParamFromUrl();
   V3.homeView = null;
   go("home");
@@ -10382,11 +10838,15 @@ function v3PhoneCleanupToHome(message){
 function phoneSendInput(a){
   v3HapticPad(a);
   if (!room.phoneActive || !room.joined) return;
-  if (room.via === "p2p" && room.conn && room.conn.open){
-    const c = ROOM_INPUT_CODE[a];
-    if (c){ room.inputSeq++; try { room.conn.send("i" + room.inputSeq + c); } catch (e) {} return; }
-  }
-  phoneSend({ t: "input", a });
+  // v3.1: hello/welcome/roster 와 같은 JSON 봉투로 보낸다 (실기기 P2P 에서 검증된 전송 경로와 동일).
+  //       P2P 연결이 살아 있으면 phoneSend 가 conn.send(env) 로 보내고, 실패하면 로컬 버스로 폴백한다.
+  const env = { v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "input", a };
+  let ok = false;
+  if (room.via === "p2p" && room.conn && room.conn.open){ try { room.conn.send(env); ok = true; } catch (e) { ok = false; } }
+  if (!ok && room.phoneBc){ try { room.phoneBc.send(env); ok = true; } catch (e) {} }
+  if (ok) room.inputSent = (room.inputSent || 0) + 1;
+  else { room.inputLost = (room.inputLost || 0) + 1; try { phoneSendHello("p2p"); } catch (e) {} }
+  try { updateDiagBadges(); } catch (e) {}
 }
 
 /* ---------- 폰: 방장(1P) 메뉴 리모컨 화면 ---------- */
@@ -10536,6 +10996,7 @@ function v3RenderPwait(){
   if (stEl) stEl.textContent = online.length >= target
     ? "✅ " + online.length + "/" + target + " 연결 완료! ▶ 시작! 을 누르세요"
     : "상대가 QR을 찍거나 방 코드를 입력하면 자동으로 연결돼요 (" + online.length + "/" + target + ")";
+  try { updateDiagBadges(); } catch (e) {}
   const start = $("pwStart");
   if (start){
     start.disabled = online.length < 2;
@@ -10603,6 +11064,8 @@ function roomLeaveAll(notify){
     room.hostActive = false; room.members = []; room.roster = []; room.signal = "idle";
     room.hostPeer = null; room.hostBc = null;
     room.hostOnPhone = false; room.phase = "lobby"; room.hostRid = "";
+    room.lastIceError = ""; room.hostPeerErrAt = 0;
+    document.body.classList.remove("pad-boards-on");
     setTimeout(() => { try { if (peer) peer.destroy(); } catch (e) {} try { if (bc) bc.close(); } catch (e) {} }, 160);
     try { renderTvConnMini(); } catch (e) {}
   }
