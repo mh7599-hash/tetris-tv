@@ -1,4 +1,17 @@
-# tetris-tv — v3 업데이트 목록 (6/6 완료 · 2026-12-26 배포)
+# tetris-tv — v3 업데이트 목록 (6/6 완료 · 2026-12-26 배포) + v3.1 배포 완료
+
+## v3.1 배포 완료 (`2026-12-26`, 커밋 `cc69a17`, main · gh-pages 동일)
+
+> 홍일님 `tetris-tv v3.1` 배포 승인(`[#21951]`)으로 `work/tetris_tv_v3_1/index.html` (`646,429 bytes`, SHA-256 `a13c7621…d5088f`) 그대로 배포. 에셋 변경 없음, `star-*.png` 0장 · `noindex,nofollow` 유지.
+
+- [x] **TV `dvh` 제거 — 보드 높이 1920×1080 1P 99.0%** (`534×1069`, 여백 5px · 720p 98.1% · 540p 97.0% · 4K 99.9% · 4P 87.8% · 5P 70.9%) — `cc69a17`
+  - 구형 스마트TV 브라우저에서 `dvh` 무효 → `#screen-game` 높이가 내용물만큼 줄어 보드 56~60%로 축소되던 버그. CSS 규칙에서 `dvh/dvw` 0개(주석 3줄에만 언급), `--app-h/--app-w` px + `100vh` 폴백, `resizeBoards()` 가 `window.innerHeight` 기준 px 인라인 지정.
+- [x] **폰↔폰 참가자 보드 표시** — 방장 폰 스냅샷에 상대 보드(바뀐 것만) → 참가자 폰 `#screen-remote` 에 내 보드 + 상대 미니 보드 + 엄지 버튼. 2P 세로 190×380 + 상대 110×220, 3P 상대 미니 2개, rot90 스크롤 0. TV 방 참가자 폰은 기존대로 조작 전용.
+- [x] **JSON 입력 봉투 통일** — 참가자 입력을 hello/welcome 과 같은 JSON 봉투로 전송. 호스트가 JSON 객체/문자열 · 옛 초경량 문자열 · ArrayBuffer/Uint8Array 모두 처리 + `conn._memRid` 복구·click 폴백. 입력 카운터(보냄/받음/적용/유실) 진단 배지 표시.
+- [x] **`코드 바꾸기` 한 줄** — `white-space: nowrap` + 코드 숫자 clamp → 320px 에서도 38px 한 줄(기존 3줄 70px).
+- [x] **연결 진단 배지** — TV 첫 화면 · 폰 방장 대기실 · 참가 화면 한 줄 `🔎 진단: …`. 시그널링 상태 · 방 코드 · 연결된 폰 수 · `peer-unavailable` · ICE 실패 · `?transport=local` · TV 시그널링 실패 시 5초 자동 재시도.
+
+---
 
 > `2026-12-26` 홍일님 지시(`[#21483]`·`[#21497]`·`[#21538]`)로 v3 시안·검증 후 배포 완료.
 > **반영 커밋: `7fedc13`** (main · gh-pages 동일) · 검증 `work/tetris_tv_v3_final/verify_v3_report.json` **84/84 PASS** · 시안 `downloads/tetris_tv_v3_mockup/` 5장.

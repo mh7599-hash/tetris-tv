@@ -1,8 +1,22 @@
-# TETRIS 대전 — v3 (잭박스형 첫 화면 · 방장 폰 메뉴 리모컨 · 폰→폰 초대 · 꽉 찬 TV · 엄지 게임패드 · 진동)
+# TETRIS 대전 — v3.1 (TV 높이 버그 근본 수정 · 폰↔폰 참가자 보드 · JSON 입력 봉투 · 진단 배지) / v3
 
-> v2(`work/tetris_tv_v2`, 61/61 PASS) 기반 + `PENDING_NEXT.md` 5개 항목 + 홍일님 추가 요청(첫 화면 정리 · 진동)을 통합한 빌드입니다.
+> **v3.1 배포 완료 (`2026-12-26`, 커밋 `cc69a17`)** — 원본 `work/tetris_tv_v3_1/index.html` (`646,429 bytes`, SHA-256 `a13c7621…d5088f`), 에셋 변경 없음.
+> v3(`work/tetris_tv_v3_final`, 84/84 PASS) 기반 + 실제 TV 사진에서 발견된 보드 60% 축소 버그 등 5건 수정.
 > `<meta name="robots" content="noindex,nofollow">` 유지, `assets/star-*.png` 0장 유지.
-> 빌드: `python3 build_v3.py` → `work/tetris_tv_v3_final/index.html` (원본 `work/tetris_tv_v2/index.html` + `parts/v3_*`)
+
+## v3.1에서 바뀐 것 (`2026-12-26` 배포 · 커밋 `cc69a17`)
+
+1. **TV 보드 높이 근본 수정 — CSS `dvh` 전면 제거 (1920×1080 1P 99.0%)**
+   - 구형 스마트TV 브라우저는 `dvh` 를 몰라 `--view-h` 가 무효 → `#screen-game` 높이가 내용물(사이드 패널 581px)만큼 줄어 보드가 56~60%로 축소되던 문제.
+   - CSS 규칙에서 `dvh/dvw` 0개(주석 3줄에만 언급), `--app-h/--app-w` px + `100vh` 폴백. `resizeBoards()` 가 `window.innerHeight` 기준 px 로 `#screen-game`·`.game-main`·`.player-col`·`.col-row` 높이를 인라인 지정.
+   - 960×540 16:9 소형 TV가 폰 가로로 오인되지 않게 분류 수정(폰 가로 = 높이 ≤500px), 1~2P 사이드 패널 확대(1920×1080에서 240/208px).
+   - 실측: 1920×1080 1P **534×1069 = 99.0%** (여백 5px) · 1280×720 98.1% · 960×540 97.0% · 3840×2160 99.9% · 4P 87.8% / 5P 70.9% (1080p).
+2. **폰↔폰 참가자 보드 표시** — 방장 폰 스냅샷에 상대 보드(바뀐 것만)를 실어 참가자 폰 `#screen-remote` 에 `내 보드 + 상대 미니 보드 + 엄지 버튼`을 한 화면에 표시. 2P 세로 190×380 + 상대 110×220, 3P 는 상대 미니 2개, rot90 포함 스크롤 0. TV 방 모드 참가자 폰은 기존대로 조작 전용.
+3. **JSON 입력 봉투 통일** — 참가자 입력을 hello/welcome 과 같은 JSON 봉투로 전송(기존 P2P 초경량 `i<seq><코드>` 문자열 경로 대체). 호스트는 JSON 객체/문자열 · 옛 초경량 문자열 · ArrayBuffer/Uint8Array 모두 처리, `conn._memRid` 로 회원 연결 복구·자리(idx) 폴백·패드 버튼 click 폴백. 입력 카운터(보냄/받음/적용/유실)를 진단 배지에 표시.
+4. **`코드 바꾸기` 한 줄** — `white-space: nowrap` + 코드 숫자 `clamp(2rem, 11vw, 3.1rem)` → 320px 폭에서도 38px 한 줄(기존 v3 는 320px 에서 3줄 70px).
+5. **연결 진단 배지 한 줄** — TV 첫 화면 · 폰 방장 대기실 · 참가 화면에 `🔎 진단: 시그널링 🟢 연결됨 · 방 7404 · 연결된 폰 0명` 형태 배지. `peer-unavailable`(TV가 시그널링 서버에 없음) · ICE 실패 · `?transport=local` 경고 표시, TV 시그널링 실패 시 같은 방 코드로 5초마다 자동 재시도(코드·QR 유지).
+
+> v2(`work/tetris_tv_v2`, 61/61 PASS) 기반 v3 빌드: `python3 build_v3.py` → `work/tetris_tv_v3_final/index.html` (원본 `work/tetris_tv_v2/index.html` + `parts/v3_*`)
 
 ## 실행 (로컬)
 
@@ -59,6 +73,7 @@ python3 -m http.server 8000
 - 옛 `#screen-roomhost` 화면 제거(대기실 = TV 첫 화면). `?room=XXXX` 링크·코드 입장은 그대로.
 
 ## 검증
+- **v3.1**: `work/tetris_tv_v3_1/verify_v3_1_report.json` (TV 1~5P × 960×540/1280×720/1920×1080/3840×2160, 화면 밖 이탈 0 · 에러 0), `input_paths_report.json` (입력 형식 6종 반영 · 입력 받음/적용/유실 14/14/0), `tvroom_join_report.json` (`코드 바꾸기` 320~412px 한 줄 · 진단 배지 상태별 문구 7종).
 - `verify_v3.py` — Playwright Chromium 다중 탭(로컬 BroadcastChannel, `?transport=local`) **84/84 PASS**, 콘솔·페이지·HTTP 에러 0, 깨진 이미지 0.
 - `bench_v3.py` — v2 vs v3 보드 실측(`bench_v2_v3_report.json`), 60fps 확인.
 - `verify_v3_report.json`, `bench_v2_v3_report.json`, 시안 `downloads/tetris_tv_v3_mockup/` 5장.
