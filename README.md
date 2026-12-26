@@ -1,70 +1,65 @@
-# TETRIS 대전 — TV·폰 실시간 방 코드 대전 (로컬 검증 빌드)
+# TETRIS 대전 — TV·폰 실시간 방 코드 대전 v2 (대화면 · 무끊김 · 가로 게임패드)
 
-> 이 폴더는 **로컬 빌드·검증 전용**입니다. GitHub push / GitHub Pages 배포는 홍일님 승인 후에 진행합니다.
-> `<meta name="robots" content="noindex,nofollow">` 가 head에 들어 있습니다.
+> v1(`work/tetris_tv`, 490KB)을 기반으로 **전 모드 대화면 · 60fps 무끊김 · TV 해상도 자동 맞춤 · 폰 가로 조작 전용 게임패드 · 1탭 초간편 TV 연결**을 적용한 빌드입니다.
+> `<meta name="robots" content="noindex,nofollow">` 유지, `assets/star-*.png` 0장 유지(동물 얼굴 스킨 기본).
 
-## 실행 방법
+## 실행
 
 ```bash
-# work/tetris_tv 폴더에서 (또는 --directory 로 지정)
+# work/tetris_tv_v2 폴더에서
 python3 -m http.server 8000
-# TV(또는 PC·태블릿): http://<PC의 IP>:8000/index.html
-# 폰(같은 Wi-Fi):      http://<PC의 IP>:8000/index.html  → 홈의 📺 TV 방 만들기 화면의 QR을 스캔
+# TV/PC:      http://<PC의 IP>:8000/index.html
+# 폰(같은 Wi-Fi): TV 화면의 QR 스캔 → "바로 조작 시작!" 버튼 한 번
 ```
 
-- TV에서 **📺 TV 방 만들기** → 4자리 숫자 방 코드 + QR 이 크게 표시됩니다.
-- 폰 카메라로 QR을 찍거나, 같은 주소에 `?room=4827` 처럼 들어오면 **4자리 코드가 채워진 참가 화면**이 뜹니다.
-- 닉네임을 넣고 **입장**을 누르면 곧바로 **무선 컨트롤러(조작 전용 화면)** 로 자동 전환됩니다.
-- TV에서 **▶ N명 게임 시작** → 3·2·1 카운트다운 후 TV는 전원 보드·배경음·효과음·승패 연출을, 폰은 내 미니 보드·점수·줄·콤보·공격 알림·진동을 담당합니다.
+## v2에서 바뀐 것
 
-> 로컬 서버를 `127.0.0.1` 로 열면 TV(같은 PC)에서만 QR이 열립니다. **실제 폰으로 하려면 PC의 사설 IP(예: `http://192.168.0.10:8000/index.html`)로 TV를 열어야** QR의 주소가 폰에서 열립니다.
+### 1) 전 모드 대화면 (혼자·둘이·여럿이·TV 방 공통)
+- 상단 헤더 52px → 32px(1080p), 사이드 패널(홀드·다음·점수·피버·콤보) 슬림화, 남는 가로 공간은 패널을 키워(`big-panel`) 글씨·미리보기를 크게.
+- 4~5인처럼 가로 폭이 모자랄 때는 패널을 **보드 아래 가로 스트립**으로 내려(`data-fit="strip"`) 보드를 최대로 키움. 다음 조각 3개는 가로 배열.
+- 동적 `cell` 계산(JS `resizeBoards`) + DPR 상한(4인 이상 1.0 · 3인 1.25 · 1~2인 1.5).
+- 실측(1920×1080, TV 방): 1~3인 518×1018(94.3%) → **526×1036(95.9%)**, 4인 414×814(75.4%) → **464×914(84.6%)**, 5인 321×631(58.4%) → **372×732(67.8%, 16:9 폭 한계)**.
 
-## 연결 방식 (서버 비용 0원)
+### 2) 무끊김 성능 모드 (`options.perfMode`, 기본 켜짐 / 옵션 ㊿)
+- 게임·조작 화면에서 `mix-blend-mode`/`filter: blur` 배경 층(`bg-grain/rays/aurora/shade`)과 배경 반짝임 캔버스 두 장(1920×1080) 루프를 멈춤. 큰 `box-shadow`·`backdrop-filter`·상시 애니메이션 정리.
+- `drawBoard`: 배경+쌓인 블록을 한 장(`staticBoardLayer`)으로 합쳐 프레임당 큰 blit 1회, 성능 모드에서 빛 먼지 26개·광택 띠·유리 띠 생략, rAF delta 50ms 클램프, 블라인드 DOM 쓰기 변경 시에만.
+- TV 방: 폰→TV 입력은 짧은 문자열(`i<seq><L|R|T|D|H|S|s|o>`) 저지연 패킷 + seq 중복 제거, TV→폰 스냅샷은 **변경분만(dirty) 약 9Hz**이고 폰이 보드를 안 볼 땐 보드 문자열 생략.
+- 실측(헤드리스 소프트웨어 렌더): v1 3.0~5.8fps(긴 프레임 100%) → v2 **60fps(긴 프레임 0건)** 전 모드.
 
-| 경로 | 설명 | 화면 배지 |
-|---|---|---|
-| **PeerJS (WebRTC DataChannel)** — 우선 | 무료 클라우드 시그널링(`0.peerjs.com`)으로 TV(호스트 ID `tfm-tetris-tv-<4자리>`)와 폰이 직접 P2P 연결. 다른 기기끼리 사용 | 🟢 P2P 연결 |
-| **BroadcastChannel (+localStorage 이벤트) 로컬 폴백** | 같은 브라우저/탭에서 테스트할 때. `?transport=local` 로 강제 가능 | 🟡 로컬 연결 |
-| 자동 재연결 | 끊기면 1.5초 주기로 hello 재전송, PeerJS 재접속, 새 코드 충돌(`unavailable-id`) 시 방 코드 자동 재발급 | 🟠 재연결 중 / P2P 대기 중 |
+### 3) TV 해상도 자동 맞춤
+- `syncUiScale()`: 1000px 이상 가로 화면에서 `min(w/1920, h/1080)` 배율로 root font-size 자동(720p 0.667 · 1080p 1.0 · 1440p 1.333 · 4K 2.0). rem 기반 UI 전체가 비율대로 커지고, 보드 cell 은 실제 픽셀에서 다시 계산.
+- `resize`/`orientationchange`/`fullscreenchange` 디바운스 재계산, 옵션 **TV 가장자리 안전 여백**(`tvSafe`, 오버스캔 대응).
 
-- **정직한 표시**: 지금 연결이 실제 WebRTC P2P인지 같은 브라우저 로컬 연결인지 배지로 구분합니다. 로비 하단·참가 화면·TV 연결 안내에 **"TURN 서버가 없어 통신사/공유기 방화벽 환경에서는 P2P가 막히면 연결이 안 될 수 있음"** 을 명시했습니다.
-- 이 샌드박스(로컬 검증 환경)에서는 PeerJS 클라우드 시그널링까지는 연결(`ready`)됐지만, 별도 컨텍스트 간 WebRTC ICE가 `checking`에서 멈춰 데이터채널이 열리지 않았습니다(방화벽/사설망 추정). 그때 화면은 🟠 `P2P 연결 대기 중…` 으로 솔직히 표시합니다. **같은 브라우저 4탭(로컬 폴백) 경로로 전 기능을 끝까지 검증했습니다.**
-- 일반 가정 Wi-Fi에서 다른 기기 간 P2P는 PeerJS 기본 STUN으로 보통 연결됩니다. (필요 시 유료/공용 TURN 추가는 후속 옵션)
+### 4) 폰: 가로 조작 전용 게임패드 + 세로 전환
+- 입장 즉시 **가로 조작 전용 게임패드**(보드 없음): 상단 초슬림 바(`← 나가기` · `1P 홍일 🟢` · 점수/줄/콤보 · `🔄 세로로`), 왼손 ◀ ▼(꾹) ▶, 오른손 홀드 · 쾅! · 회전. 멀티터치(pointer 이벤트 버튼별 포인터 추적 + `touch-action:none`).
+- 입장 탭(사용자 제스처) 안에서 `requestFullscreen()` + `screen.orientation.lock('landscape')` 시도. **미지원/차단 브라우저(iOS Safari 등)는 화면을 90° 돌려 보여 주는 폴백**(`body.pad-rot90`) + 안내 토스트.
+- `🔄 세로로 / 🔄 가로로` 버튼으로 조작 전용 세로 패드 전환, 선택은 `localStorage(tfm-tetris-pad-orient)`에 기억.
+- 세로 조작도 보드 없이 버튼 전용(2줄 × 3버튼).
 
-## 게임 구조 (TV = 권위 화면)
-
-- TV가 게임 상태의 단일 권위자: 1~5명 보드, BGM 4곡 랜덤, SFX 33종, 배경 7종, 댄스 7종, 승리 세리머니·결과 화면.
-- 폰 → TV: `input` (`left` `right` `rotate` `hard` `hold` `soft` `softOn` `softOff`) 만 저지연 전송 (활성 전송로 하나로만 보내 중복 입력 방지, `mid` 로 중복 제거).
-- TV → 폰: `welcome` `roster` `start` `state`(약 11Hz 미니 보드 스냅샷) `ev`(줄 지우기·공격·방해 줄·방어막·게임 오버) `over` `close` `ping`.
-- 폰 화면: 내 미니 보드(10×20), 점수·줄·Lv·콤보, 공격 알림 토스트, `navigator.vibrate` 진동(지원 기기), 큰 버튼 ◀ ▶ ▼(꾹 누르기) ⟳ 쾅 홀드 + 폰 키보드(← → ↑ Space C).
-- 기존 기능 보존: 혼자/둘이/여럿이(3~5명)/컴퓨터·보스/조작 전용 화면, 옵션 50여 종, 코드 공개. 회귀 테스트 통과.
-
-## 초상권·저작권 정리
-
-- 연예인 사진 7장(`assets/star-*.png`)은 빌드에서 제외했습니다. 코드에 남은 참조도 모두 정리해 `star-` 문자열·`data-star`·`STAR_SPRITES` 가 없습니다.
-- 기본 블록 스킨은 **동물 얼굴**(`assets/animal-cat.png`·`dog`·`rabbit`·`panda`)이며, 승리 댄스·얼굴 미리보기도 같은 동물 4종으로 바뀝니다. 옵션 스킨은 동물 얼굴·크리스탈 컷·네온·캔디·보석·메탈·픽셀.
-- 결과: 깨진 이미지 0 (`naturalWidth === 0` 0건, HTTP 4xx/5xx 0건).
+### 5) 1탭 초간편 TV 연결
+- 홈 첫 화면에 **`📺 TV 방 만들기 (1~5명)`** 큰 버튼. 1명만 들어와도 `▶ 혼자 시작 (1명)` 으로 바로 시작, 2~5명이면 `▶ N명 대전 시작`.
+- QR(`?room=XXXX`) → 방 코드·닉네임 자동 입력(마지막 닉네임 기억, 없으면 `플레이어1`) → **`바로 조작 시작! ▶` 원탭**.
+- 게임 중 입장은 다음 판부터 자동 참여, 끊기면 자동 재연결(1.5초 watchdog, 1.2초 P2P 재시도).
+- TV 게임 화면 상단에 폰 연결 미니 표시(`1P 홍일 🟢 · 2P 서율 🟢`).
 
 ## 파일
 
 ```
-work/tetris_tv/
-  index.html                  게임 전체 (HTML+CSS+JS 한 파일, 약 490KB)
-  icon.webp                   앱 아이콘
-  assets/                     배경·음원·동물 얼굴·댄스 (star-*.png 없음)
-  assets/vendor/peerjs.min.js     PeerJS 1.5.4 (MIT) — WebRTC DataChannel·무료 시그널링
-  assets/vendor/qrcode.min.js     qrcode-generator 1.4.4 (MIT) — 오프라인 QR 생성
-  README.md
+work/tetris_tv_v2/
+  index.html            빌드 결과 (약 529KB, 단일 파일)
+  parts/                v2 소스 조각 (room_v2.css/html/js, v2.css, v2.js)
+  build_v2.py           work/tetris_tv/index.html + parts → work/tetris_tv_v2/index.html
+  benchlib.py           Playwright 공용 도우미
+  bench_v1_v2.py        v1 vs v2 모드별 보드 크기·프레임 실측 (bench_v1_v2_report.json, cmp/)
+  simulate_v2.py        전 기능 시뮬레이션 검증 61항목 (simulate_v2_report.json)
+  make_compare.py       01_compare_size_v1_vs_v2_1920x1080.png 합성
+  probe_v1.py / probe_v2_sizes.py / probe_v2_modes.py   보조 프로브
 ```
-
-- 빌드 스크립트: `work/tetris_tv_dev/build_tv.py` (work/tetris_inspect → work/tetris_tv)
-- 검증 스크립트: `work/tetris_tv_dev/verify_room.py` (Playwright, 다중 탭·다중 컨텍스트)
-- 검증 리포트: `work/tetris_tv_dev/verify_report.json`
-- 스크린샷: `downloads/tetris_tv_mockup/`
 
 ## 검증 요약 (2026-12-26, Playwright Chromium)
 
-- 65개 체크 중 64 통과. 유일한 실패는 이 샌드박스에서의 실제 WebRTC P2P ICE(위 설명, 환경 제약).
-- TV 1920×1080 / 폰 390×844: 레이아웃 잘림 0, 가로 스크롤 0.
-- 콘솔 에러 0 · 페이지 에러 0 · HTTP 4xx/5xx 0.
-- 폰 3대 입장 → TV 대기실 3/5 실시간 → 입력(터치·키보드·꾹 누르기) → 2줄 클리어·방해 줄 1줄·알림·진동 → 자동 재연결 → 결과·다음 판 → 방 닫기까지 전 흐름 확인.
+- `simulate_v2.py`: **61 / 61 통과** — 콘솔·페이지·HTTP 에러 0, 깨진 이미지 0, 잘림/가로 스크롤 0.
+- 보드 높이: 1인·2인·3인 95.9% · 4인 84.6% · 5인 67.8%(상한). 720p·1080p·4K 모두 82~96%, 배율 0.667/1.0/2.0.
+- 폰 조작: ◀▶ 이동, 꾹 누르기 연속 이동, 회전, 홀드, 쾅(하드드롭), 꾹 눌러 내리기(소프트드롭), 멀티터치(왼쪽+회전 동시), 줄 지우기 알림 토스트, 자동 재연결.
+- 폰 화면: 가로(844×390) 게임패드 · 세로(390×844) 전환 · iOS류(가로 고정 차단) 90° 회전 폴백 모두 버튼이 화면 안에 들어오고 입력이 TV에 전달됨.
+- 스크린샷: `downloads/tetris_tv_v2_mockup/01~05*.png`

@@ -68,7 +68,7 @@
     --pad-big-w: 7.2rem; --pad-big-h: 4.1rem; --pad-big-font: 2.4rem;
     --pad-small-w: 5.4rem; --pad-small-h: 3.1rem; --pad-small-bottom: 4.6rem; --pad-small-font: 1.05rem;
     --pad-soft-left: 6.2rem; --pad-hard-right: 6.2rem;
-    --side-w: 6.4rem; --hold-h: 52px; --next-h: 150px;
+    --side-w: 6.4rem; --hold-h: 3.25rem; --next-h: 9.375rem;
     --game-top-btn-h: 2.6rem; --player-name: 1.05rem;
     --duo-btn-h: 3.6rem;
   }
@@ -1081,8 +1081,9 @@
     .walker-lane { min-height: 96px; }
   }
 
+
   /* ============================================================
-     ⑥ 실시간 방 코드 대전 (TV 호스트 + 폰 무선 컨트롤러)
+     ⑥ 실시간 방 코드 대전 (TV 호스트 + 폰 무선 컨트롤러) — v2
      ============================================================ */
   .conn-badge {
     display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
@@ -1108,14 +1109,14 @@
   .tv-room-label b { color: #fde047; }
   .tv-room-code {
     font-size: clamp(3.8rem, 8.8vw, 8.8rem); line-height: .98; letter-spacing: .12em; color: #fff;
-    text-shadow: 0 4px 0 rgba(0,0,0,.45), 0 0 34px rgba(56,189,248,.75);
+    text-shadow: 0 4px 0 rgba(0,0,0,.45);
     padding: .05em .12em .05em .2em; border-radius: 22px;
     background: linear-gradient(180deg, rgba(12,74,110,.65), rgba(8,30,66,.8));
     border: 2px solid rgba(125,211,252,.65);
   }
   #tvRoomQr {
     width: clamp(200px, 23vw, 420px); height: auto; aspect-ratio: 1 / 1; border-radius: 16px;
-    background: #fff; padding: .4rem; box-shadow: 0 10px 26px rgba(0,0,0,.45);
+    background: #fff; padding: .4rem;
   }
   .tv-room-url { font-size: clamp(.8rem, 1.15vw, 1.05rem); color: #bae6fd; word-break: break-all; line-height: 1.4; }
   .tv-room-players-card { padding: 1.1rem 1.3rem 1.2rem; display: flex; flex-direction: column; gap: .7rem; min-height: 0; }
@@ -1128,8 +1129,7 @@
     font-size: clamp(1rem, 1.45vw, 1.35rem); min-height: 3.6rem;
   }
   .tv-slot.empty { opacity: .5; border-style: dashed; }
-  .tv-slot.joined { animation: slot-pop .38s cubic-bezier(.2,1.6,.4,1); border-color: var(--slot-color, #7dd3fc); box-shadow: 0 0 0 1px var(--slot-color, #7dd3fc), 0 6px 18px rgba(2,12,32,.4); }
-  @keyframes slot-pop { 0% { transform: scale(.9); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
+  .tv-slot.joined { border-color: var(--slot-color, #7dd3fc); }
   .tv-slot .slot-idx { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
     font-weight: 900; color: #0b1b3a; background: var(--slot-color, #7dd3fc); }
   .tv-slot .slot-nick { flex: 1; min-width: 0; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1147,11 +1147,10 @@
     #tvRoomQr { width: clamp(160px, 44vw, 240px); }
   }
   @media (max-width: 640px) {
-    /* 폰 홈에서는 작은 버튼 줄이 5개면 글자가 잘려 → TV 방 만들기는 '더보기' 메뉴에 그대로 있어서 숨긴다 */
     #tvRoomBtn { display: none; }
   }
 
-  /* ---------- 폰: 방 코드로 참가 ---------- */
+  /* ---------- 폰: 방 코드로 참가 (1탭 초간편) ---------- */
   #screen-roomjoin { display: flex; flex-direction: column; }
   #screen-roomjoin.hidden { display: none !important; }
   .join-card { padding: 1.1rem 1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; max-width: 30rem; margin: .8rem auto 0; width: 100%; }
@@ -1163,51 +1162,259 @@
   }
   .join-input:focus { outline: 3px solid #fde047; outline-offset: 1px; }
   #joinCode { font-size: 2.6rem; letter-spacing: .3em; padding-left: calc(.9rem + .3em); }
-  .join-go { padding: .95rem 1rem; font-size: 1.2rem; background: linear-gradient(90deg,#06b6d4,#2563eb); margin-top: .5rem; }
   .join-status { min-height: 1.4rem; margin: .1rem 0 0; text-align: center; color: #a5f3fc; font-weight: 800; }
   .join-status.error { color: #fecaca; }
 
-  /* ---------- 폰: 무선 컨트롤러 ---------- */
-  #screen-remote { display: none; height: var(--view-h); flex-direction: column; position: relative; overflow: hidden; }
-  .remote-top { gap: .4rem; }
-  #remoteTitle { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
-  #screen-remote .game-top button { padding: .45rem .7rem; }
-  .remote-info { flex: 0 0 auto; height: clamp(200px, 32vh, 290px); display: flex; gap: .6rem; padding: .5rem .6rem .45rem; min-height: 0;
-    background: linear-gradient(180deg, rgba(12,34,74,.9), rgba(8,22,52,.74));
-    box-shadow: 0 8px 20px rgba(2,12,32,.45), inset 0 1px 0 rgba(255,255,255,.22); }
-  .remote-board-wrap { height: 100%; aspect-ratio: 1 / 2; flex: none; }
-  #remoteMini { height: 100%; width: 100%; display: block; border-radius: 12px; box-shadow: 0 8px 18px rgba(2,12,32,.55), 0 0 0 1px rgba(255,255,255,.28); background: rgba(6,20,44,.6); }
-  .remote-stats { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .18rem; justify-content: flex-start;
-    padding: .3rem .5rem; border-radius: 12px; background: rgba(4,14,36,.55); border: 1px solid rgba(255,255,255,.16); }
-  .remote-nick { font-weight: 900; font-size: 1.1rem; color: #fde047; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .remote-score { font-size: clamp(1.8rem, 7vh, 2.6rem); line-height: 1.05; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.8); font-variant-numeric: tabular-nums; }
-  .remote-lines { font-size: 1.05rem; color: #a5f3fc; font-weight: 800; }
-  .remote-combo { font-size: 1rem; color: #fecdd3; font-weight: 800; }
-  .remote-players { font-size: .76rem; color: #cbd5e1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .remote-toasts { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .2rem; margin-top: .15rem; }
+  /* ---------- 폰: 무선 컨트롤러 = 조작 전용 가로 게임패드 (기본) ---------- */
+  #screen-remote {
+    display: none; height: var(--view-h); flex-direction: column; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #14305e 0%, #0c1f42 55%, #091833 100%);
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  /* 기기가 아직 세로일 때(가로 고정 실패) — 화면을 90도 돌려 가로 게임패드로 보여 준다 */
+  body.pad-rot90 #screen-remote {
+    position: fixed !important; left: 50%; top: 50%;
+    width: 100dvh; height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center; z-index: 30;
+  }
+  body.pad-rot90 { overflow: hidden; }
+
+  .pad-top {
+    flex: none; display: flex; align-items: center; gap: .4rem; padding: .22rem .45rem;
+    background: rgb(24, 48, 92); border-bottom: 1px solid rgba(255,255,255,.22);
+    white-space: nowrap; overflow: hidden;
+  }
+  .pad-top button {
+    border-radius: 10px; border: 1px solid rgba(255,255,255,.42); color: #fff; font-weight: 900;
+    background: linear-gradient(180deg, rgb(72,108,170), rgb(38,64,118));
+    padding: .2rem .58rem; min-height: 1.9rem; font-size: .86rem;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .pad-top button:active { transform: translateY(2px); }
+  #remoteExit { flex: none; }
+  #remoteOriBtn { flex: none; background: linear-gradient(180deg, #f59e0b, #d97706); border-color: #fde68a; }
+  .pad-id { display: inline-flex; align-items: center; gap: .3rem; font-size: .95rem; min-width: 0; overflow: hidden; }
+  .pad-id #remoteNick { color: #fde047; overflow: hidden; text-overflow: ellipsis; }
+  .pad-id .conn-badge { font-size: .66rem; padding: .1rem .45rem; border-width: 1px; }
+  .pad-stats {
+    flex: 1; min-width: 0; display: inline-flex; gap: .45rem; justify-content: center; align-items: baseline;
+    font-size: .76rem; color: #cffafe; font-weight: 800; overflow: hidden; white-space: nowrap;
+  }
+  .pad-stats b { font-size: 1.02rem; color: #fff; font-variant-numeric: tabular-nums; }
+  #remoteTitle, .remote-players { display: none; }
+
+  .pad-zone { flex: 1; min-height: 0; display: flex; gap: .45rem; padding: .35rem .45rem .5rem; }
+  .pad-hand { flex: 1; min-width: 0; min-height: 0; display: grid; gap: .45rem; }
+  body.pad-landscape .pad-zone, body:not(.pad-portrait) .pad-zone { flex-direction: row; }
+  body.pad-landscape .pad-hand-l, body:not(.pad-portrait) .pad-hand-l { grid-template-columns: 1.12fr 1fr 1.12fr; grid-template-rows: 1fr; }
+  body.pad-landscape .pad-hand-r, body:not(.pad-portrait) .pad-hand-r { grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: 1fr; }
+  body.pad-portrait .pad-zone { flex-direction: column; }
+  body.pad-portrait .pad-hand { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr; }
+
+  .pad-zone button {
+    border-radius: 22px; color: #fff; font-weight: 900; border: 1px solid rgba(255,255,255,.5);
+    background: linear-gradient(180deg, rgb(116,152,216), rgb(52,84,148) 55%, rgb(36,64,118));
+    box-shadow: 0 6px 0 rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -5px 9px rgba(0,0,0,.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem;
+    font-size: clamp(1.7rem, 9vmin, 4.4rem); line-height: 1; padding: 0; min-width: 0; min-height: 0;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pad-zone button small { font-size: .32em; font-weight: 800; opacity: .92; }
+  .pad-zone .rpad-hard { background: linear-gradient(180deg, #fb7185, #e11d48 55%, #9f1239); border-color: #fecdd3; }
+  .pad-zone .rpad-hold, .pad-zone .rpad-rot { font-size: clamp(1.2rem, 6vmin, 3rem); }
+  .pad-zone .rpad-soft { font-size: clamp(1.4rem, 7.5vmin, 3.6rem); }
+  .pad-zone button.pressed {
+    filter: brightness(1.3); transform: translateY(3px) scale(.985);
+    box-shadow: 0 2px 0 rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.5);
+  }
+  .pad-toasts {
+    position: absolute; left: 50%; top: 2.5rem; transform: translateX(-50%); z-index: 6;
+    display: flex; flex-direction: column; gap: .2rem; pointer-events: none; width: min(92%, 26rem);
+  }
   .remote-toast {
-    font-size: .8rem; font-weight: 800; line-height: 1.3; padding: .3rem .5rem; border-radius: 10px;
-    background: rgba(15,23,42,.72); border: 1px solid rgba(255,255,255,.28); color: #e2e8f0;
-    animation: toast-in .22s ease-out;
+    font-size: .8rem; font-weight: 800; line-height: 1.3; padding: .3rem .5rem; border-radius: 10px; text-align: center;
+    background: rgba(15,23,42,.86); border: 1px solid rgba(255,255,255,.28); color: #e2e8f0;
   }
   .remote-toast.t-clear { border-color: #6ee7b7; color: #d1fae5; }
-  .remote-toast.t-attack { border-color: #fca5a5; color: #fee2e2; background: rgba(127,29,29,.7); }
+  .remote-toast.t-attack { border-color: #fca5a5; color: #fee2e2; background: rgba(127,29,29,.85); }
   .remote-toast.t-combo { border-color: #fde68a; color: #fef3c7; }
   .remote-toast.t-shield { border-color: #93c5fd; color: #dbeafe; }
   .remote-toast.t-join { border-color: #6ee7b7; color: #d1fae5; }
   .remote-toast.t-ko { border-color: #fca5a5; color: #fee2e2; }
-  @keyframes toast-in { from { transform: translateY(-6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  .remote-pad { flex: 1; min-height: 0; }
-  .remote-pad button.pressed { filter: brightness(1.25); transform: translateY(3px); }
+
   .remote-overlay {
     position: absolute; inset: 0; z-index: 5; display: none; align-items: center; justify-content: center; flex-direction: column; gap: .6rem;
     padding: 1rem; text-align: center; pointer-events: none;
-    background: rgba(8,22,52,.78);
+    background: rgba(8,22,52,.86);
   }
   .remote-overlay.show { display: flex; }
-  .remote-over-title { font-size: 2rem; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.5); }
+  .remote-over-title { font-size: clamp(1.7rem, 9vmin, 3rem); color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.5); }
   .remote-over-sub { font-size: 1rem; color: #cffafe; line-height: 1.5; }
   .remote-over-hint { font-size: .92rem; color: #fde68a; }
+  body.pad-portrait .pad-top { gap: .28rem; padding: .2rem .3rem; }
+  body.pad-portrait .pad-top button { padding: .18rem .42rem; font-size: .8rem; }
+  body.pad-portrait .pad-stats { font-size: .68rem; gap: .3rem; }
+  body.pad-portrait .pad-id { font-size: .86rem; }
+  body.pad-portrait .pad-id .conn-badge { font-size: .6rem; padding: .06rem .32rem; }
+  body.pad-portrait .pad-zone { gap: .35rem; padding: .3rem .35rem .5rem; }
+
+  /* 가로(짧은 높이) 폰: 참가 화면이 스크롤 없이 한 화면에 (1탭 입장 버튼이 항상 보이게) */
+  body.compact #screen-roomjoin .topbar { padding: .2rem .4rem; }
+  body.compact #screen-roomjoin .topbar button { padding: .3rem .7rem; font-size: .85rem; min-height: 2rem; }
+  body.compact .join-card { margin: .3rem auto 0; padding: .5rem .8rem .55rem; gap: .28rem; max-width: 32rem; }
+  body.compact .join-lead { display: none; }
+  body.compact .join-card .join-label { display: none; }
+  body.compact .join-code-big { font-size: 2.1rem; }
+  body.compact .join-input { min-height: 2.5rem; padding: .3rem .6rem; font-size: 1.15rem; }
+  body.compact #joinCode { font-size: 1.8rem; }
+  body.compact .join-card .join-go { min-height: 2.9rem; padding: .5rem 1rem; font-size: 1.15rem; margin-top: .25rem; }
+  body.compact .join-card .join-status { min-height: .9rem; font-size: .78rem; margin: 0; }
+  body.compact .join-card .tv-room-note { display: none; }
+
+  /* ============================================================
+     v2 — 전 모드 대화면 · 무끊김 성능 모드 · TV 해상도 자동 맞춤
+     (혼자·둘이·여럿이·TV 방 공통 / 폰 게임 화면 규칙은 그대로)
+     ============================================================ */
+
+  /* ---------- 1) 무끊김 성능 모드 (기본 켜짐, 옵션 ㊿에서 끌 수 있음) ---------- */
+  body.perf-mode .bg-grain,
+  body.perf-mode .bg-rays,
+  body.perf-mode .bg-aurora,
+  body.perf-mode .bg-shade { display: none !important; }
+  body.perf-mode h1.logo .title-tile { animation: none !important; filter: none !important; } /* margin-bottom·drop-shadow 제거 */
+  body.perf-mode .menu svg, body.perf-mode .panel-3d, body.perf-mode .multi-card { filter: none !important; }
+  body.perf-mode .title-3d { text-shadow: 0 2px 0 #1d4ed8, 0 4px 0 #1e3a8a !important; }
+  body.perf-mode.in-game .bg-wrap { transform: none !important; transition: none !important; will-change: auto !important; }
+  body.perf-mode.in-game .bg-photo { animation: none !important; transform: scale(1.012) !important; will-change: auto !important; transition: none !important; }
+  body.perf-mode * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.perf-mode.in-game canvas.board { box-shadow: 0 0 0 2px rgba(255,255,255,.34), 0 6px 14px rgba(2,12,32,.4) !important; }
+  body.perf-mode .mini-box { box-shadow: 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+  body.perf-mode .game-top { box-shadow: none !important; }
+  body.perf-mode .player-name { box-shadow: none !important; }
+  body.perf-mode .menu .btn-3d::before,
+  body.perf-mode .multi-card::before,
+  body.perf-mode #nextRoundBtn::before { animation: none !important; }
+  body.perf-mode .fever-fill { animation: none !important; }
+  body.perf-mode .combo-box.hot { animation: none !important; }
+  body.perf-mode .touch-pad button, body.perf-mode .duo-pad button, body.perf-mode .pad-zone button { animation: none !important; }
+  body.perf-mode .danger-edge { box-shadow: inset 0 0 0 .35rem rgba(239,68,68,.8) !important; }
+  body.perf-mode .result-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.perf-mode .trophy { filter: none !important; }
+
+  /* ---------- 2) 플레이 화면 대화면 배치 (TV·큰 화면 공통) ---------- */
+  .col-row { display: flex; gap: .35rem; align-items: stretch; min-height: 0; min-width: 0; flex: 1; width: 100%; justify-content: center; }
+
+  body:not(.phone-game) #screen-game { --strip-h: clamp(3.6rem, 8.6vh, 7.5rem); }
+  body:not(.phone-game) #screen-game .game-top { padding: .12rem .45rem; gap: .42rem; }
+  body:not(.phone-game) #screen-game .game-top button { padding: .16rem .7rem; min-height: 1.7rem; font-size: .95rem; border-radius: 10px; }
+  body:not(.phone-game) #screen-game #roundLabel { font-size: 1rem; }
+  body:not(.phone-game) #screen-game #trackLabel { font-size: .84rem; }
+  body:not(.phone-game) #screen-game #winLabel { font-size: 1rem; }
+  body:not(.phone-game) #screen-game .game-main { padding: .1rem .18rem; gap: .22rem; }
+  body:not(.phone-game) #screen-game .player-col { gap: 0; }
+  body:not(.phone-game) #screen-game .player-name {
+    font-size: clamp(1rem, 2vh, 2.4rem); padding: .1rem .8rem; line-height: 1.22; top: 0; left: 0;
+    border-width: 2px; letter-spacing: .02em;
+  }
+  body:not(.phone-game) #screen-game .col-row { gap: .35rem; }
+  body:not(.phone-game) #screen-game .board-shell { flex: 0 0 auto; min-height: 0; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+  body:not(.phone-game) #screen-game .side-panel { flex: none; display: flex; flex-direction: column; gap: .45rem; padding-top: 0; min-height: 0; }
+  body:not(.phone-game) #screen-game .mini-box { padding: .35rem .45rem; border-radius: 12px; }
+  body:not(.phone-game) #screen-game .mini-box .label { font-size: .84rem; }
+  body:not(.phone-game) #screen-game .mini-box .value { font-size: 1.4rem; }
+  body:not(.phone-game) #screen-game .mini-box canvas.hold-canvas { height: var(--hold-h); width: auto; max-width: 100%; }
+  body:not(.phone-game) #screen-game .mini-box canvas.next-canvas { height: var(--next-h); width: auto; max-width: 100%; }
+  body:not(.phone-game) #screen-game .mission-value { font-size: .82rem !important; line-height: 1.35; }
+
+  /* 넓은 사이드 패널(1~2인): 남는 가로 공간을 살려 글씨·미리보기를 더 크게 (소파 3m 가독성) */
+  body:not(.phone-game) #screen-game .side-panel.big-panel { gap: .55rem; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mini-box { padding: .45rem .55rem; border-radius: 14px; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mini-box .label { font-size: 1.05rem; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mini-box .value { font-size: 2.1rem; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mini-box canvas.hold-canvas { height: 4.6rem; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mini-box canvas.next-canvas { height: 12rem; max-height: 34vh; }
+  body:not(.phone-game) #screen-game .side-panel.big-panel .mission-value { font-size: 1rem !important; }
+
+  /* 4~5인: 보드가 가로 폭에 걸릴 때는 패널을 보드 아래 가로 스트립으로 내려 보드를 최대로 키운다 */
+  body:not(.phone-game) #screen-game[data-fit="strip"] .col-row { flex-direction: column; align-items: center; justify-content: center; gap: .15rem; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .board-shell { flex: 0 0 auto; width: auto; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel {
+    width: 100%; height: var(--strip-h); flex: none; flex-direction: row; align-items: stretch;
+    gap: .22rem; padding: 0; overflow: hidden;
+  }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .mini-box {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: .12rem .25rem; border-radius: 10px; text-align: center; min-width: 0; overflow: hidden;
+  }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .hold-box { flex: 0 0 3.3rem; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .next-box { flex: 1.7; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .score-box { flex: 1.35; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .fever-box,
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .combo-box { flex: .9; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .mission-box { display: none; }
+  body:not(.phone-game) #screen-game[data-fit="strip"][data-players="5"] .side-panel .fever-box,
+  body:not(.phone-game) #screen-game[data-fit="strip"][data-players="5"] .side-panel .combo-box { display: none; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .mini-box .label { font-size: .7rem; letter-spacing: .04em; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .mini-box .value { font-size: 1.2rem; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel canvas.hold-canvas { height: 2.6rem; width: auto; margin: 0; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel canvas.next-canvas { height: 2.6rem; width: auto; max-width: 100%; margin: 0; }
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .fever-bar,
+  body:not(.phone-game) #screen-game[data-fit="strip"] .side-panel .combo-bar { margin-top: .15rem; height: .42rem; }
+  /* 5인은 보드 5개가 폭에 꽉 차서 간격을 최소로 */
+  body:not(.phone-game) #screen-game[data-fit="strip"][data-players="5"] .game-main { gap: .12rem; padding: .08rem .1rem; }
+  body:not(.phone-game) #screen-game[data-fit="strip"][data-players="5"] .col-row { gap: .08rem; }
+  body:not(.phone-game) #screen-game[data-fit="strip"][data-players="5"] .player-name { font-size: clamp(.9rem, 1.7vh, 2rem); padding: .06rem .5rem; }
+
+  /* TV 가장자리 안전 여백 (오버스캔 대응, 옵션 TV) */
+  body.tv-safe:not(.phone-game) #screen-game { padding: 1.5vmin; }
+  body.tv-safe:not(.phone-game) #screen-roomhost { padding: 1.5vmin 1.8vmin; }
+
+  /* ---------- 3) 홈 첫 화면: TV 방 만들기 크게 ---------- */
+  .hero-tv {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem;
+    width: 100%; max-width: 46rem; margin: .55rem auto 0; padding: .8rem 1rem; min-height: 4.3rem;
+    border-radius: 22px; border: 2px solid rgba(165,243,252,.9);
+    background: linear-gradient(90deg,#06b6d4,#2563eb 55%,#7c3aed);
+    font-size: clamp(1.3rem, 5.6vw, 1.95rem); color: #fff;
+    box-shadow: 0 8px 0 rgba(0,0,0,.45), 0 14px 30px rgba(37,99,235,.45), inset 0 2px 0 rgba(255,255,255,.5);
+  }
+  .hero-tv .hero-tv-sub { font-size: .72em; font-weight: 800; opacity: .96; letter-spacing: 0; }
+  .hero-tv:active { transform: translateY(4px); }
+  /* TV(큰 화면)에서는 인사말·설명 줄을 숨기고 첫 줄에 크게 */
+  @media (min-width: 900px) {
+    .hero-tv { padding: 1rem 1.2rem; min-height: 5.2rem; font-size: 2.1rem; }
+  }
+
+  /* ---------- 4) 방 참가 화면: 1탭 초간편 ---------- */
+  .join-lead { margin: .1rem 0 .3rem; text-align: center; font-size: 1rem; color: #fde68a; line-height: 1.45; }
+  .join-lead b { color: #fff; }
+  .join-code-box { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+  .join-code-big {
+    font-size: 3.1rem; letter-spacing: .22em; color: #fff; padding: .05em .2em .05em .4em; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(12,74,110,.65), rgba(8,30,66,.8)); border: 2px solid rgba(125,211,252,.65);
+  }
+  .join-code-edit {
+    border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(34,66,110,.75);
+    color: #e0f2fe; font-weight: 800; font-size: .9rem; padding: .45rem .8rem; min-height: 2.4rem;
+  }
+  .join-row { display: flex; flex-direction: column; gap: .2rem; }
+  .join-go { padding: 1.05rem 1rem; font-size: 1.45rem; border-radius: 18px;
+    background: linear-gradient(90deg,#10b981,#06b6d4 55%,#2563eb);
+    box-shadow: 0 8px 0 rgba(0,0,0,.45), 0 14px 26px rgba(6,182,212,.4), inset 0 2px 0 rgba(255,255,255,.55); min-height: 4rem; }
+  .join-go:active { transform: translateY(4px); }
+
+  /* ---------- 5) TV 게임 화면: 폰 연결 상태 미니 표시 ---------- */
+  .tv-conn-mini {
+    display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+    font-size: .86rem; font-weight: 900; color: #d1fae5;
+    background: rgba(5,150,105,.35); border: 1px solid rgba(110,231,183,.65); border-radius: 999px; padding: .1rem .7rem;
+  }
+  .tv-conn-mini:empty { display: none; }
+  .tv-conn-mini .off { color: #fecaca; }
+
 </style>
 </head>
 <body>
@@ -1242,6 +1449,7 @@
       <span class="title-3d" style="margin-left:.18em;color:#fff" aria-hidden="true">대전</span>
     </h1>
     <p class="subtitle">버튼 하나로 바로 시작해요. 가로 화면이 메인이에요</p>
+    <button type="button" class="btn-3d font-display hero-tv" id="tvRoomHero" data-go="room">📺 TV 방 만들기 (1~5명)<span class="hero-tv-sub">TV에 띄우고 폰으로 조작 · 1명만 들어와도 바로 혼자 시작!</span></button>
     <button type="button" class="btn-3d font-display rotate-btn" id="rotateBtn" aria-pressed="false">⟳ 가로 모드로 돌리기</button>
 
     <nav class="menu" aria-label="게임 모드 선택">
@@ -1269,7 +1477,7 @@
       </button>
     </nav>
     <div class="sub-row">
-      <button type="button" class="btn-3d g-room" id="tvRoomBtn" data-go="room">📺 TV 방 만들기</button>
+      <button type="button" class="btn-3d g-room" id="tvRoomBtn" data-go="room">📺 TV 방 만들기 (1~5명)</button>
       <button type="button" class="btn-3d g-tv" data-go="tvguide">TV 연결</button>
       <button type="button" class="btn-3d" data-go="ranking" style="background:linear-gradient(90deg,#eab308,#ca8a04)">가족 랭킹</button>
       <button type="button" class="btn-3d g-opt" id="optionsToggle" aria-expanded="false"><span id="optionsToggleLabel">옵션 ▼</span></button>
@@ -1361,6 +1569,7 @@
       <span class="font-display" id="roundLabel">1판</span>
       <span id="trackLabel" style="color:#a5f3fc;font-size:.92rem"></span>
       <span class="spacer"></span>
+      <span id="tvConnMini" class="tv-conn-mini" aria-live="off"></span>
       <span id="winLabel" class="font-display"></span>
       <button type="button" id="padsToggle" style="display:none">조작 버튼</button>
       <button type="button" id="controllerBtn">조작만</button>
@@ -1393,13 +1602,13 @@
   <!-- ================= TV 방 만들기 (실시간 방 코드 · QR · 입장 대기실) ================= -->
   <main id="screen-roomhost" class="wrap hidden" aria-label="TV 방 만들기 · 실시간 방 코드">
     <div class="topbar">
-      <button type="button" class="btn-3d" style="background:linear-gradient(90deg,#7c93b8,#475569);padding:.65rem 1.3rem;font-size:1.05rem" id="tvRoomExit">← 홈으로 (방 닫기)</button>
-      <div class="font-display" style="font-size:1.35rem">📺 TV 방 만들기 · 실시간 대전</div>
+      <button type="button" class="btn-3d" style="background:linear-gradient(90deg,#7c93b8,#475569);padding:.5rem 1.1rem;font-size:1rem" id="tvRoomExit">← 홈으로 (방 닫기)</button>
+      <div class="font-display" style="font-size:1.3rem">📺 TV 방 만들기 · 1~5명</div>
       <span style="width:6rem"></span>
     </div>
     <section class="tv-room-grid">
       <div class="panel-3d tv-room-code-card" aria-label="방 코드와 QR 코드">
-        <div class="tv-room-label">폰 카메라로 <b>QR</b>을 찍거나, 폰에서 <b>같은 주소?room=코드</b>로 들어오세요</div>
+        <div class="tv-room-label">폰 카메라로 <b>QR</b>을 찍으면 <b>닉네임 자동 입력 · 버튼 한 번</b>으로 바로 조작 시작!</div>
         <div class="tv-room-code font-display" id="tvRoomCode" aria-live="polite">----</div>
         <canvas id="tvRoomQr" width="680" height="680" aria-label="방 입장 QR 코드"></canvas>
         <div class="tv-room-url" id="tvRoomUrl"></div>
@@ -1409,57 +1618,62 @@
         <h2 class="font-display" style="color:#6ee7b7;margin:0">입장한 플레이어 <span id="tvRoomCount">0 / 5</span></h2>
         <ol class="tv-slot-list" id="tvSlotList"></ol>
         <button type="button" class="btn-3d font-display tv-start-btn" id="tvRoomStart" disabled>▶ 게임 시작</button>
-        <p class="tv-room-hint" id="tvRoomHint">폰에서 입장하면 게임 시작 버튼이 켜져요 · 최대 5명</p>
+        <p class="tv-room-hint" id="tvRoomHint">폰에서 입장하면 버튼이 켜져요 · <b>1명만 들어와도 바로 혼자 시작!</b> 2~5명이면 대전</p>
         <p class="tv-room-note">무료 PeerJS(WebRTC DataChannel)로 TV와 폰이 직접 연결돼요(서버 비용 0원). 통신사·공유기 방화벽에 따라 P2P가 막히면 TURN 서버가 없는 이 방식에서는 연결이 안 될 수 있어요 — 같은 Wi-Fi에서는 보통 연결돼요. 같은 브라우저에서 탭으로 열면 로컬 연결(BroadcastChannel)로도 동작해요. 화면 위 배지로 실제 P2P인지 로컬 연결인지 구분해서 보여 줘요.</p>
       </div>
     </section>
   </main>
 
-  <!-- ================= 폰: 방 코드로 참가 ================= -->
+  <!-- ================= 폰: 방 코드로 참가 (1탭 초간편) ================= -->
   <main id="screen-roomjoin" class="wrap hidden" aria-label="방 코드로 참가하기">
     <div class="topbar">
-      <button type="button" class="btn-3d" style="background:linear-gradient(90deg,#7c93b8,#475569);padding:.65rem 1.3rem;font-size:1.05rem" id="joinBack">← 홈으로</button>
-      <div class="font-display" style="font-size:1.3rem">📱 방 코드로 참가</div>
+      <button type="button" class="btn-3d" style="background:linear-gradient(90deg,#7c93b8,#475569);padding:.5rem 1.1rem;font-size:1rem" id="joinBack">← 홈으로</button>
+      <div class="font-display" style="font-size:1.25rem">📱 TV에 연결</div>
       <span style="width:6rem"></span>
     </div>
     <section class="panel-3d join-card">
-      <label class="join-label" for="joinCode">4자리 방 코드 (TV 화면에 크게 보여요)</label>
-      <input id="joinCode" class="join-input font-display" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4827" autocomplete="off" aria-label="4자리 방 코드" />
-      <label class="join-label" for="joinNick">내 닉네임 (TV에 표시돼요)</label>
-      <input id="joinNick" class="join-input" type="text" maxlength="10" placeholder="예: 홍일" autocomplete="off" aria-label="내 닉네임" />
-      <button type="button" class="btn-3d font-display join-go" id="joinGo">입장하고 무선 컨트롤러 열기 ▶</button>
+      <p class="join-lead" id="joinLead">QR을 찍었으면 준비 끝! <b>아래 버튼 한 번</b>이면 바로 <b>가로 조작 게임패드</b>로 시작해요</p>
+      <div class="join-code-box" id="joinCodeBox">
+        <span class="join-code-big font-display" id="joinCodeBig">----</span>
+        <button type="button" class="join-code-edit" id="joinCodeEdit">코드 바꾸기</button>
+      </div>
+      <div class="join-row" id="joinCodeWrap">
+        <label class="join-label" for="joinCode">4자리 방 코드 (TV 화면에 크게 보여요)</label>
+        <input id="joinCode" class="join-input font-display" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4827" autocomplete="off" aria-label="4자리 방 코드" />
+      </div>
+      <div class="join-row">
+        <label class="join-label" for="joinNick">닉네임 (TV에 표시돼요 · 바꾸지 않아도 돼요)</label>
+        <input id="joinNick" class="join-input" type="text" maxlength="10" placeholder="플레이어1" autocomplete="off" aria-label="내 닉네임" />
+      </div>
+      <button type="button" class="btn-3d font-display join-go" id="joinGo">바로 조작 시작! ▶</button>
       <p class="join-status" id="joinStatus" role="status"></p>
-      <p class="tv-room-note">입장하면 바로 <b>무선 컨트롤러(조작 전용 화면)</b>로 바뀌어요. TV에서 게임을 시작하면 폰에 내 미니 보드·공격 알림·진동이 떠요. QR을 찍었다면 코드가 이미 채워져 있어요.</p>
+      <p class="tv-room-note">입장하면 폰은 <b>가로 조작 게임패드</b>로 자동 전환돼요(가로 고정이 안 되는 브라우저는 화면을 돌려서 보여 줘요). 상단 🔄 버튼으로 세로 조작 화면으로도 바꿀 수 있어요.</p>
     </section>
   </main>
 
-  <!-- ================= 폰: 무선 컨트롤러 (조작 전용 화면) ================= -->
+  <!-- ================= 폰: 무선 컨트롤러 (가로 조작 전용 게임패드) ================= -->
   <main id="screen-remote" aria-label="무선 컨트롤러 (조작 전용 화면)">
-    <div class="game-top remote-top">
+    <div class="pad-top">
       <button type="button" id="remoteExit">← 나가기</button>
-      <span class="font-display" id="remoteTitle">방 ----</span>
-      <span class="spacer"></span>
-      <span class="conn-badge badge-wait" id="remoteBadge" title="연결 상태">⏳ 연결 중…</span>
+      <span class="pad-id"><span class="font-display" id="remoteNick">플레이어</span><span class="conn-badge badge-wait" id="remoteBadge" title="연결 상태">⏳ 연결 중…</span></span>
+      <span class="pad-stats"><b id="remoteScore">0</b><span id="remoteLines">0줄 · Lv.1</span><span id="remoteCombo">콤보 0</span></span>
+      <button type="button" id="remoteOriBtn" aria-label="가로·세로 조작 화면 전환">🔄 세로로</button>
     </div>
-    <div class="remote-info">
-      <div class="remote-board-wrap"><canvas id="remoteMini" width="200" height="400" aria-label="내 미니 보드"></canvas></div>
-      <div class="remote-stats">
-        <div class="remote-nick" id="remoteNick">플레이어</div>
-        <div class="remote-score font-display" id="remoteScore">0</div>
-        <div class="remote-lines" id="remoteLines">0줄 · Lv.1</div>
-        <div class="remote-combo" id="remoteCombo">콤보 0</div>
-        <div class="remote-players" id="remotePlayers"></div>
-        <div class="remote-toasts" id="remoteToasts" aria-live="polite"></div>
+    <div class="pad-zone" id="remotePad">
+      <div class="pad-hand pad-hand-l">
+        <button type="button" class="rpad-left" data-a="left" data-repeat="1" aria-label="왼쪽으로">◀</button>
+        <button type="button" class="rpad-soft" data-a="soft" aria-label="아래로 꾹 누르기">▼<small>꾹 누르기</small></button>
+        <button type="button" class="rpad-right" data-a="right" data-repeat="1" aria-label="오른쪽으로">▶</button>
+      </div>
+      <div class="pad-hand pad-hand-r">
+        <button type="button" class="rpad-hold" data-a="hold">홀드</button>
+        <button type="button" class="rpad-hard" data-a="hard">쾅!<small>한 번에 ↓</small></button>
+        <button type="button" class="rpad-rot" data-a="rotate">회전<small>⟳</small></button>
       </div>
     </div>
-    <div class="controller-pad remote-pad" id="remotePad">
-      <button type="button" class="pad-hold" data-a="hold">홀드</button>
-      <button type="button" class="pad-soft" data-a="soft">아래로 ▼</button>
-      <button type="button" class="pad-rot" data-a="rotate">회전 ⟳</button>
-      <button type="button" class="pad-hard" data-a="hard">쾅! ⬇</button>
-      <button type="button" class="pad-left" data-a="left" data-repeat="1" aria-label="왼쪽으로">◀</button>
-      <button type="button" class="pad-right" data-a="right" data-repeat="1" aria-label="오른쪽으로">▶</button>
-    </div>
+    <div class="pad-toasts" id="remoteToasts" aria-live="polite"></div>
+    <span id="remoteTitle" hidden></span>
+    <span id="remotePlayers" hidden></span>
     <div class="remote-overlay" id="remoteOverlay" role="status">
       <div class="remote-over-title font-display" id="remoteOverTitle"></div>
       <div class="remote-over-sub" id="remoteOverSub"></div>
@@ -1543,6 +1757,8 @@ const OPTION_FEATURES = [
   ["vibCombo","진동③","콤보마다 진동 길어지기","콤보가 쌓일수록 진동 펄스가 더 많아지고 길어져요",true],
   ["vibDanger","진동④","위험하면 진동 경고","블록이 높이 쌓이면 심장 박동처럼 진동으로 경고해요",true],
   ["vibWin","진동⑤","승리하면 진동 세리머니","이기면 축하 리듬으로 길게 울려요",true],
+  ["perfMode","㊿","무끊김 성능 모드 (기본 켜짐)","게임·조작 화면에서 배경 반짝임·무거운 그림자·불필요한 파티클을 줄여 보드가 부드럽게 움직여요. 끄면 장식 효과를 최대로 켜요",true],
+  ["tvSafe","TV","TV 가장자리 안전 여백","TV 테두리가 잘리는 경우(오버스캔) 보드와 버튼을 화면 안쪽으로 조금 들여요",false],
 ];
 const options = {};
 for (const [key,,,,def] of OPTION_FEATURES) options[key] = def;
@@ -4688,16 +4904,21 @@ function drawBoard(view, now){
   const frame = Math.max(5, W * 0.018);
   const bw = W - frame * 2, bh = H - frame * 2;
   const cell = bw / COLS;
-  ctx.clearRect(0, 0, W, H);
-  ctx.drawImage(boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, bgRevealProgress(game.lines)), 0, 0);
-  ctx.save();
-  roundRect(ctx, frame, frame, bw, bh, frame * .8); ctx.clip();
   // 쌓인 블록 (착 붙은 칸은 살짝 눌리는 연출 중에는 직접 그린다)
   const squashAge = now - view.lockAt;
   const squashOn = options.squashFx && squashAge < 190 && view.lockCells.length > 0;
   // ① 줄 없애면 블록 춤추기: 쌓인 블록이 좌우로 흔들리고 통통 뛴다
   const danceOn = options.blockDance && !REDUCED_MOTION && view.danceUntil && now < view.danceUntil;
-  if (!squashOn && !danceOn && prefs.skin !== "animal"){
+  const staticOn = !squashOn && !danceOn && (isPerfMode() || prefs.skin !== "animal"); // v2: 성능 모드면 모든 스킨을 한 장으로 합쳐 그린다
+  const revealP = bgRevealProgress(game.lines);
+  ctx.clearRect(0, 0, W, H);
+  if (staticOn) ctx.drawImage(staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, revealP), 0, 0);
+  else ctx.drawImage(boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, revealP), 0, 0);
+  ctx.save();
+  roundRect(ctx, frame, frame, bw, bh, frame * .8); ctx.clip();
+  if (staticOn){
+    /* 배경 + 쌓인 블록을 이미 한 장으로 그렸다 */
+  } else if (!squashOn && !danceOn){
     ctx.drawImage(settledLayer(view, W, H, frame, cell, palette), 0, 0);
   } else {
     const danceSpan = danceOn ? Math.max(1, view.danceUntil - (view.danceAt || now)) : 1;
@@ -4730,7 +4951,7 @@ function drawBoard(view, now){
     }
   }
   // 보드 안 빛 먼지: 공기감이 생기게 반짝이며 떠다닌다 (결정적 위치라 흔들리지 않는다)
-  if (!REDUCED_MOTION){
+  if (!REDUCED_MOTION && !isPerfMode()){
     ctx.save(); ctx.globalCompositeOperation = "lighter";
     for (let i = 0; i < 26; i++){
       const seed = i * 127.1;
@@ -4820,7 +5041,7 @@ function drawBoard(view, now){
       if (isFaceSkin())
         drawPieceFace(ctx, activePx, cell, p.type, p.item ? ITEM_ICON[p.item] : null, game.stackHeight >= 15); // ③ 위험하면 놀란 표정
       // 실시간 광택 띠: 스프라이트 캐시에 얼어 있던 빛이 실제로 흘러간다
-      if (!REDUCED_MOTION && cell >= 15){
+      if (!REDUCED_MOTION && cell >= 15 && !isPerfMode()){
         const sweepP = ((now % 1500) / 1500) * 1.9 - 0.45;
         ctx.save();
         ctx.beginPath();
@@ -4859,7 +5080,7 @@ function drawBoard(view, now){
     view._glass = glass;
   }
   ctx.fillStyle = view._glass; ctx.fillRect(frame, frame, bw, bh);
-  if (!REDUCED_MOTION){
+  if (!REDUCED_MOTION && !isPerfMode()){
     const sweep = ((now % 7600) / 7600) * bw * 1.7 - bw * 0.35;
     ctx.beginPath();
     ctx.moveTo(frame + sweep, frame);
@@ -5408,6 +5629,8 @@ function showScreen(name){
     cancelCountdown(); stopLoop(); clearAllInputs();
     applyBackground();
   }
+  if (typeof syncUiScale === "function") syncUiScale();
+  if (typeof syncPadLayout === "function") syncPadLayout();
 }
 /* 가로(높이가 짧을 때)·강제 가로에서는 compact 배치를 켜서 화면이 잘리지 않게 한다 */
 function syncCompact(){
@@ -5417,6 +5640,7 @@ function syncCompact(){
   // 화면 크기로 구분한다: 폰 화면(phone-game)에서는 내 보드 크게·상대 보드 작게, 내 조작 버튼만,
   // TV·큰 화면에서는 모든 보드가 다 나오고 조작 버튼은 안 나온다 (조작은 폰에서)
   document.body.classList.toggle("phone-game", shortLandscape || forced || window.innerWidth <= 640);
+  if (typeof syncUiScale === "function") syncUiScale();
 }
 function clickSound(){ setTimeout(() => { sound.ensure(); sound.click(); }, 0); }
 /* 강제 가로 켜고 끄기: 홈 버튼과 조작 전용 화면 버튼이 같은 상태를 공유한다 */
@@ -5477,6 +5701,7 @@ function buildHome(){
       btn.setAttribute("aria-pressed", String(options[key]));
       if (key === "blindItem") syncBlindTime();
       if (key === "bigScreen"){ document.body.classList.toggle("big-screen", options.bigScreen); requestAnimationFrame(resizeBoards); }
+      if (key === "perfMode" || key === "tvSafe"){ try { applyPerfMode(); } catch (err) {} requestAnimationFrame(resizeBoards); }
       if (key === "vibration" && options[key]) vibratePattern([180, 80, 260], true);
       clickSound();
     });
@@ -5647,8 +5872,8 @@ function showGuide(kind){
     body.innerHTML =
       '<h2 class="font-display" style="color:#6ee7b7">결론부터: 📺 TV 방 만들기 → 폰으로 QR 스캔 → 바로 대전!</h2>' +
       '<ol class="guide-list">' +
-      "<li><b>TV·PC·태블릿(큰 화면):</b> 홈의 <b>📺 TV 방 만들기</b>를 누르면 <b>4자리 방 코드</b>와 <b>QR 코드</b>가 크게 떠요.</li>" +
-      "<li><b>폰:</b> 카메라로 QR을 찍거나 <b>코드로 참가하기</b>에서 코드·닉네임을 넣으면 곧바로 <b>무선 컨트롤러</b>로 바뀌어요. 같은 와이파이에 있으면 보통 바로 연결돼요.</li>" +
+      "<li><b>TV·PC·태블릿(큰 화면):</b> 홈 첫 화면의 <b>📺 TV 방 만들기 (1~5명)</b>을 누르면 <b>4자리 방 코드</b>와 <b>QR 코드</b>가 크게 떠요. <b>1명만 들어와도 ▶ 혼자 시작</b>, 2~5명이면 대전!</li>" +
+      "<li><b>폰:</b> 카메라로 QR을 찍으면 <b>닉네임이 자동으로 채워지고</b>, <b>바로 조작 시작!</b> 버튼 한 번이면 곧바로 <b>가로 조작 게임패드</b>로 바뀌어요(기기가 가로로 자동 전환). 🔄 버튼으로 세로 조작 화면으로도 바꿀 수 있어요.</li>" +
       "<li><b>연결 배지:</b> 🟢 P2P(WebRTC 직접 연결) · 🟡 로컬(같은 브라우저 탭 테스트) · 🟠 재연결 중 — 통신사·공유기 방화벽에 따라 P2P가 막히면(TURN 없음) 연결이 안 될 수 있어요.</li>" +
       "<li><b>화면 보내기(미러링)도 그대로 돼요 — 갤럭시:</b> 화면 위에서 아래로 쓸어내려 <b>Smart View</b>를 누르고 우리 집 TV를 고르세요.</li>" +
       "<li><b>아이폰:</b> 제어센터에서 <b>화면 미러링</b>을 누르고 TV를 고르세요.</li>" +
@@ -6317,7 +6542,7 @@ let _frameNo = 0, _dangerShown = null;
 function loop(ts){
   rafId = requestAnimationFrame(loop);
   _frameNo++;
-  const dt = Math.min(100, ts - lastTs); lastTs = ts;
+  const dt = Math.min(50, ts - lastTs); lastTs = ts; // v2: 프레임이 밀릴 때 점프(끊김)를 줄이도록 클램프
   if (!paused && !counting && !roundOver){
     for (const pl of players){
       if (pl.cpu) pl.cpu.update(dt);
@@ -6353,7 +6578,7 @@ function loop(ts){
     } catch (err) { /* 한 보드 그리기가 실패해도 게임은 계속 돈다 */ }
     const blindLeft = pl.blindUntil - Date.now();
     const showBlind = options.blindItem && !pl.cpu && blindLeft > 0;
-    pl.els.blind.style.display = showBlind ? "flex" : "none";
+    if (pl._blindShown !== showBlind){ pl._blindShown = showBlind; pl.els.blind.style.display = showBlind ? "flex" : "none"; }
     if (showBlind && pl.els.blindSec){
       const secLeft = Math.ceil(blindLeft / 1000);
       if (pl._blindSec !== secLeft){ pl._blindSec = secLeft; pl.els.blindSec.textContent = secLeft + "초"; }
@@ -6598,10 +6823,13 @@ function resizeBoards(){
 }
 function onViewportChange(){
   syncCompact();
+  syncUiScale();
   applyBackground(bgCycleShown); // 세로↔가로로 돌면 방향에 맞는 배경 파일로 바꾼다
-  requestAnimationFrame(resizeBoards);
-  setTimeout(resizeBoards, 120);
-  setTimeout(resizeBoards, 340); // 회전 애니메이션이 끝난 뒤 한 번 더 맞춘다
+  requestAnimationFrame(() => { syncUiScale(); resizeBoards(); });
+  clearTimeout(onViewportChange._t1); clearTimeout(onViewportChange._t2);
+  onViewportChange._t1 = setTimeout(() => { syncUiScale(); resizeBoards(); if (typeof syncPadLayout === "function") syncPadLayout(); }, 120);
+  onViewportChange._t2 = setTimeout(resizeBoards, 340); // 회전 애니메이션이 끝난 뒤 한 번 더 맞춘다
+  if (typeof syncPadLayout === "function") syncPadLayout();
 }
 window.addEventListener("resize", onViewportChange);
 window.addEventListener("orientationchange", onViewportChange);
@@ -7371,9 +7599,22 @@ bindTap($("hardDropPreviewBtn"), playHardDropPreview);
     return true;
   };
   let lastTickAt = 0;
+  let perfSkipped = false;
   const tick = now => {
     requestAnimationFrame(tick);
     const inGame = document.body.classList.contains("in-game"); // 게임 중에는 장식을 줄여 보드 프레임에 양보
+    // v2 무끊김 성능 모드: 게임·조작 화면에서는 배경 캔버스(1920×1080 두 장)를 아예 그리지 않는다
+    if ((isPerfMode() && (inGame || window.innerWidth >= 1000)) || document.hidden){
+      if (isPerfMode() && inGame && !perfSkipped){
+        perfSkipped = true;
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (wcanvas){ wctx.setTransform(1, 0, 0, 1, 0, 0); wctx.clearRect(0, 0, wcanvas.width, wcanvas.height); }
+        walkers.length = 0; danceNotes.length = 0; footprints.length = 0; dusts.length = 0;
+      }
+      lastTickAt = now;
+      return;
+    }
+    perfSkipped = false;
     // 춤·장식은 홈·게임 모두 60fps로 그린다. 120Hz 화면에서도 한 프레임 걸러 그려
     // 춤 중간 동작이 1/60초마다 한 번씩 정확히 나오고, 그리기 비용은 절반으로 준다.
     if (now - lastTickAt < 14.5) return;
@@ -7543,13 +7784,16 @@ bindTap($("hardDropPreviewBtn"), playHardDropPreview);
 /* 배경은 지금 방향·테마 한 장만 받고, 다음 장은 preloadNextBackground가 한가할 때 받는다 */
 (function drawDemoIdle(){ const draw = () => { const c = $("hardDropDemo"); if (!c) return; const x = c.getContext("2d"); x.setTransform(c.width / 300, 0, 0, c.height / 240, 0, 0); x.clearRect(0, 0, 300, 240); x.strokeStyle = "rgba(186,230,253,0.25)"; for (let i = 1; i < 10; i++){ x.beginPath(); x.moveTo(i * 30, 0); x.lineTo(i * 30, 240); x.stroke(); } for (let i = 1; i < 8; i++){ x.beginPath(); x.moveTo(0, i * 30); x.lineTo(300, i * 30); x.stroke(); } const pal = PALETTES[0]; const cellsPx = shapeCells("T", 0).map(s2 => ({ x: (s2.x + 3) * 30, y: s2.y * 30 })); for (const cp of cellsPx) drawCell(x, cp.x, cp.y, 30, pal.colors.T, { type: "T", active: true, noFace: true }); if (isFaceSkin()) drawPieceFace(x, cellsPx, 30, "T", null); for (let i = 0; i < 10; i++) if (i < 3 || i > 5) drawCell(x, i * 30, 210, 30, pal.colors.G, { type: "G" }); x.font = "800 17px system-ui, sans-serif"; x.textAlign = "center"; x.fillStyle = "#ffffff"; x.fillText("버튼을 누르면 쾅 떨어져요", 150, 130); }; window.__redrawDemoIdle = draw; draw(); })();
 
+
 /* ============================================================
-   ⑥ 실시간 방 코드 대전 — TV 호스트 + 폰 무선 컨트롤러
+   ⑥ 실시간 방 코드 대전 — TV 호스트 + 폰 무선 컨트롤러 (v2)
    - TV(호스트)가 권위 있는(authoritative) 게임 화면: 1~5명 보드 전체·BGM·효과음·승패 연출
-   - 폰: 닉네임 입력 후 자동으로 무선 컨트롤러(조작 전용 화면)로 전환, input 저지연 전송
-         + 자기 미니 보드/공격 알림/진동 수신
+   - 폰: QR(?room=XXXX) → 닉네임 자동값 + [바로 조작 시작!] 원탭 → 가로 조작 게임패드
+         (기기 가로 고정 시도 → 미지원 브라우저는 화면 90도 회전 폴백, 🔄 버튼으로 세로 전환·localStorage 기억)
    - 전송 계층(서버 비용 0원):
        ① PeerJS(WebRTC DataChannel, 무료 클라우드 시그널링) — 다른 기기끼리 실제 P2P
+          · 폰→TV 입력은 초경량 문자열 패킷("i<seq><L|R|T|D|H|S|s|o>"), reliable:false(순서 보장 없이 저지연)
+          · TV→폰 스냅샷은 바뀐 것만(dirty) 약 9Hz 로 전송, 폰이 보드를 안 볼 땐 보드 문자열 생략
        ② BroadcastChannel(+localStorage 이벤트) — 같은 브라우저/탭 테스트용 로컬 폴백
      화면 배지로 지금 실제 P2P 인지 로컬 연결인지 솔직히 구분해 보여 준다.
      TURN 서버가 없으므로 통신사/방화벽 환경에 따라 P2P 가 안 될 수 있다 (안내 문구에 명시).
@@ -7558,10 +7802,14 @@ const ROOM_MAX_PLAYERS = 5;
 const ROOM_PEER_PREFIX = "tfm-tetris-tv-";   // PeerJS 호스트 ID = 접두어 + 4자리 방 코드
 const ROOM_BC_PREFIX = "tfm-tetris-room-";   // BroadcastChannel 이름 = 접두어 + 방 코드
 const ROOM_SLOT_COLORS = ["#7dd3fc", "#fda4af", "#86efac", "#fde047", "#d8b4fe"];
+const ROOM_PAD_KEY = "tfm-tetris-pad-orient";
 const ROOM_FORCE_LOCAL = (() => {
   try { const q = new URLSearchParams(location.search); return q.get("transport") === "local" || q.get("local") === "1"; }
   catch (e) { return false; }
 })();
+/* 폰→TV 입력 코드: 1글자 (초경량 패킷) */
+const ROOM_INPUT_CODE = { left: "L", right: "R", rotate: "T", hard: "D", hold: "H", soft: "S", softOn: "s", softOff: "o" };
+const ROOM_INPUT_ACTION = { L: "left", R: "right", T: "rotate", D: "hard", H: "hold", S: "soft", s: "softOn", o: "softOff" };
 
 const room = {
   // --- TV 호스트 ---
@@ -7573,7 +7821,10 @@ const room = {
   phonePeer: null, conn: null, phoneBc: null, phoneMid: 0,
   lastHostMsgAt: 0, seenMid: new Set(), phoneWatch: 0, reconnectTimer: 0, lastPeerTry: 0, joinCode: "",
   lastSnap: null, paletteIdx: 0, over: false, round: 1, players: [],
+  // --- v2 ---
+  inputSeq: 0, lastSnapMid: -1, maxHostMid: 0, wantBoard: false, padMode: "landscape", orientInfo: "", _rotToastShown: false,
 };
+try { if (localStorage.getItem(ROOM_PAD_KEY) === "portrait") room.padMode = "portrait"; } catch (e) {}
 window.__tetrisRoom = room;
 
 /* ---------- 공통 도우미 ---------- */
@@ -7703,7 +7954,10 @@ function tvHostHeartbeat(){
   let changed = false;
   room.members.forEach(m => {
     if (m.online && now - m.lastSeen > 20000){ m.online = false; changed = true; }
-    if (m.online) tvHostSend(m, { t: "ping", ts: now });
+    if (m.online){
+      // 연결이 최근까지 살아 있었으면 ping, 아니면 먼저 ping 을 보내 살아 있는지 확인
+      tvHostSend(m, { t: "ping", ts: now });
+    }
   });
   if (changed){ tvHostBroadcastRoster(); }
 }
@@ -7718,8 +7972,26 @@ function tvHostAttachConn(conn){
     try { conn.send({ v: 1, room: room.code, from: "tv", to: "*", mid: ++room.hostMid, t: "hello" }); } catch (e) {}
   });
   conn.on("data", data => {
+    // v2 초경량 입력 패킷: "i<seq><actionCode>" (예: i57L) — JSON 봉투를 만들지 않는다
+    if (typeof data === "string"){
+      if (data.length >= 3 && data.charCodeAt(0) === 105){ // 'i'
+        if (!room.hostActive) return;
+        const mem = room.members.find(m => m.conn === conn);
+        if (!mem) return;
+        const code = data.charAt(data.length - 1);
+        const seq = +data.slice(1, data.length - 1) || 0;
+        if (!mem.seenSeq) mem.seenSeq = new Set();
+        if (mem.seenSeq.has(seq)) return;                       // 중복 입력 방지
+        mem.seenSeq.add(seq);
+        if (mem.seenSeq.size > 400){ mem.seenSeq.delete(mem.seenSeq.values().next().value); }
+        mem.lastSeen = Date.now();
+        const a = ROOM_INPUT_ACTION[code];
+        if (a) tvHostApplyInput(mem, a);
+        return;
+      }
+      try { data = JSON.parse(data); } catch (e) { return; }
+    }
     let env = data;
-    if (typeof env === "string"){ try { env = JSON.parse(env); } catch (e) { return; } }
     if (!room.hostActive || !env || env.room !== room.code || !env.from || String(env.from) === "tv") return;
     tvHostHandle(String(env.from), "p2p", env, conn);
   });
@@ -7728,7 +8000,7 @@ function tvHostAttachConn(conn){
     room.members.forEach(m => {
       if (m.conn === conn){ m.conn = null; if (m.via === "p2p"){ m.via = "local"; changed = true; } }
     });
-    if (changed) renderTvLobby();
+    if (changed){ renderTvLobby(); renderTvConnMini(); }
   });
   conn.on("error", () => {});
 }
@@ -7744,21 +8016,25 @@ function tvHostHandle(rid, via, msg, conn){
       const used = new Set(room.members.map(m => m.idx));
       let idx = 0; while (used.has(idx)) idx++;
       mem = { rid, nick: cleanNick(msg.nick, idx), idx, via: via === "p2p" ? "p2p" : "local", conn: via === "p2p" ? conn : null,
-              localOk: via === "local", online: true, lastSeen: now, seenMid: new Set(), joinedAt: now };
+              localOk: via === "local", online: true, lastSeen: now, seenMid: new Set(), joinedAt: now,
+              wantBoard: !!msg.wb, lastSnapSig: "", seenSeq: null };
+      if (via === "p2p" && conn) conn._memRid = rid;
       room.members.push(mem);
       room.members.sort((a, b) => a.idx - b.idx);
       try { sound.ensure(); sound.join(); } catch (e) {}
     } else {
       mem.nick = cleanNick(msg.nick || mem.nick, mem.idx);
-      if (via === "p2p"){ mem.via = "p2p"; mem.conn = conn; }
+      if (via === "p2p"){ mem.via = "p2p"; mem.conn = conn; if (conn) conn._memRid = rid; }
       else { mem.localOk = true; if (mem.via !== "p2p" || !mem.conn) mem.via = "local"; }
       mem.online = true; mem.lastSeen = now;
+      if (msg.wb != null) mem.wantBoard = !!msg.wb;
     }
     const inGame = mode === "room" && players.length > 0 && !roundOver;
+    const inRound = inGame && players.some(p => p.rid === mem.rid); // 지금 이 판에 이미 참여 중인지
     if (inGame && !room.roster.some(r => r.rid === mem.rid)){
       room.roster.push({ rid: mem.rid, nick: mem.nick }); // 진행 중 입장 → 다음 판부터 참여
     }
-    tvHostSend(mem, { t: "welcome", idx: mem.idx, nick: mem.nick, code: room.code, players: tvRosterPayload(), inGame });
+    tvHostSend(mem, { t: "welcome", idx: mem.idx, nick: mem.nick, code: room.code, players: tvRosterPayload(), inGame, inRound });
     tvHostBroadcastRoster();
     return;
   }
@@ -7767,12 +8043,12 @@ function tvHostHandle(rid, via, msg, conn){
   if (via === "p2p" && conn){
     let changed = false;
     if (mem.via !== "p2p"){ mem.via = "p2p"; changed = true; }
-    if (mem.conn !== conn){ mem.conn = conn; changed = true; }
+    if (mem.conn !== conn){ mem.conn = conn; conn._memRid = rid; changed = true; }
     if (!mem.online){ mem.online = true; changed = true; }
-    if (changed) renderTvLobby();
+    if (changed){ renderTvLobby(); renderTvConnMini(); }
   } else if (via === "local"){
     mem.localOk = true;
-    if (!mem.online){ mem.online = true; renderTvLobby(); }
+    if (!mem.online){ mem.online = true; renderTvLobby(); renderTvConnMini(); }
   }
   if (msg.mid != null){
     if (mem.seenMid.has(msg.mid)) return;
@@ -7806,6 +8082,24 @@ function tvHostBroadcastRoster(){
   const payload = tvRosterPayload();
   room.members.forEach(m => { if (m.online) tvHostSend(m, { t: "roster", players: payload }); });
   renderTvLobby();
+  renderTvConnMini();
+}
+/* TV 게임 화면 상단 미니 연결 표시: 1P 홍일 🟢 · 2P 서율 🟢 */
+function renderTvConnMini(){
+  const el = $("tvConnMini");
+  if (!el) return;
+  if (!room.hostActive){ el.textContent = ""; return; }
+  if (mode !== "room"){ el.textContent = ""; return; }
+  // 게임 중 플레이어 순서(players) 기준으로 표시
+  const list = (typeof players !== "undefined" && players.length)
+    ? players.map((pl, i) => { const m = room.members.find(x => x.rid === pl.rid); return { i, nick: pl.name, m }; })
+    : room.members.filter(m => m.online).map(m => ({ i: m.idx, nick: m.nick, m }));
+  el.innerHTML = list.map(({ i, nick, m }) => {
+    const on = m && m.online;
+    const dot = !m ? "⚪" : on ? "🟢" : "🔴";
+    return '<span class="' + (on ? "" : "off") + '">' + (i + 1) + "P " + nick + " " + dot + "</span>";
+  }).join(" · ");
+  el.title = "연결된 폰 상태 — 🟢 연결됨 · 🔴 끊김(자동 재연결 중)";
 }
 function tvHostApplyInput(mem, a){
   if (mode !== "room" || paused || counting || roundOver) return;
@@ -7849,8 +8143,9 @@ function roomOnRoundStart(){
   const payload = players.map((pl, i) => ({ idx: i, nick: pl.name, rid: pl.rid }));
   players.forEach((pl, i) => {
     const mem = room.members.find(m => m.rid === pl.rid);
-    if (mem) tvHostSend(mem, { t: "start", round, players: payload, you: i, palette: (round - 1) % PALETTES.length });
+    if (mem){ mem.lastSnapSig = ""; tvHostSend(mem, { t: "start", round, players: payload, you: i, palette: (round - 1) % PALETTES.length }); }
   });
+  renderTvConnMini();
 }
 function roomOnRoundOver(winner){
   if (mode !== "room") return;
@@ -7879,27 +8174,33 @@ function roomOnGameEvent(pl, opp, e){
     if (mem) tvHostSend(mem, { t: "ev", k: "ko" });
   }
 }
-function buildRoomSnapshot(pl, i){
+function buildRoomSnapshot(pl, i, withBoard){
   const g = pl.game;
   let rows = "";
-  for (let y = 0; y < ROWS; y++){
-    const row = g.board[y];
-    for (let x = 0; x < COLS; x++) rows += (row[x] || ".");
+  if (withBoard){
+    for (let y = 0; y < ROWS; y++){
+      const row = g.board[y];
+      for (let x = 0; x < COLS; x++) rows += (row[x] || ".");
+    }
   }
   return {
     i, b: rows,
     p: g.current ? [g.current.type, g.current.x, g.current.y, g.current.rot] : null,
     s: g.score, l: g.lines, lv: g.level, cb: g.combo, a: g.alive ? 1 : 0,
-    h: g.hold || "", n: g.nextPieces.slice(0, 3), sh: g.shield ? 1 : 0, fv: g.feverActive ? 1 : 0,
+    h: g.hold || "", n: g.nextPieces.slice(0, 3).join(""), sh: g.shield ? 1 : 0, fv: g.feverActive ? 1 : 0,
   };
 }
 function roomHostTick(ts){
-  if (ts - room.lastStateAt < 90) return; // 약 11Hz: 미니 보드용 스냅샷
+  if (ts - room.lastStateAt < 110) return; // 약 9Hz (v1 11Hz → 경량화)
   room.lastStateAt = ts;
   players.forEach((pl, i) => {
     const mem = room.members.find(m => m.rid === pl.rid);
     if (!mem || !mem.online) return;
-    tvHostSend(mem, { t: "state", snap: buildRoomSnapshot(pl, i) });
+    const snap = buildRoomSnapshot(pl, i, !!mem.wantBoard);
+    const sig = snap.b + "|" + (snap.p ? snap.p.join(",") : "-") + "|" + snap.s + "|" + snap.l + "|" + snap.lv + "|" + snap.cb + "|" + snap.a + "|" + snap.h + "|" + snap.n + "|" + snap.sh + "|" + snap.fv;
+    if (mem.lastSnapSig === sig) return; // 바뀐 게 없으면 안 보낸다 (dirty 전송)
+    mem.lastSnapSig = sig;
+    tvHostSend(mem, { t: "state", snap });
   });
 }
 
@@ -7965,39 +8266,63 @@ function renderTvLobby(){
   $("tvRoomCount").textContent = online.length + " / " + ROOM_MAX_PLAYERS;
   const start = $("tvRoomStart");
   start.disabled = online.length < 1 || mode === "room";
-  start.textContent = mode === "room" ? "게임 진행 중…" : (online.length ? ("▶ " + online.length + "명 게임 시작") : "▶ 게임 시작");
-  if (online.length > 0 && mode !== "room") $("tvRoomHint").textContent = online.length + "명 입장 완료 · 게임 시작을 누르면 TV에서 3·2·1 후 시작해요";
+  start.textContent = mode === "room" ? "게임 진행 중…" : (online.length === 1 ? "▶ 혼자 시작 (1명)" : online.length ? ("▶ " + online.length + "명 대전 시작") : "▶ 게임 시작");
+  if (online.length > 0 && mode !== "room") $("tvRoomHint").textContent = online.length === 1
+    ? "1명 입장 완료 · ▶ 혼자 시작을 누르면 TV에서 3·2·1 후 바로 시작! (다른 식구가 더 들어오면 대전)"
+    : online.length + "명 입장 완료 · ▶ " + online.length + "명 대전 시작을 누르면 TV에서 3·2·1 후 시작해요";
 }
 
 /* ============================================================
-   폰: 방 코드로 참가 → 무선 컨트롤러 자동 전환
+   폰: 방 코드로 참가 → 가로 조작 게임패드 자동 전환
    ============================================================ */
 function enterJoinScreen(code, message){
   if (room.phoneActive || room.joined) roomLeaveAll(true);
   showScreen("roomjoin");
   joinBindOnce();
   const codeInput = $("joinCode"), nickInput = $("joinNick");
-  codeInput.value = (code || "").replace(/\D/g, "").slice(0, 4);
+  const c = (code || "").replace(/\D/g, "").slice(0, 4);
+  codeInput.value = c;
   let saved = "";
   try { saved = localStorage.getItem("tfm-tetris-nick") || ""; } catch (e) {}
-  nickInput.value = saved || ("플레이어" + (1 + Math.floor(Math.random() * 9)));
+  nickInput.value = saved || "플레이어1";
+  const big = $("joinCodeBig"); if (big) big.textContent = c || "----";
+  const box = $("joinCodeBox"), wrap = $("joinCodeWrap");
+  if (box && wrap){ box.classList.toggle("hidden", c.length !== 4); wrap.classList.toggle("hidden", c.length === 4); }
   const st = $("joinStatus");
   st.textContent = message || "";
   st.classList.toggle("error", /없|찾|가득|끊|실패/.test(message || ""));
-  setTimeout(() => { try { (codeInput.value.length === 4 ? nickInput : codeInput).focus(); } catch (e) {} }, 80);
+  setTimeout(() => { try { (c.length === 4 ? nickInput : codeInput).focus(); } catch (e) {} }, 80);
 }
 function joinBindOnce(){
   if (joinBindOnce._done) return;
   joinBindOnce._done = true;
   bindTap($("joinBack"), () => go("home"));
   bindTap($("joinGo"), () => startPhoneJoin($("joinCode").value, $("joinNick").value));
-  $("joinCode").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+  const codeInput = $("joinCode");
+  codeInput.addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    const big = $("joinCodeBig"); if (big) big.textContent = e.target.value || "----";
+  });
+  const edit = $("joinCodeEdit");
+  if (edit) bindTap(edit, () => {
+    const box = $("joinCodeBox"), wrap = $("joinCodeWrap");
+    if (box) box.classList.toggle("hidden", true);
+    if (wrap) wrap.classList.remove("hidden");
+    try { codeInput.focus(); } catch (e) {}
+  });
   $("joinNick").addEventListener("keydown", e => { if (e.code === "Enter" || e.code === "NumpadEnter"){ e.preventDefault(); startPhoneJoin($("joinCode").value, $("joinNick").value); } });
-  $("joinCode").addEventListener("keydown", e => { if ((e.code === "Enter" || e.code === "NumpadEnter") && e.target.value.length === 4){ e.preventDefault(); $("joinNick").focus(); } });
+  codeInput.addEventListener("keydown", e => {
+    if (e.code === "Enter" || e.code === "NumpadEnter"){
+      e.preventDefault();
+      if (e.target.value.length === 4){ const box = $("joinCodeBox"), wrap = $("joinCodeWrap"); if (box && wrap){ box.classList.remove("hidden"); wrap.classList.add("hidden"); } $("joinNick").focus(); }
+    }
+  });
 }
 function startPhoneJoin(code, nick){
   code = String(code || "").replace(/\D/g, "");
   if (code.length !== 4){ const st = $("joinStatus"); st.textContent = "4자리 숫자 방 코드를 넣어 주세요"; st.classList.add("error"); return; }
+  /* 사용자 제스처(버튼 탭) 직후: 지원 기기(안드로이드 Chrome 등)는 전체화면 + 가로 고정 시도 */
+  requestPadOrientation();
   if (!room.rid) room.rid = "p" + Math.random().toString(36).slice(2, 10);
   room.code = code; room.joinCode = code;
   room.nick = cleanNick(nick, 0);
@@ -8005,6 +8330,7 @@ function startPhoneJoin(code, nick){
   room.phoneActive = true; room.joined = false; room.idx = -1; room.via = "none";
   room.seenMid.clear(); room.lastHostMsgAt = 0; room.lastSnap = null; room.over = false; room.players = [];
   room.lastPeerTry = 0; room.lastConnectTry = 0; room.joinStartedAt = Date.now();
+  room.inputSeq = 0; room.lastSnapMid = -1; room.maxHostMid = 0; room._rotToastShown = false; room.orientInfo = room.orientInfo || "";
   phoneResetPeer();
   const st = $("joinStatus"); st.classList.remove("error"); st.textContent = "방 " + code + " 에 연결하는 중…";
   phoneOpenTransports();
@@ -8033,7 +8359,6 @@ function phoneOpenPeer(){
     if (room.phonePeer !== peer) return;
     const type = (err && err.type) || "error";
     if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed" || type === "browser-incompatible"){
-      // 시그널링 서버에 못 붙음: 로컬 연결은 계속 유지하고, 잠시 뒤 다시 시도
       room.lastPeerError = type;
       phoneResetPeer();
       phoneUpdateBadge();
@@ -8049,7 +8374,8 @@ function phoneConnectHost(peer){
   if (room.conn && room.conn.open) return;
   if (room.conn){ try { room.conn.close(); } catch (e) {} room.conn = null; }
   let conn;
-  try { conn = peer.connect(ROOM_PEER_PREFIX + room.code, { reliable: true }); }
+  // v2: 입력은 순서 보장을 줄이고(ordered:false) 저지연으로 보낸다 — 중복은 seq 로 거른다
+  try { conn = peer.connect(ROOM_PEER_PREFIX + room.code, { reliable: false }); }
   catch (e) { return; }
   room.conn = conn;
   room.lastConnectTry = Date.now();
@@ -8067,10 +8393,9 @@ function phoneConnectHost(peer){
   conn.on("error", err => {
     const type = (err && err.type) || "error";
     if (type === "peer-unavailable"){
-      // TV 방이 아직 시그널링에 없음(방 만들기 전이거나 시그널링 지연) → 로컬/재시도 유지
       room.lastPeerError = type;
       if (room.conn === conn) room.conn = null;
-      room.lastConnectTry = 0; // 다음 watchdog(1.5초 뒤)에서 바로 다시 connect
+      room.lastConnectTry = 0;
       phoneUpdateBadge();
     }
   });
@@ -8099,7 +8424,6 @@ function phoneWatchdog(){
   const connOpen = !!(room.conn && room.conn.open);
   if (!room.phoneBc) room.phoneBc = roomLocalBus("room-" + room.code, env => phoneOnLocal(env));
   if (quiet){
-    // 방을 아직 못 찾았거나 연결이 조용해졌으면 hello 다시 (로컬 즉시 + P2P)
     phoneSendHello("local");
     if (connOpen) phoneSendHello("p2p");
     if (room.via !== "p2p") phoneUpdateBadge();
@@ -8111,7 +8435,6 @@ function phoneWatchdog(){
       st.classList.add("error");
     }
   }
-  // --- P2P 자동 재연결: Peer 가 죽었거나, 연결이 오래 안 열리면 다시 시도 ---
   if (ROOM_FORCE_LOCAL || typeof window.Peer !== "function") return;
   const peer = room.phonePeer;
   if (!peer || peer.destroyed){
@@ -8119,13 +8442,12 @@ function phoneWatchdog(){
     return;
   }
   if (!connOpen){
-    // ICE 가 연결 중일 때는 충분히 기다린다(12초). peer-unavailable 이면 lastConnectTry=0 이라 바로 재시도
     if (peer.open && now - (room.lastConnectTry || 0) > 12000){ phoneConnectHost(peer); }
     else if (!peer.open && now - (room.lastPeerTry || 0) > 20000){ phoneResetPeer(); phoneOpenPeer(); }
   }
 }
 function phoneSendHello(via){
-  const env = { v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "hello", nick: room.nick };
+  const env = { v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "hello", nick: room.nick, wb: room.wantBoard ? 1 : 0 };
   phoneRawSend(env, via);
 }
 function phoneRawSend(env, via){
@@ -8165,7 +8487,11 @@ function phoneHandleFromHost(env, via){
     room.via = "local";                                 // 같은 브라우저(탭) 로컬 연결
   }
   room.lastHostMsgAt = Date.now();
-  if (env.mid != null){
+  // 순서 보장 없는(저지연) P2P 채널에서도 최신 스냅샷만 반영되도록 mid 가 줄어들면 버린다
+  if (env.t === "state" && env.mid != null){
+    if (env.mid <= room.lastSnapMid) return;
+    room.lastSnapMid = env.mid;
+  } else if (env.mid != null){
     if (room.seenMid.has(env.mid)) return;
     room.seenMid.add(env.mid);
     if (room.seenMid.size > 600){ const it = room.seenMid.values().next().value; room.seenMid.delete(it); }
@@ -8191,6 +8517,8 @@ function phoneOnWelcome(env){
   if (env.nick) room.nick = env.nick;
   if (env.code) room.code = env.code;
   if ($("screen-remote").style.display !== "flex") showScreen("remote");
+  applyPadModeUi();
+  syncPadLayout();
   remoteInit();
   remoteUpdateRoster(env.players || room.players || []);
   $("remoteNick").textContent = room.nick + " · " + (room.idx + 1) + "P";
@@ -8198,9 +8526,8 @@ function phoneOnWelcome(env){
     remoteToast("입장 완료! TV 화면을 보세요", "join");
     vibratePhone([60, 40, 60]);
   }
-  if (env.inGame && !room.lastSnap) remoteToast("게임 진행 중 — 다음 판부터 참여해요", "join");
+  if (env.inGame && !env.inRound) remoteToast("게임 진행 중 — 다음 판부터 참여해요", "join"); // 이번 판에 없는 새 참가자에게만
   phoneUpdateBadge();
-  drawPhoneMini(room.lastSnap || { b: "", p: null, s: 0, l: 0, lv: 1, cb: -1, a: 1 });
 }
 function phoneOnStart(env){
   room.over = false;
@@ -8258,6 +8585,7 @@ function remoteHideToJoin(message){
   phoneResetPeer();
   if (room.phoneBc){ try { room.phoneBc.close(); } catch (e) {} room.phoneBc = null; }
   $("remoteOverlay").classList.remove("show");
+  document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90");
   const keepCode = room.code;
   enterJoinScreen(keepCode, message);
 }
@@ -8279,26 +8607,26 @@ function phoneUpdateBadge(){
   }
 }
 
-/* ---------- 폰: 무선 컨트롤러 화면 ---------- */
+/* ---------- 폰: 가로·세로 조작 전용 게임패드 ---------- */
 function remoteInit(){
   if (remoteInit._done) return;
   remoteInit._done = true;
-  const pad = $("remotePad");
-  if (!pad) return;
-  pad.querySelectorAll("button").forEach(btn => {
+  const root = $("screen-remote");
+  if (!root) return;
+  root.querySelectorAll("button[data-a]").forEach(btn => {
     const a = btn.dataset.a;
     let repeatDelay = null, repeatIv = null, active = null;
     const fire = () => phoneSendInput(a);
     const down = e => {
       e.preventDefault();
-      if (active !== null) return;
+      if (active !== null) return; // 같은 버튼에 두 번째 손가락은 무시 (다른 버튼은 각자 손가락을 따로 잡는다 = 멀티터치)
       active = e.pointerId;
       try { btn.setPointerCapture(e.pointerId); } catch (err) {}
       btn.classList.add("pressed");
       if (a === "soft"){ phoneSendInput("softOn"); phoneSendInput("soft"); }
       else fire();
-      if (btn.dataset.repeat){ repeatDelay = setTimeout(() => { repeatIv = setInterval(fire, 20); }, 82); }
-      else if (a === "soft"){ repeatIv = setInterval(() => phoneSendInput("soft"), 130); }
+      if (btn.dataset.repeat){ repeatDelay = setTimeout(() => { repeatIv = setInterval(fire, 20); }, 82); } // 꾹 누르면 82ms 뒤부터 20ms 간격
+      else if (a === "soft"){ repeatIv = setInterval(() => phoneSendInput("soft"), 100); }
     };
     const up = e => {
       if (e && e.pointerId !== undefined && active !== null && e.pointerId !== active) return;
@@ -8330,11 +8658,84 @@ function remoteInit(){
     if (e.code === "ArrowDown" || e.code === "KeyS") phoneSendInput("softOff");
   });
   bindTap($("remoteExit"), () => { sound.stopBgm(); go("home"); });
+  bindTap($("remoteOriBtn"), () => {
+    const next = room.padMode === "landscape" ? "portrait" : "landscape";
+    setPadMode(next, true);
+    clickSound();
+  });
 }
 function phoneSendInput(a){
   if (!room.phoneActive || !room.joined) return;
+  // P2P: 초경량 문자열 패킷 "i<seq><코드>" (예: i57L) — JSON 봉투·room/from/mid 없이 8바이트 안팎
+  if (room.via === "p2p" && room.conn && room.conn.open){
+    const c = ROOM_INPUT_CODE[a];
+    if (c){
+      room.inputSeq++;
+      try { room.conn.send("i" + room.inputSeq + c); } catch (e) {}
+      if (a === "hard") vibratePhone(40);
+      return;
+    }
+  }
   phoneSend({ t: "input", a });
   if (a === "hard") vibratePhone(40);
+}
+
+/* ---------- 폰: 가로 고정 시도 · 세로 전환 · 회전 폴백 ---------- */
+function applyPadModeUi(){
+  const onRemote = $("screen-remote") && $("screen-remote").style.display === "flex";
+  document.body.classList.toggle("pad-landscape", onRemote && room.padMode === "landscape");
+  document.body.classList.toggle("pad-portrait", onRemote && room.padMode === "portrait");
+  const b = $("remoteOriBtn");
+  if (b) b.textContent = room.padMode === "landscape" ? "🔄 세로로" : "🔄 가로로";
+}
+function syncPadLayout(){
+  const t = $("screen-remote");
+  if (!t || t.style.display !== "flex") { document.body.classList.remove("pad-rot90"); return; }
+  const portraitPhys = window.innerHeight > window.innerWidth;
+  const rot = room.padMode === "landscape" && portraitPhys;
+  if (document.body.classList.contains("pad-rot90") !== rot) document.body.classList.toggle("pad-rot90", rot);
+  // 가로 고정이 안 되는 브라우저(아이폰 사파리 등): 화면을 돌려 보여 주고 안내 토스트
+  if (rot && !room._rotToastShown && room.orientInfo && room.orientInfo !== "locked" && room.orientInfo !== "trying"){
+    room._rotToastShown = true;
+    remoteToast("↻ 이 브라우저는 가로 고정이 안 돼서 화면을 돌려 보여요 — 폰을 옆으로 잡아 주세요", "info");
+  }
+}
+function requestPadOrientation(){
+  if (room.padMode !== "landscape") return;
+  if (room.orientInfo === "locked") return;
+  room.orientInfo = "trying";
+  const lock = () => {
+    try {
+      if (screen.orientation && typeof screen.orientation.lock === "function"){
+        const pr = screen.orientation.lock("landscape");
+        if (pr && pr.then) pr.then(() => { room.orientInfo = "locked"; syncPadLayout(); })
+          .catch(() => { room.orientInfo = "failed"; syncPadLayout(); });
+        else { room.orientInfo = "locked"; syncPadLayout(); }
+      } else { room.orientInfo = "unsupported"; syncPadLayout(); }
+    } catch (e) { room.orientInfo = "failed"; syncPadLayout(); }
+  };
+  try {
+    const de = document.documentElement;
+    if (typeof de.requestFullscreen === "function" && !document.fullscreenElement){
+      const fp = de.requestFullscreen({ navigationUI: "hide" });
+      if (fp && fp.then) fp.then(lock).catch(() => { room.orientInfo = "fullscreen-denied"; lock(); });
+      else lock();
+    } else lock();
+  } catch (e) { room.orientInfo = "unsupported"; syncPadLayout(); }
+  syncPadLayout();
+}
+function setPadMode(mode, byUser){
+  room.padMode = mode === "portrait" ? "portrait" : "landscape";
+  room._rotToastShown = false;
+  try { localStorage.setItem(ROOM_PAD_KEY, room.padMode); } catch (e) {}
+  applyPadModeUi();
+  if (byUser){
+    if (room.padMode === "landscape"){ room.orientInfo = ""; requestPadOrientation(); }
+    else {
+      try { if (screen.orientation && typeof screen.orientation.unlock === "function") screen.orientation.unlock(); } catch (e) {}
+    }
+  }
+  syncPadLayout();
 }
 function remoteUpdateRoster(list){
   room.players = list || [];
@@ -8366,44 +8767,23 @@ function remoteToast(text, kind){
   d.className = "remote-toast t-" + (kind || "info");
   d.textContent = text;
   box.insertBefore(d, box.firstChild);
-  while (box.children.length > 3) box.removeChild(box.lastChild);
-  setTimeout(() => { if (d.parentNode === box) box.removeChild(d); }, 3400);
+  while (box.children.length > 2) box.removeChild(box.lastChild);
+  setTimeout(() => { if (d.parentNode === box) box.removeChild(d); }, 3200);
 }
 function drawPhoneMini(snap){
-  const c = $("remoteMini"); if (!c) return;
+  const c = $("remoteMini"); if (!c) return; // v2: 폰은 조작 전용 (미니 보드 없음)
   const ctx = c.getContext("2d");
   const W = c.width, H = c.height, cell = W / COLS, rowH = H / ROWS;
   const pal = PALETTES[(room.paletteIdx || 0) % PALETTES.length];
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = "rgba(6,20,44,0.78)"; roundRect(ctx, 0, 0, W, H, 14); ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.09)"; ctx.lineWidth = 1;
-  for (let x = 1; x < COLS; x++){ ctx.beginPath(); ctx.moveTo(x * cell, 3); ctx.lineTo(x * cell, H - 3); ctx.stroke(); }
-  for (let y = 1; y < ROWS; y++){ ctx.beginPath(); ctx.moveTo(3, y * rowH); ctx.lineTo(W - 3, y * rowH); ctx.stroke(); }
-  const block = (gx, gy, color, alpha) => {
-    if (gy < 0 || gy >= ROWS || gx < 0 || gx >= COLS) return;
-    const pad = Math.max(1, cell * 0.09);
-    ctx.globalAlpha = alpha == null ? 1 : alpha;
-    ctx.fillStyle = color;
-    roundRect(ctx, gx * cell + pad, gy * rowH + pad, cell - pad * 2, rowH - pad * 2, Math.max(2, cell * 0.24)); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.3)";
-    roundRect(ctx, gx * cell + pad + 2, gy * rowH + pad + 2, (cell - pad * 2) * 0.55, (rowH - pad * 2) * 0.24, 2); ctx.fill();
-    ctx.globalAlpha = 1;
-  };
   const rows = snap.b || "";
+  if (!rows) return;
   for (let y = 0; y < ROWS; y++){
     for (let x = 0; x < COLS; x++){
       const ch = rows.charAt(y * COLS + x);
-      if (ch && ch !== ".") block(x, y, pal.colors[ch] || "#94a3b8");
+      if (ch && ch !== ".") { ctx.fillStyle = pal.colors[ch] || "#94a3b8"; ctx.fillRect(x * cell + 1, y * rowH + 1, cell - 2, rowH - 2); }
     }
-  }
-  if (snap.p && snap.a){
-    const type = snap.p[0], px = snap.p[1], py = snap.p[2], rot = snap.p[3];
-    for (const cc of shapeCells(type, rot)) block(px + cc.x, py + cc.y, pal.colors[type] || "#ffffff", 1);
-  }
-  if (!snap.a){
-    ctx.fillStyle = "rgba(4,12,30,0.66)"; roundRect(ctx, 0, 0, W, H, 14); ctx.fill();
-    ctx.fillStyle = "#fda4af"; ctx.font = "900 28px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("게임 오버", W / 2, H / 2);
   }
 }
 
@@ -8423,6 +8803,7 @@ function roomLeaveAll(notify){
     room.hostActive = false; room.members = []; room.roster = []; room.signal = "idle";
     room.hostPeer = null; room.hostBc = null;
     setTimeout(() => { try { if (peer) peer.destroy(); } catch (e) {} try { if (bc) bc.close(); } catch (e) {} }, 160);
+    renderTvConnMini();
   }
   // 폰 정리
   if (room.phoneActive || room.joined){
@@ -8435,6 +8816,7 @@ function roomLeaveAll(notify){
     room.conn = null; room.phonePeer = null; room.phoneBc = null;
     room.lastHostMsgAt = 0; room.lastSnap = null; room.over = false; room.seenMid.clear();
     $("remoteOverlay").classList.remove("show");
+    document.body.classList.remove("pad-landscape", "pad-portrait", "pad-rot90");
     setTimeout(() => { try { if (conn) conn.close(); } catch (e) {} try { if (peer) peer.destroy(); } catch (e) {} try { if (bc) bc.close(); } catch (e) {} }, 160);
     removeRoomParamFromUrl();
   }
@@ -8456,9 +8838,275 @@ function roomLeaveAll(notify){
     members: room.members.map(m => ({ idx: m.idx, nick: m.nick, via: m.via, online: m.online })),
     roster: room.roster.slice(),
     joined: room.joined, via: room.via, idx: room.idx, nick: room.nick, round: room.round, over: room.over,
+    padMode: room.padMode, orientInfo: room.orientInfo, rot90: document.body.classList.contains("pad-rot90"),
+    inputSeq: room.inputSeq, lastSnapMid: room.lastSnapMid,
     mode, players: typeof players !== "undefined" ? players.map(p => ({ name: p.name, score: p.game.score, lines: p.game.lines, alive: p.game.alive })) : [],
   });
 })();
+
+/* ============================================================
+   v2 — 전 모드 대화면 · 무끊김 성능 모드 · TV 해상도 자동 맞춤
+   (같은 script 안에서 뒤에 선언된 함수가 앞의 같은 이름 함수를 덮어쓴다)
+   ============================================================ */
+function isPerfMode(){ return document.body.classList.contains("perf-mode"); }
+function applyPerfMode(){
+  document.body.classList.toggle("perf-mode", !!options.perfMode);
+  document.body.classList.toggle("tv-safe", !!options.tvSafe);
+}
+/* TV 해상도(720p·1080p·1440p·4K)에 맞춰 UI 배율을 자동 조절: 1080p=16px 기준, 화면 높이/너비에 비례 */
+function syncUiScale(){
+  const w = window.innerWidth, h = window.innerHeight;
+  const body = document.body;
+  if (!body) return;
+  const phoneLayout = body.classList.contains("phone-game") || body.classList.contains("forced-landscape") || body.classList.contains("pad-rot90");
+  const tvLike = !phoneLayout && w >= 1000 && (w / Math.max(1, h)) >= 1.5;
+  let scale = 1;
+  if (tvLike) scale = Math.max(0.5, Math.min(2.5, Math.min(w / 1920, h / 1080)));
+  const px = (16 * scale).toFixed(2) + "px";
+  if (document.documentElement.style.fontSize !== px) document.documentElement.style.fontSize = px;
+  document.documentElement.dataset.tvScale = scale.toFixed(3);
+}
+
+/* 각 플레이어 칸: [보드][옆 사이드 패널] — 모든 모드 공통 */
+function sidePanelHtml(){
+  return '<div class="side-panel">' +
+    '<div class="mini-box hold-box"><span class="label">홀드</span><canvas class="hold-canvas" width="288" height="208"></canvas></div>' +
+    '<div class="mini-box next-box"><span class="label">다음</span><canvas class="next-canvas" width="288" height="600"></canvas></div>' +
+    '<div class="mini-box score-box"><span class="label">점수</span><div class="value score-value">0</div>' +
+    '<span class="label">지운 줄 <span class="lines-value">0</span></span></div>' +
+    '<div class="mini-box fever-box"><span class="label">피버</span><div class="fever-bar"><div class="fever-fill"></div></div></div>' +
+    '<div class="mini-box combo-box"><span class="label">콤보 <span class="combo-value">0</span></span><div class="combo-bar"><div class="combo-fill"></div></div></div>' +
+    '<div class="mini-box mission-box"><span class="label">미션</span><div class="mission-value" style="font-size:.85rem;line-height:1.4"></div></div>' +
+    "</div>";
+}
+function buildGameDom(){
+  const main = $("gameMain");
+  main.innerHTML = "";
+  players.forEach((pl, i) => {
+    const col = document.createElement("div");
+    col.className = "player-col " + (i === 0 ? "is-me" : "is-other");
+    col.dataset.player = String(i + 1);
+    col.innerHTML =
+      '<div class="player-name font-display">' + pl.name + ' <span class="shield-mark"></span></div>' +
+      '<div class="col-row">' +
+        '<div class="board-shell"><canvas class="board"></canvas>' +
+          '<div class="blind-cover"><div>화면 가리기!<br><span class="blind-sec-left"></span></div></div>' +
+          '<div class="score-pop font-display"></div></div>' +
+        sidePanelHtml() +
+      "</div>";
+    main.appendChild(col);
+    pl.view.canvas = col.querySelector("canvas.board");
+    pl.els = {
+      col,
+      row: col.querySelector(".col-row"),
+      name: col.querySelector(".player-name"),
+      panel: col.querySelector(".side-panel"),
+      shell: col.querySelector(".board-shell"),
+      blind: col.querySelector(".blind-cover"),
+      blindSec: col.querySelector(".blind-sec-left"),
+      pop: col.querySelector(".score-pop"),
+      shield: col.querySelector(".shield-mark"),
+      hold: col.querySelector(".hold-canvas"),
+      next: col.querySelector(".next-canvas"),
+      score: col.querySelector(".score-value"),
+      lines: col.querySelector(".lines-value"),
+      mission: col.querySelector(".mission-value"),
+      feverFill: col.querySelector(".fever-fill"),
+      feverBox: col.querySelector(".fever-box"),
+      comboBox: col.querySelector(".combo-box"),
+      comboFill: col.querySelector(".combo-fill"),
+      comboValue: col.querySelector(".combo-value"),
+    };
+  });
+  $("screen-game").dataset.mode = mode === "room" ? "trio" : mode; // 방 대전은 여럿이 하기와 같은 TV 레이아웃
+  $("screen-game").dataset.players = String(players.length);
+  $("screen-game").dataset.fit = "side";
+  buildTouch();
+  buildControllerPad();
+  try { renderTvConnMini(); } catch (err) {}
+}
+function applyBoardSize(pl, cell, dpr){
+  const k = 0.016; // 프레임 두께 비율 (v1 0.018) — 같은 화면에서 보드가 조금 더 크게
+  const frame = Math.max(4, cell * COLS * k);
+  const cssW = Math.round(cell * COLS + frame * 2);
+  const cssH = Math.round(cell * ROWS + frame * 2);
+  const pxW = Math.round(cssW * dpr), pxH = Math.round(cssH * dpr);
+  const c = pl.view.canvas;
+  if (c.width !== pxW || c.height !== pxH){
+    c.width = pxW; c.height = pxH;
+    pl.view._bgKey = ""; pl.view._settledKey = ""; pl.view._staticKey = "";
+  }
+  c.style.width = cssW + "px";
+  c.style.height = cssH + "px";
+  pl._cell = cell;
+}
+/* 동적 cell: 인원수·해상도·방향과 상관없이 보드가 화면 높이의 ~82~96%를 꽉 채우게 */
+function resizeBoards(){
+  if (!players.length) return;
+  const gameEl = $("screen-game");
+  const phone = document.body.classList.contains("phone-game");
+  const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  if (phone){
+    // 폰 화면: 기존 규칙 그대로 (내 보드 크게, 상대 보드 작게)
+    players.forEach((pl, i) => {
+      if (pl.els.col) pl.els.col.style.flex = "1";
+      if (pl.els.name){ pl.els.name.style.left = ""; pl.els.name.style.top = ""; }
+    });
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    players.forEach(pl => {
+      const shell = pl.els.shell;
+      if (!shell || !pl.view.canvas) return;
+      const availH = shell.clientHeight, availW = shell.clientWidth;
+      if (availH < 40 || availW < 40) return;
+      const cell = Math.max(5, Math.floor(Math.min(availH / (ROWS + 0.38), availW / (COLS + 0.38))));
+      applyBoardSize(pl, cell, dpr);
+    });
+    return;
+  }
+  // ---------- TV·큰 화면: 인원수에 맞춰 최대 크기 ----------
+  players.forEach((pl, i) => {
+    if (pl.els.col) pl.els.col.style.flex = mode === "solo" ? (i === 0 ? "1.35" : "0.8") : "1";
+  });
+  const evalFit = fit => {
+    if (gameEl.dataset.fit !== fit) gameEl.dataset.fit = fit;
+    players.forEach(pl => {
+      if (pl.els.panel) pl.els.panel.style.width = "";
+      if (pl.els.next && fit === "strip"){ if (pl.els.next.width !== 420 || pl.els.next.height !== 140){ pl.els.next.width = 420; pl.els.next.height = 140; pl._miniKey = ""; } }
+      else if (pl.els.next && fit === "side"){ if (pl.els.next.width !== 288 || pl.els.next.height !== 600){ pl.els.next.width = 288; pl.els.next.height = 600; pl._miniKey = ""; } }
+    });
+    let worst = Infinity;
+    players.forEach(pl => {
+      const row = pl.els.row;
+      if (!row) return;
+      const rowW = row.clientWidth, rowH = row.clientHeight;
+      if (rowW < 40 || rowH < 40){ worst = 0; return; }
+      let availW = rowW, availH = rowH;
+      const panel = pl.els.panel;
+      if (fit === "side"){ availW = rowW - (panel ? panel.offsetWidth : 0) - 6; availH = rowH - 2; }
+      else { availH = rowH - (panel ? panel.offsetHeight : 0) - 4; availW = rowW - 2; }
+      const cell = Math.floor(Math.min(availH / (ROWS + 0.32), availW / (COLS + 0.32)));
+      worst = Math.min(worst, cell);
+    });
+    return worst;
+  };
+  const sideWorst = evalFit("side");
+  const stripWorst = players.length >= 3 ? evalFit("strip") : 0;
+  const fit = stripWorst > sideWorst ? "strip" : "side";
+  evalFit(fit); // 최종 배치로 확정
+  const dprCap = players.length >= 4 ? 1 : players.length >= 3 ? 1.25 : 1.5; // 고정 DPR 상한
+  const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+  players.forEach(pl => {
+    const row = pl.els.row;
+    if (!row || !pl.view.canvas) return;
+    const rowW = row.clientWidth, rowH = row.clientHeight;
+    const panel = pl.els.panel;
+    let availW = rowW, availH = rowH;
+    if (fit === "side"){ availW = rowW - (panel ? panel.offsetWidth : 0) - 6; availH = rowH - 2; }
+    else { availH = rowH - (panel ? panel.offsetHeight : 0) - 4; availW = rowW - 2; }
+    const cell = Math.max(6, Math.floor(Math.min(availH / (ROWS + 0.32), availW / (COLS + 0.32))));
+    applyBoardSize(pl, cell, dpr);
+    if (panel){
+      if (fit === "side"){
+        const cssW = cell * COLS + 2 * Math.max(4, cell * COLS * 0.016);
+        const baseW = Math.round(remPx * 5);          // 기본 사이드 패널 폭 5rem
+        const spare = rowW - (panel.offsetWidth || baseW) - 6 - cssW;
+        const panelW = Math.round(Math.max(baseW, Math.min(baseW + Math.max(0, spare), remPx * 11)));
+        panel.style.width = panelW + "px";
+        panel.classList.toggle("big-panel", panelW >= baseW * 1.45);
+        panel.classList.remove("strip-panel");
+      } else {
+        panel.style.width = "";
+        panel.classList.remove("big-panel");
+        panel.classList.add("strip-panel");
+      }
+    }
+    if (pl.els.name){
+      const cr = pl.view.canvas.getBoundingClientRect(), cl = pl.els.col.getBoundingClientRect();
+      pl.els.name.style.left = Math.round(cr.left - cl.left + 5) + "px";
+      pl.els.name.style.top = Math.round(cr.top - cl.top + 5) + "px";
+    }
+    if (pl.els.hold && (pl.els.hold.width !== 288 || pl.els.hold.height !== 208)){ pl.els.hold.width = 288; pl.els.hold.height = 208; pl._miniKey = ""; }
+    pl._sideKey = ""; // 레이아웃이 바뀌면 옆 패널 글씨를 다시 그린다
+  });
+}
+function updateSide(pl){
+  const g = pl.game;
+  const comboNow0 = Math.max(0, g.combo);
+  const mission0 = g.currentMission;
+  const fitNow = ($("screen-game").dataset.fit || "side");
+  const sideKey = [g.score, g.lines, g.level, g.shield ? 1 : 0,
+    options.hold ? (g.hold || "-") : "-", options.nextPreview ? 3 : 1,
+    g.nextPieces.join(","), prefs.skin, facesReadyKey(), pl.view.palette.name,
+    options.fever ? 1 : 0, g.feverActive ? 100 : Math.round(g.feverMeter),
+    options.comboGauge ? 1 : 0, comboNow0,
+    mission0 ? mission0.label + g.missionProgress : "-", fitNow].join("|");
+  if (pl._sideKey === sideKey) return;
+  pl._sideKey = sideKey;
+  if (pl.idx === 0){
+    $("controllerScore").textContent = g.score.toLocaleString();
+    $("controllerLines").textContent = g.lines + "줄 · Lv." + g.level;
+  }
+  pl.els.score.textContent = g.score.toLocaleString();
+  pl.els.lines.textContent = g.lines + " · Lv." + g.level;
+  pl.els.shield.textContent = g.shield ? "방어막" : "";
+  const nextC = pl.els.next;
+  const miniKey = [options.hold ? g.hold : "-", g.nextPieces.join(","), options.nextPreview ? 3 : 1,
+    prefs.skin, pl.view.palette.name, facesReadyKey(), nextC.width, nextC.height].join("|");
+  if (pl._miniKey !== miniKey){
+    pl._miniKey = miniKey;
+    drawMini(pl.els.hold, options.hold ? g.hold : null, pl.view.palette);
+    const nextCtx = nextC.getContext("2d");
+    nextCtx.clearRect(0, 0, nextC.width, nextC.height);
+    const list = g.nextPieces.slice(0, options.nextPreview ? 3 : 1);
+    if (nextC.width > nextC.height){
+      // 가로 스트립: 다음 조각을 가로로 나란히
+      const slotW = nextC.width / 3;
+      list.forEach((type, i) => {
+        const tmp = document.createElement("canvas"); tmp.width = Math.round(slotW); tmp.height = nextC.height;
+        drawMini(tmp, type, pl.view.palette);
+        nextCtx.drawImage(tmp, Math.round(i * slotW), 0);
+      });
+    } else {
+      const slotH = nextC.height / 3;
+      list.forEach((type, i) => {
+        const tmp = document.createElement("canvas"); tmp.width = nextC.width; tmp.height = slotH;
+        drawMini(tmp, type, pl.view.palette);
+        nextCtx.drawImage(tmp, 0, i * slotH);
+      });
+    }
+  }
+  pl.els.feverBox.style.display = options.fever ? "" : "none";
+  pl.els.feverFill.style.width = (g.feverActive ? 100 : Math.min(100, g.feverMeter)) + "%";
+  const comboNow = Math.max(0, g.combo);
+  pl.els.comboBox.style.display = options.comboGauge ? "" : "none";
+  pl.els.comboValue.textContent = comboNow > 0 ? comboNow + "콤보" : "0";
+  pl.els.comboFill.style.width = (comboNow === 0 ? 0 : Math.min(100, 20 + comboNow * 16)) + "%";
+  pl.els.comboBox.classList.toggle("hot", comboNow >= 3);
+  const m = g.currentMission;
+  pl.els.mission.textContent = m ? m.label + " (" + g.missionProgress + "/" + m.target + ")" : "—";
+}
+
+/* 배경+쌓인 블록을 한 장으로 합친 정적 레이어 (성능 모드에서 프레임당 큰 blit 1번) */
+function staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, progress){
+  const bg = boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, progress);
+  const st = settledLayer(view, W, H, frame, cell, palette);
+  const key = view._bgKey + "|" + view._settledKey;
+  if (view._staticKey === key && view._staticCanvas) return view._staticCanvas;
+  const c = view._staticCanvas || (view._staticCanvas = document.createElement("canvas"));
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, W, H);
+  g.drawImage(bg, 0, 0);
+  g.drawImage(st, 0, 0);
+  view._staticKey = key;
+  return c;
+}
+
+/* v2 시작: 성능 모드 클래스 적용 + TV 배율 적용 */
+applyPerfMode();
+syncUiScale();
+window.addEventListener("fullscreenchange", () => { setTimeout(() => { try { syncUiScale(); resizeBoards(); syncPadLayout(); } catch (e) {} }, 80); });
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", () => setTimeout(onViewportChange, 120));
 
 </script>
 </body>
