@@ -1,6 +1,6 @@
 # tetris-tv — v3 업데이트 목록 (6/6 완료 · 2026-12-26 배포) + v3.1 · v3.2 · v3.3 · v3.4 · v3.4.1 · v3.4.2 · v3.4.3 배포 완료
 
-## ✅ v3.4.3 완료 (`2026-12-27` · **3P·4P 먹통 원인 규명 → 코드 재현 불가 확인 · 진단 강화 + 실제 결함 ① 수정** · 전수 검수 **100% PASS** · 배포 커밋 `__DEPLOY_SHA__`, main · gh-pages 동일)
+## ✅ v3.4.3 완료 (`2026-12-27` · **3P·4P 먹통 원인 규명 → 코드 재현 불가 확인 · 진단 강화 + 실제 결함 ① 수정** · 전수 검수 **100% PASS** · 배포 커밋 `3e90535`, main · gh-pages 동일)
 
 > `work/tetris_tv_v3_4_3/index.html` (`796,531 bytes`, SHA-256 `60b3fccc…8aa09b`) 배포. 에셋 변경 없음, `star-*.png` 0장 · `noindex,nofollow` 유지.
 
@@ -10,9 +10,9 @@
 - → **남는 유력 원인 = 코드 밖**(구형 스마트TV 브라우저의 WebRTC/PeerJS 다중 연결 제한, 3번째 기기의 LTE/5G·TURN 릴레이 경로, 실기기 Safari/Chrome 고유 터치). 1초 판별용 **원격 진단**을 v3.4.3에 추가(아래).
 
 ### ✅ v3.4.3 변경
-- [x] **① `hostDiag` 원격 진단 + `🔎 진단` 둘째 줄(`#remoteDiag2`)** — `__DEPLOY_SHORT__` — 폰이 1.5초마다 `{t:"diag", s: 내 보냄 수}` → 호스트(TV/방장 폰)가 `{t:"hostdiag", d:{slot, pIdx, qs, recv, applied, drop, why, alive, phase}}` 응답 → 조작 화면 진단 줄 아래 둘째 줄에 **`TV받음 n→TV적용 m`** · (있으면) `TV유실 k(사유)` · `TV 상태(count/pause/over)` · `K.O.` 표시. 색: `ok`(초록)·`bad`(빨강: `qs > recv` = 보낸 만큼 TV가 못 받음 → 전송/경로 문제 / `recv > applied` = TV는 받았는데 적용 안 됨 → 슬롯 매핑·상태 문제)·대기.
+- [x] **① `hostDiag` 원격 진단 + `🔎 진단` 둘째 줄(`#remoteDiag2`)** — `3e90535` — 폰이 1.5초마다 `{t:"diag", s: 내 보냄 수}` → 호스트(TV/방장 폰)가 `{t:"hostdiag", d:{slot, pIdx, qs, recv, applied, drop, why, alive, phase}}` 응답 → 조작 화면 진단 줄 아래 둘째 줄에 **`TV받음 n→TV적용 m`** · (있으면) `TV유실 k(사유)` · `TV 상태(count/pause/over)` · `K.O.` 표시. 색: `ok`(초록)·`bad`(빨강: `qs > recv` = 보낸 만큼 TV가 못 받음 → 전송/경로 문제 / `recv > applied` = TV는 받았는데 적용 안 됨 → 슬롯 매핑·상태 문제)·대기.
 - [x] **② WebRTC 연결 경로 표시(getStats)** — `conn.peerConnection.getStats()` 2.5초마다 → 선택된 candidate-pair 의 local/remote `candidateType` 으로 **`경로 direct(host)` · `direct→srflx` · `relay(TURN중계)` · `srflx↔srflx`** 표시(둘째 줄 끝). `peerConnection` 없는 환경(모의 Peer)은 조용히 생략. 실제 PeerJS 프로브에서 `경로 relay(TURN중계)` 확인.
-- [x] **실제 결함 ① — `start` 를 놓친 참가자 재동기화** — `__DEPLOY_SHORT__` — v3.2 스냅샷 폴백으로 조작 화면에 들어오면 `myIdx` 가 0, `matchPlayers` 가 null 로 남던 결함(베이스라인 재현: `myIdx 0 · matchPlayers []`). → 폴백 진입 시 `hello` 재요청(1.2초 쓰로틀) + 호스트 `welcome` 에 **`you`(playerIdx)·`matchPlayers`·`round`·`palette`·`th`** 포함 → 폰이 폴백 진입 직후 `myIdx 2 · matchPlayers 3명 · inputArmedAt 0(즉시 입력)` 으로 완전 복구(수정 후 `myIdx 2 · 3명`, 3P 입력 즉시 적용).
+- [x] **실제 결함 ① — `start` 를 놓친 참가자 재동기화** — `3e90535` — v3.2 스냅샷 폴백으로 조작 화면에 들어오면 `myIdx` 가 0, `matchPlayers` 가 null 로 남던 결함(베이스라인 재현: `myIdx 0 · matchPlayers []`). → 폴백 진입 시 `hello` 재요청(1.2초 쓰로틀) + 호스트 `welcome` 에 **`you`(playerIdx)·`matchPlayers`·`round`·`palette`·`th`** 포함 → 폰이 폴백 진입 직후 `myIdx 2 · matchPlayers 3명 · inputArmedAt 0(즉시 입력)` 으로 완전 복구(수정 후 `myIdx 2 · 3명`, 3P 입력 즉시 적용).
 - [x] **결함 ② 점검 결과 — 수정 불필요** — iPad 가로(1133×744) `waitjoin`/`hostmenu` 는 v3.4.2 에서 이미 `showScreen` 이 `room-phone` 클래스를 켜고 있어 루트 16px · 배율 1.000 · 이름표 32px(실측) — `9.4px` 축소는 재현되지 않음(변경 없음).
 - **검증 (최종 파일 sha `60b3fccc…` 기준, 전부 0 FAIL)**
   - `verify_v343.json` **103/103** — TV 방 4인 동시(1P 폰·2P 가로폰·3P 아이패드·4P 폰): 전원 left/right/rotate/hard/hold/soft → 해당 보드만 before→after · 적용 +1 · 다른 참가자 불변 · `sent==applied` · dropped 0 · 4명 동시 버스트 각 1칸 · 패드 6버튼 가림 0 · 자동/수동 재연결 후 3P·4P · 2판 연속 후 1P~4P · 여럿이서(폰 방장) 4인 동일 전수 + 동시 버스트 + 3P 자동 재연결 + 2판 연속.
