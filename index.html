@@ -7366,6 +7366,7 @@ function bindPadButton(btn, pl, action){
   };
   btn.addEventListener("pointerdown", e => {
     e.preventDefault();
+    btn._pdAt = performance.now();
     if (activePointer !== null) return; // 같은 버튼에 두 번째 손가락은 무시
     activePointer = e.pointerId;
     padEnders.add(end);
@@ -7379,6 +7380,29 @@ function bindPadButton(btn, pl, action){
   btn.addEventListener("pointerup", end);
   btn.addEventListener("pointercancel", end);
   btn.addEventListener("lostpointercapture", end);
+  // v3.4.2: iPadOS Safari 보강 — pointerdown 이 안 들어와도 touchstart 로 같은 입력 (중복은 _pdAt 가드)
+  btn.addEventListener("touchstart", e => {
+    const now = performance.now();
+    e.preventDefault();
+    if (btn._pdAt && now - btn._pdAt < 150) return;
+    btn._pdAt = now;
+    if (activePointer !== null) return;
+    activePointer = "touch" + now;
+    padEnders.add(end);
+    sound.ensure(); run();
+    if (btn.dataset.repeat){
+      delayTimer = setTimeout(() => { repeatTimer = setInterval(run, 20); }, 82);
+    }
+    if (btn.dataset.soft) pl.soft = true;
+  }, { passive: false });
+  btn.addEventListener("touchend", () => { if (activePointer !== null) end(); }, { passive: false });
+  btn.addEventListener("touchcancel", () => end());
+  // v3.4.2: pointer·touch 가 모두 안 들어오는 환경의 최후 안전망
+  btn.addEventListener("click", e => {
+    if (btn._pdAt && performance.now() - btn._pdAt < 800) return;
+    e.preventDefault();
+    sound.ensure(); run();
+  });
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
 function buildTouch(){
@@ -9004,7 +9028,7 @@ bindTap($("hardDropPreviewBtn"), playHardDropPreview);
           · TV→폰 스냅샷은 바뀐 것만(dirty) 약 9Hz 로 전송, 폰이 보드를 안 볼 땐 보드 문자열 생략
        ② BroadcastChannel(+localStorage 이벤트) — 같은 브라우저/탭 테스트용 로컬 폴백
      화면 배지로 지금 실제 P2P 인지 로컬 연결인지 솔직히 구분해 보여 준다.
-     TURN 서버가 없으므로 통신사/방화벽 환경에 따라 P2P 가 안 될 수 있다 (안내 문구에 명시).
+     v3.4.2: mhi78 TURN 임시 자격증명(있으면 자동) + STUN 4개 — TURN 도 안 되면 통신사/방화벽 환경에 따라 P2P 가 안 될 수 있다 (안내 문구에 명시).
    ============================================================ */
 const ROOM_MAX_PLAYERS = 5;
 const ROOM_PEER_PREFIX = "tfm-tetris-tv-";   // PeerJS 호스트 ID = 접두어 + 4자리 방 코드
@@ -9023,6 +9047,65 @@ const ROOM_ICE_SERVERS = [
   { urls: "stun:stun2.l.google.com:19302" },
   { urls: "stun:stun.cloudflare.com:3478" },
 ];
+/* v3.4.2 (2026-12-27): mhi78 TURN 안전 연동 — 공개 index.html 에 비밀번호·시크릿 없이
+   mhi78-family-api GET /api/turn-credentials 가 발급하는 3시간짜리 HMAC 임시 자격증명을 받아
+   STUN 4개 뒤에 turn: 항목을 붙인다. API 실패/오프라인이어도 STUN 만으로 기존과 똑같이 동작. */
+const ROOM_TURN_API = "https://mhi78.synology.me/api/turn-credentials";
+const ROOM_TURN_REFRESH_MS = 10 * 60 * 1000;
+const ROOM_TURN_TIMEOUT_MS = 2500;
+const ROOM_TURN_RETRY_MS = 30000;
+const ROOM_TURN = { loaded: false, expiresAt: 0, username: "", entry: null, lastTryAt: 0, lastError: "", inflight: null, hits: 0 };
+let roomPhoneOpenSeq = 0, roomHostOpenSeq = 0;
+function roomTurnFresh(){
+  return !!(ROOM_TURN.loaded && ROOM_TURN.expiresAt && (ROOM_TURN.expiresAt * 1000 - Date.now()) > ROOM_TURN_REFRESH_MS);
+}
+function roomApplyTurnIce(entry){
+  try {
+    const old = ROOM_TURN.entry;
+    if (old){ const i = ROOM_ICE_SERVERS.indexOf(old); if (i >= 0) ROOM_ICE_SERVERS.splice(i, 1); }
+    ROOM_TURN.entry = entry || null;
+    if (entry) ROOM_ICE_SERVERS.push(entry);
+  } catch (e) {}
+}
+function roomEnsureTurn(){
+  if (ROOM_FORCE_LOCAL) return Promise.resolve(false);
+  if (roomTurnFresh()) return Promise.resolve(true);
+  if (ROOM_TURN.inflight) return ROOM_TURN.inflight;
+  if (typeof fetch !== "function") return Promise.resolve(false);
+  if (ROOM_TURN.lastError && (Date.now() - ROOM_TURN.lastTryAt) < ROOM_TURN_RETRY_MS) return Promise.resolve(false);
+  let ctrl = null;
+  try { if (typeof AbortController === "function") ctrl = new AbortController(); } catch (e) {}
+  ROOM_TURN.lastTryAt = Date.now();
+  const timer = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} }, ROOM_TURN_TIMEOUT_MS);
+  let p;
+  try {
+    p = fetch(ROOM_TURN_API, { method: "GET", mode: "cors", cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined })
+      .then(r => { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(j => {
+        const list = (j && j.ok && Array.isArray(j.iceServers)) ? j.iceServers : [];
+        const t = list.find(x => x && x.username && x.credential && x.urls);
+        const exp = Number(j && j.expiresAt) || 0;
+        if (!t || !exp || exp * 1000 <= Date.now()) throw new Error("bad_turn_payload");
+        roomApplyTurnIce({ urls: t.urls, username: String(t.username), credential: String(t.credential) });
+        ROOM_TURN.loaded = true; ROOM_TURN.expiresAt = exp; ROOM_TURN.username = String(t.username);
+        ROOM_TURN.lastError = ""; ROOM_TURN.hits++;
+        return true;
+      })
+      .catch(err => { ROOM_TURN.lastError = (err && (err.name === "AbortError" ? "timeout" : err.message)) || "fetch_failed"; return false; })
+      .then(res => { clearTimeout(timer); ROOM_TURN.inflight = null; return res; });
+  } catch (e) { clearTimeout(timer); ROOM_TURN.lastError = "exception"; return Promise.resolve(false); }
+  ROOM_TURN.inflight = p;
+  return p;
+}
+/* Peer 생성 직전: 캐시된 자격증명은 즉시, 아니면 최대 2.5초만 기다리고 항상 진행 (STUN 폴백 100%) */
+function roomIceReady(){
+  return new Promise(resolve => {
+    let done = false;
+    const fin = () => { if (!done){ done = true; resolve(); } };
+    try { roomEnsureTurn().then(fin, fin); } catch (e) { fin(); }
+    setTimeout(fin, ROOM_TURN_TIMEOUT_MS + 300);
+  });
+}
 const ROOM_PEER_OPTS = { debug: 0, config: { iceServers: ROOM_ICE_SERVERS } };
 const ROOM_INPUT_CODE = { left: "L", right: "R", rotate: "T", hard: "D", hold: "H", soft: "S", softOn: "s", softOff: "o" };
 const ROOM_INPUT_ACTION = { L: "left", R: "right", T: "rotate", D: "hard", H: "hold", S: "soft", s: "softOn", o: "softOff" };
@@ -9280,6 +9363,7 @@ function vibratePhone(pattern){
    TV 호스트 (방 만들기 · 대기실 · 권위 있는 게임 진행)
    ============================================================ */
 function enterTvRoom(){
+  try { roomEnsureTurn(); } catch (e) {} // v3.4.2: TURN 임시 자격증명 미리 받아 두기
   if (room.hostActive) roomLeaveAll(false);
   if (room.phoneActive || room.joined) roomLeaveAll(true);
   showScreen("roomhost");
@@ -9300,6 +9384,14 @@ function tvOpenHostPeer(code){
     renderTvLobby();
     return;
   }
+  /* v3.4.2: TURN 자격증명 준비(캐시면 0ms, 최대 2.5초) 뒤 Peer 생성 — 실패해도 STUN 만으로 진행 */
+  const seq = ++roomHostOpenSeq;
+  roomIceReady().then(() => {
+    if (seq !== roomHostOpenSeq || !room.hostActive || room.code !== code) return;
+    tvOpenHostPeerNow(code);
+  });
+}
+function tvOpenHostPeerNow(code){
   let peer;
   room.hostPeerTries = (room.hostPeerTries || 0) + 1;
   try { peer = new window.Peer(ROOM_PEER_PREFIX + code, ROOM_PEER_OPTS); } // v3.4 (3): 다중 공개 STUN
@@ -9903,6 +9995,7 @@ function renderTvLobby(){
    폰: 방 코드로 참가 → 가로 조작 게임패드 자동 전환
    ============================================================ */
 function enterJoinScreen(code, message){
+  try { roomEnsureTurn(); } catch (e) {} // v3.4.2: TURN 임시 자격증명 미리 받아 두기
   if (room.phoneActive || room.joined) roomLeaveAll(true);
   showScreen("roomjoin");
   joinBindOnce();
@@ -9948,6 +10041,7 @@ function joinBindOnce(){
 function startPhoneJoin(code, nick){
   code = String(code || "").replace(/\D/g, "");
   if (code.length !== 4){ const st = $("joinStatus"); st.textContent = "4자리 숫자 방 코드를 넣어 주세요"; st.classList.add("error"); return; }
+  try { roomEnsureTurn(); } catch (e) {} // v3.4.2: TURN 임시 자격증명 미리 받아 두기
   /* 사용자 제스처(버튼 탭) 직후: 지원 기기(안드로이드 Chrome 등)는 전체화면 + 가로 고정 시도 */
   requestPadOrientation();
   if (!room.rid) room.rid = "p" + Math.random().toString(36).slice(2, 10);
@@ -9975,6 +10069,18 @@ function phoneOpenTransports(){
 function phoneOpenPeer(){
   if (!room.phoneActive || ROOM_FORCE_LOCAL || typeof window.Peer !== "function") return;
   if (room.phonePeer && !room.phonePeer.destroyed) return;
+  if (room._peerOpening) return;
+  room._peerOpening = true;
+  const seq = ++roomPhoneOpenSeq;
+  roomIceReady().then(() => {
+    if (seq !== roomPhoneOpenSeq) return;
+    room._peerOpening = false;
+    if (!room.phoneActive || ROOM_FORCE_LOCAL || typeof window.Peer !== "function") return;
+    if (room.phonePeer && !room.phonePeer.destroyed) return;
+    phoneOpenPeerNow();
+  });
+}
+function phoneOpenPeerNow(){
   let peer;
   try { peer = new window.Peer(undefined, ROOM_PEER_OPTS); } // v3.4 (3): 다중 공개 STUN (iPadOS Safari 3~5대 보강)
   catch (e) { return; }
@@ -10060,6 +10166,7 @@ function phoneConnectHost(peer){
 function phoneResetPeer(){
   const conn = room.conn, peer = room.phonePeer;
   room.conn = null; room.phonePeer = null;
+  roomPhoneOpenSeq++; room._peerOpening = false; // v3.4.2: 진행 중이던 TURN 대기 Peer 생성 무효화
   clearTimeout(room.connectTimer); room.connectTimer = 0;
   try { if (conn) conn.close(); } catch (e) {}
   try { if (peer) peer.destroy(); } catch (e) {}
@@ -10360,6 +10467,16 @@ function remoteInit(){
       btn.addEventListener("pointerup", e => endPress(e.pointerId));
       btn.addEventListener("pointercancel", e => endPress(e.pointerId));
       btn.addEventListener("lostpointercapture", e => endPress(e.pointerId));
+      // v3.4.2: iPadOS Safari 보강 — pointerdown 이 어떤 이유로 안 들어와도 touchstart 로 같은 입력 (직후 중복은 _pdAt 가드로 무시)
+      btn.addEventListener("touchstart", e => {
+        const now = performance.now();
+        e.preventDefault();
+        if (btn._pdAt && now - btn._pdAt < 150) return;   // pointerdown 이 이미 처리함
+        const tc = e.changedTouches && e.changedTouches[0];
+        if (tc) startPress(tc.identifier, false);
+      }, { passive: false });
+      btn.addEventListener("touchend", () => { if (active !== null && active !== undefined) endPress(); }, { passive: false });
+      btn.addEventListener("touchcancel", () => endPress());
     } else {
       // v3.4 (3): PointerEvent 가 없는 구형 iPadOS Safari — touch 이벤트로 같은 동작 (둘 중 한 경로만 붙여 중복 입력 방지)
       btn.addEventListener("touchstart", e => { e.preventDefault(); const tc = e.changedTouches && e.changedTouches[0]; if (tc) startPress(tc.identifier, false); }, { passive: false });
@@ -10779,6 +10896,10 @@ function roomLeaveAll(notify){
     joined: room.joined, via: room.via, idx: room.idx, nick: room.nick, round: room.round, over: room.over,
     padMode: room.padMode, orientInfo: room.orientInfo, rot90: document.body.classList.contains("pad-rot90"),
     inputSeq: room.inputSeq, lastSnapMid: room.lastSnapMid,
+    /* v3.4.2: TURN 적용 상태 — credential 값은 절대 노출하지 않고 마스킹 */
+    turnLoaded: !!ROOM_TURN.loaded, turnExpiresAt: ROOM_TURN.expiresAt || 0, turnError: ROOM_TURN.lastError || "",
+    turn: { loaded: !!ROOM_TURN.loaded, expiresAt: ROOM_TURN.expiresAt || 0, username: ROOM_TURN.username || "", credential: ROOM_TURN.entry ? "***" : "", hits: ROOM_TURN.hits || 0 },
+    iceServersCount: ROOM_ICE_SERVERS.length,
     mode, players: typeof players !== "undefined" ? players.map(p => ({ name: p.name, score: p.game.score, lines: p.game.lines, alive: p.game.alive })) : [],
   });
 })();
@@ -11844,6 +11965,7 @@ function startPhoneJoin(code, nick){
   try { localStorage.setItem("tfm-tetris-nick", room.nick); } catch (e) {}
   room.phoneActive = true; room.joined = false; room.idx = -1; room.via = "none"; room.isHost = false;
   room.seenMid.clear(); room.lastHostMsgAt = 0; room.lastSnap = null; room.over = false; room.players = [];
+  room.matchPlayers = null; room.myIdx = 0; // v3.4.2: 이전 2인 대전의 참가자 목록이 3인+ 방에 새지 않게
   room.lastPeerTry = 0; room.lastConnectTry = 0; room.joinStartedAt = Date.now();
   room.inputSeq = 0; room.lastSnapMid = -1; room.maxHostMid = 0; room._rotToastShown = false; room.orientInfo = room.orientInfo || "";
   room.lastPeerError = ""; room.connectTries = 0; room.iceState = ""; room.joinHelloTries = 0;
@@ -12569,6 +12691,7 @@ function v3BindHome(){
     linkWarnText: (() => { const el = document.getElementById("remoteLinkWarn"); return el ? el.textContent : ""; })(),
     rtt: room.members.map(m => ({ idx: m.idx, nick: m.nick, online: m.online, rtt: m.rtt != null ? Math.round(m.rtt) : null })),
     rttDebug: room.rttDebug || null, iceServers: ROOM_ICE_SERVERS.map(x => x.urls),
+    iceServersCount: ROOM_ICE_SERVERS.length, turnLoaded: !!ROOM_TURN.loaded, turnExpiresAt: ROOM_TURN.expiresAt || 0,
     wake: { wanted: !!(window.__v34Wake && window.__v34Wake.wanted), held: !!(window.__v34Wake && window.__v34Wake.lock), acquired: (window.__v34Wake && window.__v34Wake.acquired) || 0 },
     autoPerf: typeof v34AutoPerf !== "undefined" ? !!v34AutoPerf : false, perfMode: document.body.classList.contains("perf-mode"),
     warm: window.__v34Warmup || null,
@@ -12599,6 +12722,7 @@ function v341UseGuestGame(){
     if (!room || !room.joined) return false;
     if (room.hostOnPhone) return false;      // 방장 폰 본인
     if (!room.hostIsPhone) return false;     // TV 방 참가자는 기존 리모컨 그대로
+    if ((room.players || []).length > 2) return false; // v3.4.2: 3인 이상 대전에서는 2인 전용 화면을 쓰지 않는다
     const list = room.matchPlayers || [];
     if (list.length !== 2) return false;     // 이번 시안은 둘이하기(2명) 전용
     const me = room.myIdx != null ? room.myIdx : room.idx;
@@ -12807,6 +12931,7 @@ function v341BuildPad(){
     const start = id => {
       if (active !== null) return;            // 같은 버튼 두 번째 손가락 무시
       active = id;
+      btn._pdAt = performance.now();
       if (btn.setPointerCapture){ try { btn.setPointerCapture(id); } catch (err) {} }
       if (a === "soft"){ phoneSendInput("softOn"); phoneSendInput("soft"); }
       else fire();
@@ -12825,12 +12950,29 @@ function v341BuildPad(){
       btn.addEventListener("pointerup", e => end(e.pointerId));
       btn.addEventListener("pointercancel", e => end(e.pointerId));
       btn.addEventListener("lostpointercapture", e => end(e.pointerId));
+      // v3.4.2: iPadOS Safari 보강 — pointerdown 이 안 들어와도 touchstart 로 같은 입력 (중복은 _pdAt 가드)
+      btn.addEventListener("touchstart", e => {
+        const now = performance.now();
+        e.preventDefault();
+        if (btn._pdAt && now - btn._pdAt < 150) return;
+        const tc = e.changedTouches && e.changedTouches[0];
+        if (tc) start(tc.identifier);
+      }, { passive: false });
+      btn.addEventListener("touchend", () => { if (active !== null && active !== undefined) end(); }, { passive: false });
+      btn.addEventListener("touchcancel", () => end());
     } else {
       btn.addEventListener("touchstart", e => { e.preventDefault(); const tc = e.changedTouches && e.changedTouches[0]; if (tc) start(tc.identifier); }, { passive: false });
       btn.addEventListener("touchend", e => { e.preventDefault(); const tc = e.changedTouches && e.changedTouches[0]; end(tc ? tc.identifier : undefined); }, { passive: false });
       btn.addEventListener("touchcancel", () => end());
     }
     btn.addEventListener("contextmenu", e => e.preventDefault());
+    // v3.4.2: pointer·touch 가 모두 안 들어오는 환경의 최후 안전망 (이미 처리한 탭은 _pdAt 로 무시)
+    btn.addEventListener("click", e => {
+      if (btn._pdAt && performance.now() - btn._pdAt < 800) return;
+      e.preventDefault();
+      if (a === "soft"){ phoneSendInput("softOn"); phoneSendInput("soft"); phoneSendInput("softOff"); }
+      else fire();
+    });
   });
 }
 
