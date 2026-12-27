@@ -1954,6 +1954,13 @@
   }
   .pad-diag-row .pad-diag { flex: 0 1 auto; min-width: 0; height: auto; min-height: 14px; line-height: 14px; padding: 0 2px; }
   .join-diag-row .join-diag { margin: 0; flex: 0 1 auto; min-width: 0; }
+  /* v3.4.3: 원격 진단 둘째 줄 — TV(호스트) 받음/적용/유실 + WebRTC 경로 */
+  .pad-diag2-row { flex: none; display: flex; align-items: center; justify-content: center; padding: 0 6px 1px; }
+  .pad-diag2-row.hidden { display: none; }
+  .pad-diag2 { font-size: .58rem; font-weight: 800; line-height: 1.25; color: #7dd3fc; text-align: center; word-break: keep-all; pointer-events: none; }
+  .pad-diag2.ok { color: #86efac; }
+  .pad-diag2.bad { color: #fecaca; }
+  body.pad-boards-on .pad-diag2 { font-size: .52rem; line-height: 1.2; }
   .pad-reconnect {
     flex: none; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     border-radius: 8px; border: 1px solid rgba(253,224,71,.85); background: rgba(30,58,110,.92); color: #fef3c7;
@@ -2453,6 +2460,8 @@
       <div class="pad-diag" id="remoteDiag" aria-live="off"></div>
       <button type="button" class="pad-reconnect" id="remoteReconnect" data-reconnect="1" title="새로고침 없이 TV와 같은 자리로 다시 연결">🔌 재연결</button>
     </div>
+    <!-- v3.4.3: 원격 진단 둘째 줄 — TV(호스트) 받음/적용/유실 + WebRTC 경로(getStats) -->
+    <div class="pad-diag2-row hidden" id="remoteDiag2Row"><span class="pad-diag2" id="remoteDiag2" aria-live="off"></span></div>
     <div class="pad-body" id="padBody">
       <!-- v3.1: 폰↔폰 대전(방장도 폰)일 때 참가자 폰에도 내 보드 + 상대 보드(미니)를 보여 준다 -->
       <div class="pad-boards" id="padBoards" aria-label="내 보드와 상대 보드">
@@ -9029,6 +9038,8 @@ bindTap($("hardDropPreviewBtn"), playHardDropPreview);
        ② BroadcastChannel(+localStorage 이벤트) — 같은 브라우저/탭 테스트용 로컬 폴백
      화면 배지로 지금 실제 P2P 인지 로컬 연결인지 솔직히 구분해 보여 준다.
      v3.4.2: mhi78 TURN 임시 자격증명(있으면 자동) + STUN 4개 — TURN 도 안 되면 통신사/방화벽 환경에 따라 P2P 가 안 될 수 있다 (안내 문구에 명시).
+     v3.4.3: 원격 진단 보강 — 폰 🔎 진단 둘째 줄에 TV(호스트) per-slot 받음/적용/유실 + WebRTC 경로(direct/relay) 표시,
+             start 를 놓친 참가자 스냅샷 폴백 시 hello 재동기화(welcome 에 you·matchPlayers 포함).
    ============================================================ */
 const ROOM_MAX_PLAYERS = 5;
 const ROOM_PEER_PREFIX = "tfm-tetris-tv-";   // PeerJS 호스트 ID = 접두어 + 4자리 방 코드
@@ -9130,6 +9141,8 @@ const room = {
   everP2P: false, rtt: null, rttAt: 0, rttDirty: false, kickSet: null, lastKickAt: 0,
   connectTimer: 0, connectOpenedAt: 0, lastReconnectAt: 0, reconnects: 0, manualReconnects: 0, reconnectReason: "",
   lastPingAt: 0, rttDebug: null,
+  // --- v3.4.3 원격 진단 ---
+  hostDiag: null, hostDiagAt: 0, linkPath: "", linkPathAt: 0, diagAskAt: 0, needResyncAt: 0,
 };
 try { if (localStorage.getItem(ROOM_PAD_KEY) === "portrait") room.padMode = "portrait"; } catch (e) {}
 window.__tetrisRoom = room;
@@ -9194,6 +9207,80 @@ function v34PhoneManualReconnect(){
     try { updateDiagBadges(); } catch (e) {}
   }
   return ok;
+}
+/* ============================================================
+   v3.4.3 — 원격 진단 보강 (3P·4P 먹통 1초 판별)
+   · 폰이 1.5초마다 {t:"diag"} 요청 → 호스트(TV/방장 폰)가 이 슬롯의 받음·적용·유실·상태를 {t:"hostdiag"} 로 응답
+   · conn.peerConnection.getStats() 로 실제 연결 경로(direct(host)/srflx/relay(TURN중계)) 표시
+   · 모든 실패는 조용히 무시 (진단이 게임을 방해하지 않는다)
+   ============================================================ */
+function v343DiagTick(){
+  if (!room.phoneActive || !room.joined || room.hostOnPhone) return;
+  if (V3.screen !== "remote") return;
+  const now = Date.now();
+  if (now - (room.diagAskAt || 0) >= 1500){ room.diagAskAt = now; try { phoneSend({ t: "diag", s: room.inputSent || 0 }); } catch (e) {} } // s=요청 시점의 보냄 수 → TV 응답 qs 와 비교해 미도착 판별
+  if (now - (room.linkPathAt || 0) >= 2500){ room.linkPathAt = now; try { v343ProbePath(); } catch (e) {} }
+}
+function v343PathName(t){
+  if (t === "relay") return "TURN중계";
+  if (t === "host") return "direct";
+  if (t === "srflx") return "srflx";
+  if (t === "prflx") return "prflx";
+  return t || "?";
+}
+function v343SetPath(lt, rt){
+  let p;
+  if (lt === "relay" || rt === "relay") p = "relay(TURN중계)";
+  else if (lt === "host" && rt === "host") p = "direct(host)";
+  else if (lt === "host" || rt === "host") p = "direct→" + (lt === "host" ? v343PathName(rt) : v343PathName(lt));
+  else p = v343PathName(lt) + "↔" + v343PathName(rt);
+  if (room.linkPath !== p){ room.linkPath = p; try { updateDiagBadges(); } catch (e) {} }
+}
+function v343ProbePath(){
+  const conn = room.conn;
+  const pc = conn && conn.peerConnection;
+  if (!pc || typeof pc.getStats !== "function") return;
+  Promise.resolve(pc.getStats()).then(stats => {
+    try {
+      if (!stats || typeof stats.forEach !== "function") return;
+      const cands = {};
+      let pair = null, anyOk = null;
+      stats.forEach(r => {
+        if (!r) return;
+        if (r.type === "local-candidate" || r.type === "remote-candidate") cands[r.id] = r;
+        if (r.type === "candidate-pair"){
+          if (r.state === "succeeded" && (r.selected === true || r.nominated === true)) pair = pair || r;
+          else if (r.state === "succeeded") anyOk = anyOk || r;
+        }
+      });
+      const sel = pair || anyOk;
+      if (!sel) return;
+      const loc = cands[sel.localCandidateId], rem = cands[sel.remoteCandidateId];
+      const lt = (loc && loc.candidateType) || "", rt = (rem && rem.candidateType) || "";
+      if (lt || rt) v343SetPath(lt, rt);
+    } catch (e) {}
+  }).catch(() => undefined);
+}
+/* 둘째 줄 문구: TV(호스트) 받음→적용 + 유실 + 상태 + 경로. 실패 유형별 색 */
+function v343HostDiagText(){
+  const parts = []; let level = "";
+  const now = Date.now();
+  const hd = room.hostDiag;
+  if (hd && room.hostDiagAt && now - room.hostDiagAt < 9000){
+    const recv = hd.recv || 0, appl = hd.applied || 0;
+    parts.push("TV받음 " + recv + "→TV적용 " + appl);
+    if (hd.drop) parts.push("TV유실 " + hd.drop + (hd.why ? "(" + hd.why + ")" : ""));
+    if (hd.phase && hd.phase !== "play") parts.push("TV " + hd.phase);
+    if (hd.alive === 0) parts.push("K.O.");
+    const qs = hd.qs != null ? hd.qs : (room.inputSent || 0);           // 요청 시점의 보냄 수
+    if (qs > recv) level = "bad";                                         // 보낸 만큼 TV가 못 받음 → 전송/경로 문제
+    else if (recv > appl) level = "bad";                                 // TV는 받았는데 적용 안 됨 → 슬롯 매핑/상태 문제
+    else if (recv > 0) level = "ok";
+  } else if (room.joined && room.inputSent){
+    parts.push("TV 응답 대기…");
+  }
+  if (room.linkPath) parts.push("경로 " + room.linkPath);
+  return { text: parts.join(" · "), level };
 }
 /* (8) 참가자 신호 색 점 + 응답 지연(ms): <80ms 🟢 · 80~200ms 🟡 · >200ms/끊김 🔴 */
 function v34RttBadge(m, checkAge){
@@ -9517,6 +9604,22 @@ function updateDiagBadges(){
       const d = phoneDiagState();
       if (rD.textContent !== d.text){ rD.textContent = d.text; rD.className = "pad-diag" + (d.level ? " " + d.level : ""); }
     } else if (rD.textContent){ rD.textContent = ""; }
+  }
+  // v3.4.3: 원격 진단 둘째 줄 — TV(호스트) 받음/적용/유실 + WebRTC 경로
+  const rD2 = $("remoteDiag2"), rD2Row = $("remoteDiag2Row");
+  if (rD2 && rD2Row){
+    const rs2 = $("screen-remote");
+    const on2 = !!(room.phoneActive && room.joined && rs2 && rs2.style.display === "flex");
+    const hd2 = on2 ? v343HostDiagText() : { text: "", level: "" };
+    if (hd2.text){
+      if (rD2.textContent !== hd2.text) rD2.textContent = hd2.text;
+      const c2 = "pad-diag2" + (hd2.level ? " " + hd2.level : "");
+      if (rD2.className !== c2) rD2.className = c2;
+      if (rD2Row.classList.contains("hidden")) rD2Row.classList.remove("hidden");
+    } else {
+      if (rD2.textContent) rD2.textContent = "";
+      if (!rD2Row.classList.contains("hidden")) rD2Row.classList.add("hidden");
+    }
   }
   // v3.4: 대기 화면(참가자 대기·방장 메뉴)에도 같은 한 줄 진단 (🔌 재연결 버튼 옆)
   [["wjDiag", "screen-waitjoin"], ["hmDiag", "screen-hostmenu"]].forEach(([id, sid]) => {
@@ -10190,6 +10293,7 @@ function phoneOnP2PClosed(){
 function phoneWatchdog(){
   if (!room.phoneActive) return;
   try { updateDiagBadges(); } catch (e) {}
+  try { v343DiagTick(); } catch (e) {} // v3.4.3: TV 원격 진단(받음/적용/유실) + 경로(getStats) 1.5~2.5초 갱신
   const now = Date.now();
   const quiet = !room.lastHostMsgAt || now - room.lastHostMsgAt > 6000;
   const connOpen = !!(room.conn && room.conn.open);
@@ -10358,6 +10462,15 @@ function phoneOnState(snap){
   // v3.2: start 메시지를 놓쳤거나 순서가 뒤바뀌어도, 판이 시작돼 스냅샷이 오면 조작 화면으로 들어간다
   if (room.phase === "playing" && room.joined && $("screen-remote").style.display !== "flex" && (V3.screen === "waitjoin" || V3.screen === "hostmenu")){
     try { v3EnterRemoteNow(); } catch (e) {}
+    // v3.4.3 (결함 ①): start 를 놓쳐 폴백으로 들어오면 myIdx·matchPlayers 가 초기값(0/null)으로 남는다
+    //   → hello 를 다시 보내 welcome(you·matchPlayers·round·palette·th 포함)으로 완전 재동기화 (1.2초 쓰로틀)
+    try {
+      const nowMs = Date.now();
+      if (!room.needResyncAt || nowMs - room.needResyncAt > 1200){
+        room.needResyncAt = nowMs;
+        phoneSendHello(room.via === "p2p" ? "p2p" : "local");
+      }
+    } catch (e) {}
   }
   if ($("screen-remote").style.display !== "flex") return;
   if ($("remoteMini")) drawPhoneMini(snap);
@@ -11558,8 +11671,14 @@ function tvHostHandle(rid, via, msg, conn){
     if (inGame && !room.roster.some(r => r.rid === mem.rid)){
       room.roster.push({ rid: mem.rid, nick: mem.nick });
     }
+    /* v3.4.3 (결함 ①): start 를 놓친 참가자도 welcome 만으로 완전히 복구되도록 내 플레이어 번호·판 목록·라운드·테마를 함께 보낸다 */
+    const inRoundIdx = inRound ? players.findIndex(p => p.rid === mem.rid) : -1;
+    const mpPayload = inRound ? players.map((p, i) => ({ idx: i, nick: p.name, rid: p.rid })) : null;
+    const wTh = resolveTheme(round, 0);
     tvHostSend(mem, { t: "welcome", idx: mem.idx, nick: mem.nick, code: room.code, players: tvRosterPayload(),
-      inGame, inRound, host: mem.rid === room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0 });
+      inGame, inRound, host: mem.rid === room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0,
+      you: inRoundIdx >= 0 ? inRoundIdx : null, matchPlayers: mpPayload, round, palette: (round - 1) % PALETTES.length,
+      th: wTh });
     tvHostBroadcastRoster();
     if (!room.hostOnPhone) v3MaybeAutoStart();
     return;
@@ -11598,6 +11717,25 @@ function tvHostHandle(rid, via, msg, conn){
   if (msg.t === "start"){ if (mem.rid === v3HostRid()) v3HostHandleStartRequest(); return; }
   // v3.3: 방장(1P) 폰의 TV 원격 제어 — 방장이 아니면 무시
   if (msg.t === "ctl"){ if (mem.rid === v3HostRid()) v3TvHandleCtl(msg.a); return; }
+  // v3.4.3: 폰의 원격 진단 요청 — 이 슬롯의 받음/적용/유실/상태를 그대로 돌려준다 (전송/TV제한 vs 매핑 버그 판별)
+  if (msg.t === "diag"){
+    const pi = (mem.playerIdx != null) ? mem.playerIdx : mem.idx;
+    let pl = null;
+    if (typeof players !== "undefined" && players.length){
+      if (players[pi] && players[pi].rid === mem.rid) pl = players[pi];
+      if (!pl) pl = players.find(p => p.rid === mem.rid) || null;
+    }
+    const d = {
+      slot: mem.idx, pIdx: pi, qs: +msg.s || 0,
+      recv: (room.inputRecv && room.inputRecv[mem.idx]) || 0,
+      applied: (room.inputApplied && room.inputApplied[pi]) || 0,
+      drop: room.inputDropped || 0, why: room.inputDropWhy || "",
+      alive: pl ? (pl.game.alive ? 1 : 0) : -1,
+      phase: mode === "room" ? (counting ? "count" : paused ? "pause" : roundOver ? "over" : "play") : (room.phase || "lobby"),
+    };
+    tvHostSend(mem, { t: "hostdiag", d });
+    return;
+  }
   // v3.2: 입력은 seq 로 중복만 거른다 — 폰이 "아직 적용 안 됨"일 때 같은 seq 를 다시 보내도 새 mid 로 통과
   if (msg.t === "input"){
     if (msg.seq != null){
@@ -11972,6 +12110,7 @@ function startPhoneJoin(code, nick){
   room.inputSent = 0; room.inputLost = 0; room.inputResend = 0; room.pending = []; room.inputAppliedSeen = 0; room.inputArmedAt = 0; room.oppPieces = {};
   // v3.4: 이번 참가 세션 상태 초기화 — 순수 로컬(?transport=local) 세션만 BroadcastChannel 허용
   room.everP2P = ROOM_FORCE_LOCAL ? false : false; room.reconnects = 0; room.manualReconnects = 0; room.lastReconnectAt = 0; room.reconnectReason = "";
+  room.hostDiag = null; room.hostDiagAt = 0; room.linkPath = ""; room.linkPathAt = 0; room.diagAskAt = 0; room.needResyncAt = 0; // v3.4.3 진단 초기화
   clearTimeout(room.connectTimer); room.connectTimer = 0; clearTimeout(room.reconnectTimer); room.reconnectTimer = 0;
   phoneResetPeer();
   const st = $("joinStatus"); if (st){ st.classList.remove("error"); st.textContent = "방 " + code + " 에 연결하는 중…"; }
@@ -12059,6 +12198,7 @@ function phoneHandleFromHost(env, via){
     case "over": phoneOnOver(env); break;
     case "lobby": phoneOnLobby(env); break;
     case "tvui": room.tvView = env.view || "lobby"; if (V3.screen === "hostmenu") v3RenderHostMenu(); break; // v3.3: TV 화면 상태(설정·랭킹·대기실) 동기화
+    case "hostdiag": room.hostDiag = env.d || null; room.hostDiagAt = Date.now(); break; // v3.4.3: TV(호스트)가 보낸 이 슬롯 받음/적용/유실
     case "close": phoneOnClosed(); break;
     case "reject": phoneOnReject(env.reason); break;
     case "ping": phoneRawSend({ v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "pong", ts: env.ts }, room.via === "p2p" ? "p2p" : "local"); break; // v3.4 (8): ts 를 그대로 돌려 RTT 측정
@@ -12078,6 +12218,14 @@ function phoneOnWelcome(env){
   remoteInit();
   remoteUpdateRoster(env.players || room.players || []);
   if (env.inGame && env.inRound){
+    // v3.4.3 (결함 ①): start 를 놓친 뒤 hello 재동기화로 돌아온 참가자도 내 보드(myIdx)·상대 목록(matchPlayers)·
+    //   라운드·테마를 완전히 되찾는다. 판이 이미 진행 중이므로 카운트다운 입력 잠금(inputArmedAt)은 해제.
+    if (env.you != null) room.myIdx = env.you;
+    if (Array.isArray(env.matchPlayers) && env.matchPlayers.length) room.matchPlayers = env.matchPlayers;
+    if (env.round) room.round = env.round;
+    if (env.palette != null) room.paletteIdx = env.palette;
+    if (env.th && THEME_DEFS[env.th]) room.hostTheme = env.th;
+    if (room.phase === "playing") room.inputArmedAt = 0;
     room.oppBoards = {};
     showScreen("remote"); setPadBoardsMode(room.hostIsPhone); applyPadModeUi(); syncPadLayout(); remoteInit();
     $("remoteNick").textContent = room.nick + " · " + (room.idx + 1) + "P";
