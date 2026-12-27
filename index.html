@@ -1819,6 +1819,125 @@
   body.v3-tv-game #screen-game .side-panel.big-panel .fever-bar,
   body.v3-tv-game #screen-game .side-panel.big-panel .combo-bar { height: clamp(4px, calc(var(--app-h) * 0.009), 10px); margin-top: clamp(2px, calc(var(--app-h) * 0.004), 5px); }
 
+  /* ============================================================
+     v3.3 — TV 좌측 레일 대폭 확대 · 메인 QR 하단 버튼 바 확대 · 방장 폰 리모컨
+            · 폰 회전↔홀드 자리 교체 · 2인 끊김 코드 최적화
+     ============================================================ */
+  .rail-ico, .rail-lbl { display: inline; }
+  /* ---------- 1) TV 게임 좌측 레일: 1~2인 5.2rem / 3인 4.2rem (보드 높이·레이아웃 유지, 좌측 여백 안쪽) ---------- */
+  body.v3-tv-game #screen-game .game-main { padding: 1px 2px 1px calc(4.2rem + 4px); }
+  body.v3-tv-game #screen-game[data-players="1"] .game-main,
+  body.v3-tv-game #screen-game[data-players="2"] .game-main { padding-left: calc(5.2rem + 6px); }
+  body.v3-tv-game #screen-game .game-top {
+    left: 3px; width: 4.2rem; gap: .38rem; overflow: visible;
+  }
+  body.v3-tv-game #screen-game[data-players="1"] .game-top,
+  body.v3-tv-game #screen-game[data-players="2"] .game-top { width: 5.2rem; }
+  body.v3-tv-game #screen-game .game-top button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em;
+    width: 100%; height: 4.2rem; min-height: 0; margin: 0; padding: .08rem .1rem;
+    font-size: .8rem; line-height: 1.02; border-radius: .9rem; opacity: .96; white-space: normal; text-align: center;
+    border: 2px solid rgba(255,255,255,.62); color: #fff;
+    background: linear-gradient(180deg, rgb(82,122,190), rgb(38,64,118) 70%);
+    box-shadow: 0 .24rem 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  body.v3-tv-game #screen-game .game-top button:active { transform: translateY(2px); }
+  body.v3-tv-game #screen-game .game-top button .rail-ico { display: block; font-size: 1.75rem; line-height: 1; font-weight: 900; }
+  body.v3-tv-game #screen-game .game-top button .rail-lbl { display: block; font-size: .82rem; font-weight: 900; letter-spacing: -.02em; }
+  body.v3-tv-game #screen-game[data-players="1"] .game-top button,
+  body.v3-tv-game #screen-game[data-players="2"] .game-top button { height: 5.2rem; border-radius: 1.05rem; }
+  body.v3-tv-game #screen-game[data-players="1"] .game-top button .rail-ico,
+  body.v3-tv-game #screen-game[data-players="2"] .game-top button .rail-ico { font-size: 2.15rem; }
+  body.v3-tv-game #screen-game[data-players="1"] .game-top button .rail-lbl,
+  body.v3-tv-game #screen-game[data-players="2"] .game-top button .rail-lbl { font-size: .98rem; }
+  /* 4~5인: 상단 바를 보드 높이를 깎지 않는 범위(최대 3.4vh)에서 키우고 버튼 글씨·아이콘 확대 */
+  body.v3-tv-game #screen-game { --tv-topbar-h: clamp(26px, 3.4vh, 44px); }
+  body.v3-tv-game #screen-game[data-players="4"] .game-top,
+  body.v3-tv-game #screen-game[data-players="5"] .game-top {
+    height: var(--tv-topbar-h); max-height: none; gap: 6px; padding: 0 6px; overflow: hidden;
+  }
+  body.v3-tv-game #screen-game[data-players="4"] .game-top button,
+  body.v3-tv-game #screen-game[data-players="5"] .game-top button {
+    flex-direction: row; gap: .35em; width: auto; height: calc(var(--tv-topbar-h) - 4px); min-height: 0;
+    padding: 0 .8rem; font-size: .9rem; border-radius: .55rem; white-space: nowrap;
+    border-width: 1.5px; box-shadow: 0 .12rem 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  body.v3-tv-game #screen-game[data-players="4"] .game-top button .rail-ico,
+  body.v3-tv-game #screen-game[data-players="5"] .game-top button .rail-ico { font-size: 1.2rem; }
+  body.v3-tv-game #screen-game[data-players="4"] .game-top button .rail-lbl,
+  body.v3-tv-game #screen-game[data-players="5"] .game-top button .rail-lbl { font-size: .9rem; }
+  /* ---------- 2) TV 첫 화면 하단 버튼 바: 작은 링크 → 큼직한 필 버튼 3개 (겹침 0, 바닥 안전 여백) ---------- */
+  .v3-tv { padding-bottom: 1.5vh; }
+  .v3-tv-foot {
+    position: static; left: auto; bottom: auto; transform: none; flex: none;
+    margin: .35vh auto 0; padding: .7vh 1.1vw; gap: 1vw; max-width: 96%;
+    background: rgba(6,18,44,.78); border: 1px solid rgba(125,211,252,.35); border-radius: 999px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .v3-tv-foot .v3-foot-link.v3-foot-big {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    min-height: 5.6vh; padding: .6vh 1.7vw; border-radius: 999px; opacity: 1; text-decoration: none;
+    color: #fff; font-weight: 900; font-size: clamp(.95rem, 2.1vh, 1.75rem); letter-spacing: -.01em; white-space: nowrap;
+    border: 2px solid rgba(255,255,255,.7);
+    box-shadow: 0 .32rem 0 rgba(0,0,0,.42), inset 0 2px 0 rgba(255,255,255,.42);
+    text-shadow: 0 1px 4px rgba(0,0,0,.5);
+  }
+  .v3-tv-foot .v3-foot-link.v3-foot-big:active { transform: translateY(2px); opacity: 1; }
+  .v3-tv-foot .fb-ico { font-size: 1.18em; line-height: 1; }
+  .v3-tv-foot .v3-foot-solo { background: linear-gradient(90deg,#8b5cf6,#4f46e5); }
+  .v3-tv-foot .v3-foot-set { background: linear-gradient(90deg,#0ea5e9,#0369a1); }
+  .v3-tv-foot .v3-foot-rank { background: linear-gradient(90deg,#f59e0b,#d97706); }
+  /* ---------- 3) 방장(1P) 메뉴 리모컨: TV 혼자하기·설정·랭킹 + 닫기/돌아가기 ---------- */
+  .v3-hm-tvremote {
+    display: flex; flex-direction: column; gap: 5px; padding: 7px 8px 8px; border-radius: 16px;
+    background: rgba(8,24,52,.6); border: 1px solid rgba(125,211,252,.45);
+  }
+  .v3-hm-tvremote-title { font-size: .82rem; font-weight: 900; color: #bae6fd; display: flex; align-items: center; gap: 5px; }
+  .v3-hm-tvremote-title small { margin-left: auto; font-size: .68rem; font-weight: 900; color: #1f1300; background: #fde047; border-radius: 999px; padding: .1rem .5rem; }
+  .v3-hm-tvremote-title small.busy { background: #a5f3fc; }
+  .v3-hm-tvremote-row { display: flex; gap: 6px; }
+  .v3-hm-tvbtn {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-height: 3.5rem; border-radius: 14px; border: 2px solid rgba(255,255,255,.4); color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, rgb(72,108,170), rgb(38,64,118)); box-shadow: 0 4px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .v3-hm-tvbtn .ico { font-size: 1.15rem; line-height: 1; }
+  .v3-hm-tvbtn small { font-size: .7rem; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+  .v3-hm-tvbtn.on { background: linear-gradient(160deg,#06b6d4,#2563eb); border-color: #a5f3fc; box-shadow: 0 0 0 3px rgba(125,211,252,.35), 0 4px 0 rgba(0,0,0,.35); }
+  .v3-hm-tvbtn:active { transform: translateY(2px); }
+  .v3-hm-tvback {
+    width: 100%; min-height: 2.7rem; border-radius: 14px; border: 2px solid #fde68a; color: #1f1300; font-weight: 900; font-size: .92rem; cursor: pointer;
+    background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 4px 0 rgba(0,0,0,.35);
+  }
+  .v3-hm-tvback.hidden { display: none; }
+  .v3-hm-tvback:active { transform: translateY(2px); }
+  /* ---------- 4) 방장(1P) 폰 조작 화면: TV 원격 제어 3버튼 (참가자 폰엔 display:none) ---------- */
+  .pad-host-ctl { flex: none; display: none; align-items: center; gap: .4rem; padding: .22rem .5rem .05rem; }
+  body.host-ctl-on .pad-host-ctl { display: flex; }
+  .pad-host-ctl button {
+    flex: 1; min-width: 0; min-height: 2.15rem; padding: .1rem .3rem; border-radius: 12px; color: #fff; font-weight: 900; font-size: .92rem;
+    border: 2px solid rgba(255,255,255,.6); box-shadow: 0 3px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .pad-host-ctl button:active { transform: translateY(2px); }
+  #hostCtlHome { background: linear-gradient(180deg, #64748b, #334155); }
+  #hostCtlPause { background: linear-gradient(180deg, #f59e0b, #b45309); }
+  #hostCtlRestart { background: linear-gradient(180deg, #38bdf8, #0369a1); }
+  body.host-ctl-on.pad-rot90 .pad-host-ctl button { font-size: .86rem; min-height: 2rem; }
+  /* ---------- 5) 폰 게임패드 회전↔홀드 자리 교체 ---------- */
+  .v3-pad-left .v3-pad-rot { flex: 1; }
+  .v3-pad-upper .v3-pad-hold {
+    font-size: clamp(1.7rem, 8.4vmin, 3.8rem);
+    background: linear-gradient(180deg, rgb(96,165,250), rgb(37,99,235) 55%, rgb(30,58,138)); border-color: #bfdbfe;
+  }
+  .v3-pad-upper .v3-pad-hold small { font-size: .34em; }
+  .v3-pad-lower .v3-pad-rot {
+    font-size: clamp(1.2rem, 6vmin, 3rem);
+    background: linear-gradient(180deg, rgb(139,140,246), rgb(79,70,229) 55%, rgb(49,46,129)); border-color: #c7d2fe;
+  }
+  .v3-pad-lower .v3-pad-rot small { font-size: .34em; }
+  body.pad-portrait .v3-pad-lower .v3-pad-rot { font-size: clamp(1.1rem, 6vmin, 2.4rem); }
+  body.pad-boards-on .v3-pad-upper .v3-pad-hold { font-size: clamp(1.4rem, 7vmin, 3rem); }
+
 </style>
 </head>
 <body>
@@ -1857,12 +1976,11 @@
         </div>
       </div>
       <div class="v3-diag" id="tvDiagBadge" aria-live="off"></div>
-      <footer class="v3-tv-foot">
-        <button type="button" class="v3-foot-link" id="tvSoloDirect">TV 혼자 바로하기</button>
-        <span class="v3-dot">·</span>
-        <button type="button" class="v3-foot-link" id="tvOpenSettings">설정</button>
-        <span class="v3-dot">·</span>
-        <button type="button" class="v3-foot-link" id="tvOpenRanking">랭킹</button>
+      <!-- v3.3: 하단 작은 링크 → 거실에서도 보이는 큼직한 버튼 바 (TV·방장 폰 리모컨 연동) -->
+      <footer class="v3-tv-foot" aria-label="TV 빠른 메뉴">
+        <button type="button" class="v3-foot-link v3-foot-big v3-foot-solo" id="tvSoloDirect"><span class="fb-ico" aria-hidden="true">🎮</span><span class="fb-txt">TV 혼자 바로하기</span></button>
+        <button type="button" class="v3-foot-link v3-foot-big v3-foot-set" id="tvOpenSettings"><span class="fb-ico" aria-hidden="true">⚙️</span><span class="fb-txt">설정</span></button>
+        <button type="button" class="v3-foot-link v3-foot-big v3-foot-rank" id="tvOpenRanking"><span class="fb-ico" aria-hidden="true">🏆</span><span class="fb-txt">랭킹</span></button>
       </footer>
     </section>
 
@@ -1987,16 +2105,16 @@
   <!-- ================= 게임 화면 ================= -->
   <main id="screen-game" aria-label="게임 화면">
     <div class="game-top">
-      <button type="button" id="gameExit">← 홈</button>
+      <button type="button" id="gameExit"><span class="rail-ico" aria-hidden="true">←</span><span class="rail-lbl">홈</span></button>
       <span class="font-display" id="roundLabel">1판</span>
       <span id="trackLabel" style="color:#a5f3fc;font-size:.92rem"></span>
       <span class="spacer"></span>
       <span id="tvConnMini" class="tv-conn-mini" aria-live="off"></span>
       <span id="winLabel" class="font-display"></span>
       <button type="button" id="padsToggle" style="display:none">조작 버튼</button>
-      <button type="button" id="controllerBtn">조작만</button>
-      <button type="button" id="pauseBtn">멈춤</button>
-      <button type="button" id="restartBtn">↻ 다시</button>
+      <button type="button" id="controllerBtn"><span class="rail-ico" aria-hidden="true">🎮</span><span class="rail-lbl">조작만</span></button>
+      <button type="button" id="pauseBtn"><span class="rail-ico" aria-hidden="true">⏸</span><span class="rail-lbl">멈춤</span></button>
+      <button type="button" id="restartBtn"><span class="rail-ico" aria-hidden="true">↻</span><span class="rail-lbl">다시</span></button>
     </div>
     <div class="game-main" id="gameMain"></div>
     <div id="touchArea"></div>
@@ -2093,6 +2211,16 @@
       <span class="ico" aria-hidden="true">📺</span>
       <span><b>TV 화면</b>에 QR·4자리 코드가 크게 떠 있어요<br><small>다른 폰도 같은 코드로 입장하면 자동으로 2P~5P 참가자가 돼요</small></span>
     </div>
+    <!-- v3.3: 방장(1P) 폰에서 TV 화면 원격 조종 (TV 혼자하기·설정·랭킹 + 닫기/돌아가기) -->
+    <section class="v3-hm-tvremote" aria-label="TV 화면 원격 조종">
+      <div class="v3-hm-tvremote-title"><span aria-hidden="true">🎛️</span> TV 화면 원격 조종 <small id="hmTvViewBadge">대기실</small></div>
+      <div class="v3-hm-tvremote-row">
+        <button type="button" class="v3-hm-tvbtn" id="hmTvSolo"><span class="ico" aria-hidden="true">🎮</span><small>TV 혼자하기</small></button>
+        <button type="button" class="v3-hm-tvbtn" id="hmTvSettings"><span class="ico" aria-hidden="true">⚙️</span><small>설정</small></button>
+        <button type="button" class="v3-hm-tvbtn" id="hmTvRanking"><span class="ico" aria-hidden="true">🏆</span><small>랭킹</small></button>
+      </div>
+      <button type="button" class="v3-hm-tvback hidden" id="hmTvBack"><span aria-hidden="true">←</span> TV 화면 닫고 대기실로 돌아가기</button>
+    </section>
     <p class="v3-hm-status" id="hmStatus">둘이 대전 · 2P가 입장하면 자동으로 시작돼요 (1/2)</p>
     <button type="button" class="v3-hm-start font-display" id="hmStart">▶ 게임 시작!</button>
     <p class="v3-hm-note" id="hmNote">TV에 QR·방 코드가 크게 떠 있어요. 시작하면 연결된 모든 폰이 가로 게임패드로 바뀌어요.</p>
@@ -2152,6 +2280,12 @@
       <button type="button" id="hapticBtn" aria-pressed="true" title="버튼 진동 켜기/끄기">📳 진동</button>
       <button type="button" id="remoteOriBtn" aria-label="가로·세로 조작 화면 전환">🔄 세로로</button>
     </div>
+    <!-- v3.3: 방장(1P) 폰 전용 TV 원격 제어 (참가자 2P~5P 에는 보이지 않음) -->
+    <div class="pad-host-ctl" id="padHostCtl" style="display:none" aria-label="방장 TV 원격 제어">
+      <button type="button" id="hostCtlHome">🏠 홈</button>
+      <button type="button" id="hostCtlPause">⏸ 멈춤</button>
+      <button type="button" id="hostCtlRestart">↺ 다시</button>
+    </div>
     <div class="pad-diag" id="remoteDiag" aria-live="off"></div>
     <div class="pad-body" id="padBody">
       <!-- v3.1: 폰↔폰 대전(방장도 폰)일 때 참가자 폰에도 내 보드 + 상대 보드(미니)를 보여 준다 -->
@@ -2169,14 +2303,15 @@
         <div class="pb-opps" id="pbOpps"></div>
       </div>
       <div class="pad-zone v3-pad-zone" id="remotePad">
+        <!-- v3.3: 회전↔홀드 자리 교체 (위 왼쪽=홀드 / 아래 왼쪽=회전) -->
         <div class="v3-pad-upper">
-          <button type="button" class="rpad-rot v3-pad-rot" data-a="rotate" aria-label="회전">⟳<small>회전</small></button>
+          <button type="button" class="rpad-hold v3-pad-hold" data-a="hold" aria-label="홀드 보관·바꾸기">⇄<small>홀드</small></button>
           <button type="button" class="rpad-soft v3-pad-soft" data-a="soft" aria-label="아래로 꾹 누르기">▼<small>아래 꾹</small></button>
         </div>
         <div class="v3-pad-lower">
           <div class="v3-pad-side v3-pad-left">
             <button type="button" class="rpad-left v3-pad-dir" data-a="left" data-repeat="1" aria-label="왼쪽으로">◀</button>
-            <button type="button" class="rpad-hold v3-pad-hold" data-a="hold" aria-label="홀드 보관·바꾸기">⇄<small>홀드</small></button>
+            <button type="button" class="rpad-rot v3-pad-rot" data-a="rotate" aria-label="회전">⟳<small>회전</small></button>
           </div>
           <div class="v3-pad-side v3-pad-right">
             <button type="button" class="rpad-hard v3-pad-hard" data-a="hard" aria-label="쾅! 한 번에 내리기">쾅!<small>↓ 한 번에</small></button>
@@ -3663,9 +3798,15 @@ const SHAPES = {
         [0, 0, 0],
     ],
 };
+/* v3.3: 회전 모양 계산을 한 번만 해 두고 재사용 (ghostY→collides 가 매 프레임 수십 번 호출하던
+   배열·객체 할당 병목 제거 — 반환값은 읽기 전용으로만 쓴다) */
+const SHAPE_CELLS_CACHE = {};
 function shapeCells(type, rot) {
-    let matrix = SHAPES[type];
     const turns = ((rot % 4) + 4) % 4;
+    const key = type + turns;
+    let cached = SHAPE_CELLS_CACHE[key];
+    if (cached) return cached;
+    let matrix = SHAPES[type];
     for (let i = 0; i < turns; i++) {
         const n = matrix.length;
         const next = Array.from({ length: n }, () => Array(n).fill(0));
@@ -3686,6 +3827,7 @@ function shapeCells(type, rot) {
                 cells.push({ x, y });
         });
     });
+    SHAPE_CELLS_CACHE[key] = cells;
     return cells;
 }
 function emptyBoard() {
@@ -4650,6 +4792,17 @@ function roundRectPath(ctx, x, y, w, h, r){
   ctx.closePath();
 }
 function roundRect(ctx, x, y, w, h, r){ ctx.beginPath(); roundRectPath(ctx, x, y, w, h, r); }
+/* v3.3: roundRectPath 와 똑같은 모양의 Path2D — 클립을 매 프레임 다시 만들지 않고 재사용한다 */
+function rrPath2D(x, y, w, h, r){
+  const p = new Path2D();
+  p.moveTo(x + r, y);
+  p.arcTo(x + w, y, x + w, y + h, r);
+  p.arcTo(x + w, y + h, x, y + h, r);
+  p.arcTo(x, y + h, x, y, r);
+  p.arcTo(x, y, x + w, y, r);
+  p.closePath();
+  return p;
+}
 function mixColor(hex, target, t){ // hex를 target([r,g,b]) 쪽으로 t만큼 섞는다
   const n = parseInt(hex.slice(1), 16);
   const r = Math.round(((n >> 16) & 255) + (target[0] - ((n >> 16) & 255)) * t);
@@ -4709,6 +4862,28 @@ const ANIMAL_FACE_POINTS = {
   panda:  { eyes: [[0.35, 0.55], [0.65, 0.55]], mouthY: 0.69, lid: "#f1f5f9" },
 };
 /* 얼굴 하나를 (cx,cy) 중심, size 크기로 그린다. alpha로 반투명 조절 */
+/* v3.3: 동물 얼굴 + 은은한 후광 그림자(shadowBlur)를 크기·동물별로 한 번만 그려 스프라이트로 재사용.
+   매 프레임 shadowBlur 를 켜고 흐린 이미지를 다시 굽던 비용을 없앤다 (보이는 결과는 똑같다) */
+const _faceSprCache = new Map();
+function _animalFaceSprite(style, img, size){
+  const q = Math.round(size * 2) / 2;
+  const key = style.animal + "|" + q;
+  let spr = _faceSprCache.get(key);
+  if (spr) return spr;
+  if (_faceSprCache.size > 160) _faceSprCache.clear();
+  const pad = Math.ceil(q * 0.3) + 2;
+  const px = Math.ceil(q + pad * 2);
+  const c = document.createElement("canvas");
+  c.width = c.height = px;
+  const g = c.getContext("2d");
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.shadowColor = mixA(style.color, [255, 255, 255], 0.15, 0.45);
+  g.shadowBlur = q * 0.1;
+  g.drawImage(img, pad, pad, q, q);
+  spr = { c, pad, q, px };
+  _faceSprCache.set(key, spr);
+  return spr;
+}
 function drawAnimalFace(ctx, cx, cy, size, type, alpha){
   const style = faceStyle(type);
   if (!style || !style.animal || size < 8) return;
@@ -4717,9 +4892,8 @@ function drawAnimalFace(ctx, cx, cy, size, type, alpha){
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   ctx.globalAlpha = alpha == null ? 1 : alpha;
   if (img && img.complete && img.naturalWidth){
-    ctx.shadowColor = mixA(style.color, [255, 255, 255], 0.15, 0.45);
-    ctx.shadowBlur = size * 0.1;
-    ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+    const spr = _animalFaceSprite(style, img, size);
+    ctx.drawImage(spr.c, cx - spr.q / 2 - spr.pad, cy - spr.q / 2 - spr.pad, spr.px, spr.px);
   } else { // 얼굴 사진이 아직 안 왔으면 이름 첫 글자로 잠깐 대신한다
     ctx.beginPath(); ctx.arc(cx, cy, size * 0.46, 0, Math.PI * 2);
     ctx.fillStyle = mixA(style.color, [255, 255, 255], 0.25, 0.9); ctx.fill();
@@ -4774,7 +4948,32 @@ function drawSurprisedFace(ctx, cx, cy, size, type){
 }
 /* 조각 가운데에 얼굴 하나 (네 칸 한가운데 크게, 동물은 이름표까지).
    cellsPx: 칸들의 왼쪽 위 좌표(px), cell: 칸 크기, item: 아이템 아이콘(선택) */
-function drawPieceFace(ctx, cellsPx, cell, type, item, surprised, noName){
+/* v3.3: 조각 얼굴 클립 모양(둥근 칸 4개)을 종류·회전·칸 크기별로 한 번만 만들어 재사용 */
+const _pieceFaceClips = new Map();
+function _pieceFaceClipPath(cell, type, rot){
+  const ck = Math.round(cell * 100) + "|" + type + "|" + rot;
+  let e = _pieceFaceClips.get(ck);
+  if (e) return e;
+  if (_pieceFaceClips.size > 80) _pieceFaceClips.clear();
+  const cells = shapeCells(type, rot);
+  let minCx = 99, minCy = 99;
+  for (let i = 0; i < cells.length; i++){ if (cells[i].x < minCx) minCx = cells[i].x; if (cells[i].y < minCy) minCy = cells[i].y; }
+  const p = new Path2D();
+  for (let i = 0; i < cells.length; i++){
+    const pad = cell * 0.045, s2 = cell - pad * 2, r = s2 * 0.2;
+    const x = cells[i].x * cell + pad, y = cells[i].y * cell + pad;
+    p.moveTo(x + r, y);
+    p.arcTo(x + s2, y, x + s2, y + s2, r);
+    p.arcTo(x + s2, y + s2, x, y + s2, r);
+    p.arcTo(x, y + s2, x, y, r);
+    p.arcTo(x, y, x + s2, y, r);
+    p.closePath();
+  }
+  e = { path: p, minX: minCx * cell, minY: minCy * cell };
+  _pieceFaceClips.set(ck, e);
+  return e;
+}
+function drawPieceFace(ctx, cellsPx, cell, type, item, surprised, noName, rot, originX, originY){
   if (!cellsPx.length) return;
   const cx = cellsPx.reduce((a, c) => a + c.x + cell / 2, 0) / cellsPx.length;
   const cy = cellsPx.reduce((a, c) => a + c.y + cell / 2, 0) / cellsPx.length;
@@ -4783,18 +4982,25 @@ function drawPieceFace(ctx, cellsPx, cell, type, item, surprised, noName){
   const size = cell * (style.star ? 1.42 : 1.3);
   // 블록 칸 모양으로 잘라내서 얼굴이 블록 밖으로 절대 벗어나지 않게 한다
   ctx.save();
-  ctx.beginPath();
-  for (const c of cellsPx){
-    const pad = cell * 0.045;
-    const x = c.x + pad, y = c.y + pad, s2 = cell - pad * 2, r = s2 * 0.2;
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + s2, y, x + s2, y + s2, r);
-    ctx.arcTo(x + s2, y + s2, x, y + s2, r);
-    ctx.arcTo(x, y + s2, x, y, r);
-    ctx.arcTo(x, y, x + s2, y, r);
-    ctx.closePath();
+  if (rot != null && originX != null && originY != null && typeof Path2D === "function"){
+    const e = _pieceFaceClipPath(cell, type, rot);
+    ctx.translate(originX, originY);
+    ctx.clip(e.path);
+    ctx.translate(-originX, -originY);
+  } else {
+    ctx.beginPath();
+    for (const c of cellsPx){
+      const pad = cell * 0.045;
+      const x = c.x + pad, y = c.y + pad, s2 = cell - pad * 2, r = s2 * 0.2;
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + s2, y, x + s2, y + s2, r);
+      ctx.arcTo(x + s2, y + s2, x, y + s2, r);
+      ctx.arcTo(x, y + s2, x, y, r);
+      ctx.arcTo(x, y, x + s2, y, r);
+      ctx.closePath();
+    }
+    ctx.clip();
   }
-  ctx.clip();
   drawAnimalFace(ctx, cx, cy, size, type, 1);
   if (surprised && options.animalSurprised) drawSurprisedFace(ctx, cx, cy, size, type);
   ctx.restore();
@@ -5384,14 +5590,16 @@ function boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, progress
   view._bgCanvas = c; view._bgKey = key;
   return c;
 }
+/* v3.3: 보드 내용 FNV 해시 (쌓인 블록 레이어 캐시·건너뛰기 판정에 같이 쓴다) */
+function boardHashOf(board){
+  let sig = 2166136261;
+  for (let y = 0; y < ROWS; y++){ const row = board[y]; for (let x = 0; x < COLS; x++){ sig ^= row[x] ? row[x].charCodeAt(0) : 46; sig = Math.imul(sig, 16777619); } }
+  return sig;
+}
 /* 쌓인 블록 레이어 (보드 내용이 같으면 재사용. 동물 눈 깜빡이기는 매 프레임 그린다) */
-function settledLayer(view, W, H, frame, cell, palette){
-  let sig = 2166136261; // FNV 해시: 매 프레임 문자열을 만들지 않는다
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    sig ^= view.game.board[y][x] ? view.game.board[y][x].charCodeAt(0) : 46;
-    sig = Math.imul(sig, 16777619);
-  }
-  const key = [W, H, prefs.skin, palette.name, facesReadyKey(), sig].join("|");
+function settledLayer(view, W, H, frame, cell, palette, preHash){
+  const sig = preHash != null ? preHash : boardHashOf(view.game.board);
+  const key = W + "|" + H + "|" + prefs.skin + "|" + palette.name + "|" + facesReadyKey() + "|" + sig;
   if (view._settledKey === key && view._settledCanvas) return view._settledCanvas;
   const c = view._settledCanvas || document.createElement("canvas");
   c.width = W; c.height = H;
@@ -5423,17 +5631,72 @@ function drawBoard(view, now){
   const squashOn = options.squashFx && squashAge < 190 && view.lockCells.length > 0;
   // ① 줄 없애면 블록 춤추기: 쌓인 블록이 좌우로 흔들리고 통통 뛴다
   const danceOn = options.blockDance && !REDUCED_MOTION && view.danceUntil && now < view.danceUntil;
-  const staticOn = !squashOn && !danceOn && (isPerfMode() || prefs.skin !== "animal"); // v2: 성능 모드면 모든 스킨을 한 장으로 합쳐 그린다
+  const perfOn = isPerfMode();
+  const flashOn = squashAge < 220 && view.lockCells.length > 0; // 착지 번쩍임
+  const staticOn = !squashOn && !danceOn && (perfOn || prefs.skin !== "animal"); // v2: 성능 모드면 모든 스킨을 한 장으로 합쳐 그린다
   const revealP = bgRevealProgress(game.lines);
+  const p = game.current;
+  // v3.3: 떨어지는 조각의 보간 위치를 먼저 갱신 (v3.2 와 같은 식 · 건너뛰기 판정에 쓴다)
+  let moving = false;
+  if (p && game.alive){
+    const frac = REDUCED_MOTION || game.grounded ? 0 : (game.fallFrac || 0);
+    const tx = p.x, ty = p.y + frac;
+    if (!view._vis || view._vis.id !== game.pieceId ||
+        Math.abs(tx - view._vis.x) > 1.6 || Math.abs(ty - view._vis.y) > 1.6){
+      view._vis = { id: game.pieceId, x: tx, y: ty, rot: p.rot, popAt: 0, at: now };
+      moving = true;
+    }
+    const vis = view._vis;
+    const dtv = Math.min(50, Math.max(0, now - vis.at)); vis.at = now;
+    if (REDUCED_MOTION){ vis.x = tx; vis.y = ty; }
+    else {
+      const nx = vis.x + (tx - vis.x) * (1 - Math.exp(-dtv / 9));   // 손을 바짝 따라온다 (끊김 없이 빠르게)
+      const ny = vis.y + (ty - vis.y) * (1 - Math.exp(-dtv / 20));
+      if (Math.abs(nx - vis.x) > 0.0002 || Math.abs(ny - vis.y) > 0.0002) moving = true;
+      vis.x = nx; vis.y = ny;
+      if (Math.abs(tx - vis.x) < 0.003) vis.x = tx;
+      if (Math.abs(ty - vis.y) < 0.003) vis.y = ty;
+    }
+    if (vis.rot !== p.rot){ vis.rot = p.rot; vis.popAt = now; moving = true; } // 회전하면 통통 튄다
+    if (vis.popAt && now - vis.popAt < 190) moving = true;
+  }
+  const bhHash = boardHashOf(game.board);
+  // ---- v3.3: 화면이 그대로인 프레임은 캔버스 명령을 건너뛴다 (같은 픽셀·같은 데이터) ----
+  if (perfOn && view._drawnOnce){
+    const fxBusy = danceOn || squashOn || flashOn || (p && game.alive && game.stackHeight >= 15) || game.feverActive ||
+      (view.fx && view.fx.length) || (view.particles && view.particles.length) || (view.trails && view.trails.length) ||
+      (view.fireworks && view.fireworks.length) || (view.animalFx && view.animalFx.length);
+    if (!fxBusy && !moving){
+      let blinkNow = false;
+      if (isFaceSkin() && options.animalBlink && p && game.alive && cell * 1.3 >= 26){
+        const cells = shapeCells(p.type, p.rot);
+        let mx = 0, my = 0;
+        for (let i = 0; i < cells.length; i++){ mx += view._vis.x + cells[i].x + 0.5; my += view._vis.y + cells[i].y + 0.5; }
+        const cx = frame + (mx / cells.length) * cell, cy = frame + (my / cells.length) * cell;
+        blinkNow = ((now / 1000 + ((Math.abs(cx * 7 + cy * 13) % 100) / 100) * 3.4) % 3.4) < 0.15;
+      }
+      if (!blinkNow){
+        const key = W + "x" + H + "|" + themeKey + "|" + Math.round(revealP * 20) + "|" + bhHash + "|" +
+          (p ? p.type + p.x + "," + p.y + "," + p.rot + "," + (p.item || "") + "," + (p.item ? ITEM_ICON[p.item] : "") : "-") + "|" +
+          (game.alive ? 1 : 0) + "|" + prefs.skin + "|" + palette.name + "|" + facesReadyKey() + "|" + (game.grounded ? 1 : 0);
+        if (view._idleKey === key){ window.__v33DrawSkips = (window.__v33DrawSkips || 0) + 1; return; }
+        view._idleKey = key;
+      } else view._idleKey = "";
+    } else view._idleKey = "";
+  }
+  view._drawnOnce = true;
+  window.__v33DrawCalls = (window.__v33DrawCalls || 0) + 1;
   ctx.clearRect(0, 0, W, H);
-  if (staticOn) ctx.drawImage(staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, revealP), 0, 0);
+  if (staticOn) ctx.drawImage(staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, revealP, bhHash), 0, 0);
   else ctx.drawImage(boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, revealP), 0, 0);
+  // v3.3: 보드 클립 모양은 크기별로 한 번만 만들어 재사용
+  if (view._clipKey !== W + "x" + H){ view._clipKey = W + "x" + H; view._clipPath = rrPath2D(frame, frame, bw, bh, frame * .8); }
   ctx.save();
-  roundRect(ctx, frame, frame, bw, bh, frame * .8); ctx.clip();
+  ctx.clip(view._clipPath);
   if (staticOn){
     /* 배경 + 쌓인 블록을 이미 한 장으로 그렸다 */
   } else if (!squashOn && !danceOn){
-    ctx.drawImage(settledLayer(view, W, H, frame, cell, palette), 0, 0);
+    ctx.drawImage(settledLayer(view, W, H, frame, cell, palette, bhHash), 0, 0);
   } else {
     const danceSpan = danceOn ? Math.max(1, view.danceUntil - (view.danceAt || now)) : 1;
     const danceEnv = danceOn
@@ -5502,44 +5765,37 @@ function drawBoard(view, now){
     }
     ctx.restore();
   }
-  const p = game.current;
   if (p && game.alive){
-    // v3.2: 떨어질 자리 고스트(외곽선) — 내 블록이 어디에 착지할지 보이게
+    const vis = view._vis;
+    const pCells = shapeCells(p.type, p.rot);
+    // v3.2: 떨어질 자리 고스트(외곽선) — 내 블록이 어디에 착지할지 보이게 (v3.3: Path2D 하나로 한 번에 stroke)
     try {
       const gy = ghostY(game.board, p.type, p.rot, p.x, p.y);
       if (gy > p.y){
         const gc = palette.colors[p.type] || "#94a3b8";
         ctx.save();
         ctx.strokeStyle = gc; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1.2, cell * 0.09);
-        for (const c of shapeCells(p.type, p.rot)){
+        const gp = new Path2D();
+        for (let i = 0; i < pCells.length; i++){
+          const c = pCells[i];
           const yy = gy + c.y; if (yy < 0 || yy >= ROWS) continue;
-          roundRect(ctx, frame + (p.x + c.x) * cell + cell * 0.12, frame + yy * cell + cell * 0.12, cell * 0.76, cell * 0.76, cell * 0.16);
-          ctx.stroke();
+          const gx = frame + (p.x + c.x) * cell + cell * 0.12, gyy = frame + yy * cell + cell * 0.12;
+          const gw = cell * 0.76, gr = cell * 0.16;
+          gp.moveTo(gx + gr, gyy); gp.arcTo(gx + gw, gyy, gx + gw, gyy + gw, gr); gp.arcTo(gx + gw, gyy + gw, gx, gyy + gw, gr);
+          gp.arcTo(gx, gyy + gw, gx, gyy, gr); gp.arcTo(gx, gyy, gx + gw, gyy, gr); gp.closePath();
         }
+        ctx.stroke(gp);
         ctx.restore();
       }
     } catch (e) {}
-    // 부드러운 낙하·이동: 논리 위치를 향해 살짝 미끄러지며 따라간다
-    const frac = REDUCED_MOTION || game.grounded ? 0 : (game.fallFrac || 0);
-    const tx = p.x, ty = p.y + frac;
-    if (!view._vis || view._vis.id !== game.pieceId ||
-        Math.abs(tx - view._vis.x) > 1.6 || Math.abs(ty - view._vis.y) > 1.6)
-      view._vis = { id: game.pieceId, x: tx, y: ty, rot: p.rot, popAt: 0, at: now };
-    const vis = view._vis;
-    const dtv = Math.min(50, Math.max(0, now - vis.at)); vis.at = now;
-    if (REDUCED_MOTION){ vis.x = tx; vis.y = ty; }
-    else {
-      vis.x += (tx - vis.x) * (1 - Math.exp(-dtv / 9));   // 손을 바짝 따라온다 (끊김 없이 빠르게)
-      vis.y += (ty - vis.y) * (1 - Math.exp(-dtv / 20));
-      if (Math.abs(tx - vis.x) < 0.003) vis.x = tx;
-    }
-    if (vis.rot !== p.rot){ vis.rot = p.rot; vis.popAt = now; } // 회전하면 통통 튄다
+    // 부드러운 낙하·이동: v3.3 에서는 위에서 갱신한 view._vis 를 그대로 그린다
     let pop = 1;
     const popAge = now - (vis.popAt || 0);
     if (!REDUCED_MOTION && vis.popAt && popAge < 190) // 스프링: 눌렸다가 살짝 넘치며 자리 잡는다
       pop = 1 - 0.09 * Math.exp(-popAge / 55) * Math.cos(popAge / 26);
     const activePx = [];
-    for (const c of shapeCells(p.type, p.rot)){
+    for (let i = 0; i < pCells.length; i++){
+      const c = pCells[i];
       if (vis.y + c.y > -1)
         activePx.push({ x: frame + (vis.x + c.x) * cell, y: frame + (vis.y + c.y) * cell });
     }
@@ -5549,16 +5805,21 @@ function drawBoard(view, now){
       // 떨어지는 블록 뒤 은은한 후광
       const glowColor = isFaceSkin() ? faceStyle(p.type).color : palette.colors[p.type];
       if (!view._glowSprites) view._glowSprites = {};
-      let glowSpr = view._glowSprites[glowColor];
-      if (!glowSpr){ // 후광은 색마다 한 번만 그려 재사용 (매 프레임 그라데이션 생성 제거)
-        glowSpr = document.createElement("canvas"); glowSpr.width = glowSpr.height = 128;
+      // v3.3: 후광을 목표 크기 그대로 한 번만 구워 두고 1:1 로 붙인다 (매 프레임 128→큰 크기 고품질 확대 제거, 모양은 같다)
+      const glowN = Math.max(16, Math.round(cell * 5.4));
+      const glowKey = glowColor + "|" + glowN;
+      let glowSpr = view._glowSprites[glowKey];
+      if (!glowSpr){
+        if (Object.keys(view._glowSprites).length > 24) view._glowSprites = {};
+        glowSpr = document.createElement("canvas"); glowSpr.width = glowSpr.height = glowN;
         const gg = glowSpr.getContext("2d");
-        const grad = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+        const gr = glowN / 2;
+        const grad = gg.createRadialGradient(gr, gr, 0, gr, gr, gr);
         grad.addColorStop(0, mixA(glowColor, [255, 255, 255], 0.25, 0.34));
         grad.addColorStop(0.55, mixA(glowColor, [255, 255, 255], 0.25, 0.14));
         grad.addColorStop(1, mixA(glowColor, [255, 255, 255], 0.25, 0));
-        gg.fillStyle = grad; gg.fillRect(0, 0, 128, 128);
-        view._glowSprites[glowColor] = glowSpr;
+        gg.fillStyle = grad; gg.fillRect(0, 0, glowN, glowN);
+        view._glowSprites[glowKey] = glowSpr;
       }
       ctx.drawImage(glowSpr, cx - cell * 2.7, cy - cell * 2.7, cell * 5.4, cell * 5.4);
       ctx.save();
@@ -5568,7 +5829,7 @@ function drawBoard(view, now){
           { item: p.item ? ITEM_ICON[p.item] : null, type: p.type, active: true, noFace: true });
       // 조각 가운데에 얼굴 하나
       if (isFaceSkin())
-        drawPieceFace(ctx, activePx, cell, p.type, p.item ? ITEM_ICON[p.item] : null, game.stackHeight >= 15); // ③ 위험하면 놀란 표정
+        drawPieceFace(ctx, activePx, cell, p.type, p.item ? ITEM_ICON[p.item] : null, game.stackHeight >= 15, undefined, p.rot, frame + vis.x * cell, frame + vis.y * cell); // ③ 위험하면 놀란 표정
       // 실시간 광택 띠: 스프라이트 캐시에 얼어 있던 빛이 실제로 흘러간다
       if (!REDUCED_MOTION && cell >= 15 && !isPerfMode()){
         const sweepP = ((now % 1500) / 1500) * 1.9 - 0.45;
@@ -5718,8 +5979,10 @@ function spawnClearFx(view, lines, tspin){
 }
 /* ② 줄 없애면 얼굴 점프 + ④ 콤보마다 동물 응원 (보드 위에 그린다) */
 function drawAnimalFx(ctx, view, frame, cell, bw, bh, now){
-  if (!view.animalFx || !view.animalFx.length) return;
-  view.animalFx = view.animalFx.filter(f => now - f.at < (f.kind === "cheer" ? 1500 : f.kind === "smile" ? 760 : 950));
+  const afx = view.animalFx;
+  if (!afx || !afx.length) return;
+  { let w = 0; for (let i = 0; i < afx.length; i++){ const f = afx[i]; if (now - f.at < (f.kind === "cheer" ? 1500 : f.kind === "smile" ? 760 : 950)) afx[w++] = f; } afx.length = w; }
+  if (!afx.length) return;
   for (const f of view.animalFx){
     if (f.kind === "jump"){
       const t = (now - f.at) / 950;
@@ -5795,8 +6058,10 @@ function drawAnimalFx(ctx, view, frame, cell, bw, bh, now){
   }
 }
 function drawFx(ctx, view, frame, cell, now){
-  view.fx = view.fx.filter(f => now - f.at < 620);
-  for (const f of view.fx){
+  // v3.3: 빈 배열이면 filter 로 새 배열을 만들지 않고 바로 건너뛴다 (파티클 없을 때 프레임당 할당 0)
+  const _fx = view.fx;
+  if (_fx && _fx.length){ let w = 0; for (let i = 0; i < _fx.length; i++){ if (now - _fx[i].at < 620) _fx[w++] = _fx[i]; } _fx.length = w; }
+  for (const f of _fx){
     const t = (now - f.at) / 620;
     if (t < 0) continue;
     // 충격파: 지운 줄 한가운데서 타원이 퍼져 나간다
@@ -5833,9 +6098,10 @@ function drawFx(ctx, view, frame, cell, now){
     }
   }
 
-  // ② 점수 폭죽 그리기: 중심에서 빛줄기가 사방으로 퍼진다
-  view.fireworks = (view.fireworks || []).filter(f => now - f.at < 780);
-  for (const f of view.fireworks){
+  // ② 점수 폭죽 그리기: 중심에서 빛줄기가 사방으로 퍼진다 (v3.3: 빈 배열이면 바로 통과)
+  const _fw = view.fireworks;
+  if (_fw && _fw.length){ let w = 0; for (let i = 0; i < _fw.length; i++){ if (now - _fw[i].at < 780) _fw[w++] = _fw[i]; } _fw.length = w; }
+  if (_fw) for (const f of _fw){
     if (now < f.at) continue;
     const t = (now - f.at) / 780;
     const cx = frame + f.x * cell, cy = frame + f.y * cell;
@@ -5858,8 +6124,9 @@ function drawFx(ctx, view, frame, cell, now){
     }
     ctx.restore();
   }
-  view.particles = view.particles.filter(pt => now - pt.born < pt.life);
-  for (const pt of view.particles){
+  const _pts = view.particles;
+  if (_pts && _pts.length){ let w = 0; for (let i = 0; i < _pts.length; i++){ if (now - _pts[i].born < _pts[i].life) _pts[w++] = _pts[i]; } _pts.length = w; }
+  for (const pt of _pts || []){
     const age = (now - pt.born) / 1000;
     const x = frame + (pt.x + pt.vx * age) * cell;
     const y = frame + (pt.y + pt.vy * age + (pt.shape === "star" ? 2.2 : pt.shape === "heart" ? 3.2 : pt.shape === "note" ? 1.3 : 9.5) * age * age) * cell;
@@ -5916,8 +6183,10 @@ function spawnHardDropFx(view, cells, fromY, color){
   }
 }
 function drawHardDropFx(ctx, view, frame, cell, now){
-  view.trails = (view.trails || []).filter(t => now - t.at < 460);
-  for (const t of view.trails){
+  const trails = view.trails;
+  if (!trails || !trails.length) return; // v3.3: 빠른 종료 (빈 배열 필터 할당 제거)
+  { let w = 0; for (let i = 0; i < trails.length; i++){ if (now - trails[i].at < 460) trails[w++] = trails[i]; } trails.length = w; }
+  for (const t of trails){
     const age = (now - t.at) / 460;
     // 잔상 궤적: 지나간 칸마다 세로 빛줄기
     for (const c of t.cells){
@@ -6561,7 +6830,7 @@ function startRound(){
   $("confetti").style.display = "none";
   $("dangerEdge").classList.remove("on"); _dangerShown = false;
   resetResultHomeBtn();
-  $("pauseBtn").textContent = "멈춤";
+  v3PauseBtnUi(false); // v3.3: 다시 시작하면 멈춤 버튼 표시도 되돌림
   $("controllerPause").textContent = "멈춤";
   $("controllerBtn").style.display = mode === "solo" ? "" : "none";
   $("padsToggle").style.display = mode === "trio" ? "" : "none";
@@ -7082,16 +7351,22 @@ function loop(ts){
     }
     for (const k of keyRepeat.values()) // 키보드 꾹 누르기: 82ms 뒤부터 20ms 간격
       if (ts - k.since > 82 && ts - k.last >= 20){ k.pl.game.move(k.dir); k.last = ts; }
-    const alive = players.filter(p => p.game.alive);
-    if (options.teamBattle && players.length >= 4 && alive.length > 0 && alive.length < players.length
-        && alive.every(p => (p.idx % 2) === (alive[0].idx % 2))){
+    // v3.3: 매 프레임 players.filter/map 할당 대신 카운트로 (같은 판정, 할당 0)
+    let aliveCount = 0, aliveFirst = null, aliveMixedParity = false;
+    for (let i = 0; i < players.length; i++){
+      const p = players[i];
+      if (!p.game.alive) continue;
+      aliveCount++;
+      if (!aliveFirst) aliveFirst = p; else if ((p.idx % 2) !== (aliveFirst.idx % 2)) aliveMixedParity = true;
+    }
+    if (options.teamBattle && players.length >= 4 && aliveCount > 0 && aliveCount < players.length && !aliveMixedParity){
       // 팀전: 한 팀이 전멸하면 남은 팀의 최고 점수가 승리
-      const winner = alive.slice().sort((a, b) => b.game.score - a.game.score)[0];
+      const winner = players.filter(p => p.game.alive).sort((a, b) => b.game.score - a.game.score)[0];
       const loser = players.filter(p => !p.game.alive).sort((a, b) => b.game.score - a.game.score)[0];
       endRound(winner, loser);
-    } else if (alive.length === 1 && players.length > 1)
-      endRound(alive[0], players.filter(p => p !== alive[0]).sort((a, b) => b.game.score - a.game.score)[0]);
-    else if (mode === "room" && players.length === 1 && alive.length === 0)
+    } else if (aliveCount === 1 && players.length > 1)
+      endRound(aliveFirst, players.filter(p => p !== aliveFirst).sort((a, b) => b.game.score - a.game.score)[0]);
+    else if (mode === "room" && players.length === 1 && aliveCount === 0)
       endRound(players[0], players[0]); // 방 대전 1명: 게임 오버
   }
   if (mode === "room"){ try { roomHostTick(ts); } catch (err) {} } // 폰 미니 보드용 스냅샷 전송(~11Hz)
@@ -7117,13 +7392,20 @@ function loop(ts){
     } else pl._blindSec = 0;
   }
   // 위험 경고도 폰에서는 내 보드 기준만 (안 보이는 다른 보드 때문에 울리지 않게)
-  const dangerPlayers = phoneOnlyMine ? players.filter(p => p.idx === 0) : players;
-  const danger = dangerPlayers.some(p => p.human && p.game.alive && p.game.stackHeight >= 15);
+  let danger = false, dangerHeight = 0;
+  for (let i = 0; i < players.length; i++){
+    const p = players[i];
+    if (phoneOnlyMine && p.idx !== 0) continue;
+    if (!p.human) continue;
+    const h = p.game.stackHeight;
+    if (p.game.alive && h >= 15) danger = true;
+    if (h > dangerHeight) dangerHeight = h;
+  }
   const dangerOn = !!(options.dangerEdge && danger);
   if (_dangerShown !== dangerOn){ _dangerShown = dangerOn; $("dangerEdge").classList.toggle("on", dangerOn); }
   // ② 위험하면 심장 박동 소리 (쿵-쿵, 높이 쌓일수록 빠르게)
   if (danger && !paused && !counting && !roundOver){
-    const height = Math.max(...dangerPlayers.filter(p => p.human).map(p => p.game.stackHeight));
+    const height = dangerHeight;
     const interval = height >= 18 ? 520 : 720;
     if (now - lastDangerVibrateAt > 1400){
       lastDangerVibrateAt = now;
@@ -7439,8 +7721,9 @@ function togglePause(){
   if ($("screen-game").style.display !== "flex" && $("screen-controller").style.display !== "flex") return;
   paused = !paused;
   if (paused) clearAllInputs();
-  $("pauseBtn").textContent = paused ? "▶ 계속" : "멈춤";
+  v3PauseBtnUi(paused);
   $("controllerPause").textContent = paused ? "▶ 계속" : "멈춤";
+  try { if (typeof room !== "undefined") room.snapKick = true; } catch (e) {} // v3.3: 멈춤 상태도 폰에 바로 알림
   if (paused) sound.stopBgm(); else if (!roundOver && !counting){ sound.ensure(); sound.startBgm(round); }
   clickSound();
 }
@@ -7515,7 +7798,7 @@ document.addEventListener("visibilitychange", () => {
   if ($("screen-game").style.display !== "flex" && $("screen-controller").style.display !== "flex") return;
   paused = true;
   clearAllInputs();
-  $("pauseBtn").textContent = "▶ 계속";
+  v3PauseBtnUi(true);
   $("controllerPause").textContent = "▶ 계속";
   sound.stopBgm();
 });
@@ -8791,6 +9074,7 @@ function tvHostApplyInput(mem, a){
   room.inputApplied = room.inputApplied || {};
   room.inputApplied[pl.idx] = (room.inputApplied[pl.idx] || 0) + 1;
   room.lastAppliedAt = Date.now();
+  room.snapKick = true; // v3.3: 입력 적용 즉시 다음 프레임에 스냅샷(ap 포함)을 보내 폰 확인을 앞당긴다
   return true;
 }
 function tvRoomStartGame(){
@@ -8861,20 +9145,38 @@ function buildRoomSnapshot(pl, i, withBoard){
   }
   let cur = null;
   if (g.current){
-    const c = g.current; let gy = cur ? 0 : 0;
+    const c = g.current;
+    let gy = c.y;
     try { gy = ghostY(g.board, c.type, c.rot, c.x, c.y); } catch (e) { gy = c.y; }
     cur = [c.type, c.x, c.y, c.rot, gy]; // v3.2: [종류, x, y, rot, 고스트 y]
   }
+  const np = g.nextPieces;
   return {
     i, b: rows,
     p: cur,
     s: g.score, l: g.lines, lv: g.level, cb: g.combo, a: g.alive ? 1 : 0,
-    h: g.hold || "", n: g.nextPieces.slice(0, 3).join(""), sh: g.shield ? 1 : 0, fv: g.feverActive ? 1 : 0,
+    h: g.hold || "", n: (np[0] || "") + (np[1] || "") + (np[2] || ""), sh: g.shield ? 1 : 0, fv: g.feverActive ? 1 : 0,
     ap: (room.inputApplied && room.inputApplied[i]) || 0, // v3.2: 이 폰 입력이 TV에서 적용된 누적 횟수(폰 자가확인용)
+    pz: paused ? 1 : 0, // v3.3: 멈춤 상태 — 방장 폰의 멈춤/계속 버튼이 TV 와 바로 동기화
   };
 }
+/* v3.3: 보드 격자(200칸) 문자열 캐시 — 보드가 바뀔 때만 다시 만든다 (폰↔폰 모드) */
+function roomGridStringCached(i, board){
+  let h = 2166136261;
+  for (let y = 0; y < ROWS; y++){ const row = board[y]; for (let x = 0; x < COLS; x++){ h ^= row[x] ? row[x].charCodeAt(0) : 46; h = Math.imul(h, 16777619); } }
+  const cache = room._gridCache || (room._gridCache = []);
+  const c = cache[i];
+  if (c && c.h === h) return c.g;
+  let rows = "";
+  for (let y = 0; y < ROWS; y++){ const row = board[y]; for (let x = 0; x < COLS; x++) rows += (row[x] || "."); }
+  cache[i] = { h, g: rows };
+  return rows;
+}
 function roomHostTick(ts){
-  if (ts - room.lastStateAt < 110) return; // 약 9Hz (v1 11Hz → 경량화)
+  // v3.3: 입력이 막 적용되면(ap 변화) 110ms 주기를 기다리지 않고 다음 프레임에 바로 보낸다
+  const kick = !!room.snapKick;
+  if (!kick && ts - room.lastStateAt < 110) return; // 약 9Hz (v1 11Hz → 경량화)
+  room.snapKick = false;
   room.lastStateAt = ts;
   // v3.1: 폰↔폰 대전(방장도 폰)이면 참가자 폰에도 보드를 그려야 하므로
   //       내 보드(200바이트 격자 문자열) + 상대 보드(바뀐 것만)를 스냅샷에 실어 보낸다
@@ -8882,11 +9184,7 @@ function roomHostTick(ts){
   const p2p = !!room.hostOnPhone;
   let grids = null, pcs = null;
   if (p2p){
-    grids = players.map(pl => {
-      const b = pl.game.board; let rows = "";
-      for (let y = 0; y < ROWS; y++){ const row = b[y]; for (let x = 0; x < COLS; x++) rows += (row[x] || "."); }
-      return rows;
-    });
+    grids = players.map((pl, i) => roomGridStringCached(i, pl.game.board));
     pcs = players.map(pl => {
       const g = pl.game, c = g.current;
       if (!c || !g.alive) return null;
@@ -8894,11 +9192,12 @@ function roomHostTick(ts){
       return [c.type, c.x, c.y, c.rot, gy];
     });
   }
-  players.forEach((pl, i) => {
+  for (let i = 0; i < players.length; i++){
+    const pl = players[i];
     const mem = room.members.find(m => m.rid === pl.rid);
-    if (!mem || !mem.online) return;
+    if (!mem || !mem.online) continue;
     const snap = buildRoomSnapshot(pl, i, p2p || !!mem.wantBoard);
-    let sig = snap.b + "|" + (snap.p ? snap.p.join(",") : "-") + "|" + snap.s + "|" + snap.l + "|" + snap.lv + "|" + snap.cb + "|" + snap.a + "|" + snap.h + "|" + snap.n + "|" + snap.sh + "|" + snap.fv + "|" + snap.ap;
+    let sig = snap.b + "|" + (snap.p ? snap.p.join(",") : "-") + "|" + snap.s + "|" + snap.l + "|" + snap.lv + "|" + snap.cb + "|" + snap.a + "|" + snap.h + "|" + snap.n + "|" + snap.sh + "|" + snap.fv + "|" + snap.ap + "|" + snap.pz;
     if (p2p && grids){
       if (!mem._obSig) mem._obSig = {};
       if (!mem._opSig) mem._opSig = {};
@@ -8917,10 +9216,10 @@ function roomHostTick(ts){
       if (opChanged) snap.op = op;
       sig += "|" + grids.join("") + "|" + pcs.map(x => x ? x.join(",") : "-").join(";");
     }
-    if (mem.lastSnapSig === sig) return; // 바뀐 게 없으면 안 보낸다 (dirty 전송)
+    if (mem.lastSnapSig === sig) continue; // 바뀐 게 없으면 안 보낸다 (dirty 전송)
     mem.lastSnapSig = sig;
     tvHostSend(mem, { t: "state", snap });
-  });
+  }
 }
 
 /* ---------- TV 대기실 그리기 ---------- */
@@ -9289,6 +9588,11 @@ function phoneOnStart(env){
 function phoneOnState(snap){
   if (!snap) return;
   room.lastSnap = snap;
+  // v3.3: TV 멈춤 상태를 방장 폰의 멈춤/계속 버튼과 동기화
+  if (snap.pz != null){
+    const pz = !!snap.pz;
+    if (room.paused !== pz){ room.paused = pz; try { v3SyncHostCtl(); } catch (e) {} }
+  }
   // v3.2: TV 가 이 폰 입력을 몇 번 적용했는지(ap)로 폰이 미확인 입력을 스스로 다시 보낸다
   if (snap.ap != null){
     const prev = room.inputAppliedSeen || 0;
@@ -9312,10 +9616,15 @@ function phoneOnState(snap){
     try { v3EnterRemoteNow(); } catch (e) {}
   }
   if ($("screen-remote").style.display !== "flex") return;
-  drawPhoneMini(snap);
-  $("remoteScore").textContent = (snap.s || 0).toLocaleString();
-  $("remoteLines").textContent = (snap.l || 0) + "줄 · Lv." + (snap.lv || 1);
-  $("remoteCombo").textContent = "콤보 " + Math.max(0, snap.cb == null ? -1 : snap.cb);
+  if ($("remoteMini")) drawPhoneMini(snap);
+  // v3.3: 값이 바뀐 HUD 만 DOM 에 쓴다 (스냅샷마다 같은 글씨 덮어쓰기 제거)
+  const hm = room._hudLast || (room._hudLast = {});
+  const sTxt = (snap.s || 0).toLocaleString();
+  if (hm.s !== sTxt){ hm.s = sTxt; $("remoteScore").textContent = sTxt; }
+  const lTxt = (snap.l || 0) + "줄 · Lv." + (snap.lv || 1);
+  if (hm.l !== lTxt){ hm.l = lTxt; $("remoteLines").textContent = lTxt; }
+  const cTxt = "콤보 " + Math.max(0, snap.cb == null ? -1 : snap.cb);
+  if (hm.c !== cTxt){ hm.c = cTxt; $("remoteCombo").textContent = cTxt; }
   if (document.body.classList.contains("pad-boards-on")) drawPadBoards();
 }
 function phoneOnEv(env){
@@ -10020,7 +10329,7 @@ function resizeBoards(){
       pl.els.name.style.top = Math.round(cr.top - cl.top + 5) + "px";
     }
     if (pl.els.hold && (pl.els.hold.width !== 288 || pl.els.hold.height !== 208)){ pl.els.hold.width = 288; pl.els.hold.height = 208; pl._miniKey = ""; }
-    pl._sideKey = ""; // 레이아웃이 바뀌면 옆 패널 글씨를 다시 그린다
+    pl._sideKey = ""; pl._sv = null; pl._lastDom = null; // 레이아웃이 바뀌면 옆 패널 글씨를 다시 그린다
   });
 }
 function updateSide(pl){
@@ -10028,30 +10337,47 @@ function updateSide(pl){
   const comboNow0 = Math.max(0, g.combo);
   const mission0 = g.currentMission;
   const fitNow = ($("screen-game").dataset.fit || "side");
-  const sideKey = [g.score, g.lines, g.level, g.shield ? 1 : 0,
-    options.hold ? (g.hold || "-") : "-", options.nextPreview ? 3 : 1,
-    g.nextPieces.join(","), prefs.skin, facesReadyKey(), pl.view.palette.name,
-    options.fever ? 1 : 0, g.feverActive ? 100 : Math.round(g.feverMeter),
-    options.comboGauge ? 1 : 0, comboNow0,
-    mission0 ? mission0.label + g.missionProgress : "-", fitNow].join("|");
-  if (pl._sideKey === sideKey) return;
-  pl._sideKey = sideKey;
-  if (pl.idx === 0){
-    $("controllerScore").textContent = g.score.toLocaleString();
-    $("controllerLines").textContent = g.lines + "줄 · Lv." + g.level;
+  const fk = facesReadyKey();
+  const np = g.nextPieces;
+  const holdNow = options.hold ? (g.hold || "-") : "-";
+  const npCount = options.nextPreview ? 3 : 1;
+  const feverOn = options.fever ? 1 : 0;
+  const feverKey = g.feverActive ? 100 : Math.round(g.feverMeter);
+  const comboOn = options.comboGauge ? 1 : 0;
+  const mLabel = mission0 ? mission0.label : "";
+  const mProg = mission0 ? g.missionProgress : -1;
+  // v3.3: 매 프레임 배열 join 문자열을 만들지 않고 필드 값으로만 비교 (같은 결과)
+  const sv = pl._sv;
+  if (sv && sv.score === g.score && sv.lines === g.lines && sv.level === g.level && sv.shield === (g.shield ? 1 : 0) &&
+      sv.hold === holdNow && sv.npCount === npCount && sv.n0 === np[0] && sv.n1 === np[1] && sv.n2 === np[2] && sv.n3 === np[3] &&
+      sv.skin === prefs.skin && sv.fk === fk && sv.pal === pl.view.palette.name && sv.feverOn === feverOn && sv.feverKey === feverKey &&
+      sv.comboOn === comboOn && sv.combo === comboNow0 && sv.mLabel === mLabel && sv.mProg === mProg && sv.fit === fitNow) return;
+  if (sv){
+    sv.score = g.score; sv.lines = g.lines; sv.level = g.level; sv.shield = g.shield ? 1 : 0; sv.hold = holdNow; sv.npCount = npCount;
+    sv.n0 = np[0]; sv.n1 = np[1]; sv.n2 = np[2]; sv.n3 = np[3]; sv.skin = prefs.skin; sv.fk = fk; sv.pal = pl.view.palette.name;
+    sv.feverOn = feverOn; sv.feverKey = feverKey; sv.comboOn = comboOn; sv.combo = comboNow0; sv.mLabel = mLabel; sv.mProg = mProg; sv.fit = fitNow;
+  } else {
+    pl._sv = { score: g.score, lines: g.lines, level: g.level, shield: g.shield ? 1 : 0, hold: holdNow, npCount, n0: np[0], n1: np[1], n2: np[2], n3: np[3],
+      skin: prefs.skin, fk, pal: pl.view.palette.name, feverOn, feverKey, comboOn, combo: comboNow0, mLabel, mProg, fit: fitNow };
   }
-  pl.els.score.textContent = g.score.toLocaleString();
-  pl.els.lines.textContent = g.lines + " · Lv." + g.level;
-  pl.els.shield.textContent = g.shield ? "방어막" : "";
+  // 실제로 바뀐 DOM 만 쓴다 (같은 값 덮어쓰기 제거)
+  const lv = pl._lastDom || (pl._lastDom = {});
+  const scoreTxt = g.score.toLocaleString();
+  if (pl.idx === 0 && lv.cScore !== scoreTxt){ lv.cScore = scoreTxt; $("controllerScore").textContent = scoreTxt; }
+  const linesTxt = g.lines + " · Lv." + g.level;
+  if (pl.idx === 0 && lv.cLines !== linesTxt){ lv.cLines = linesTxt; $("controllerLines").textContent = g.lines + "줄 · Lv." + g.level; }
+  if (lv.score !== scoreTxt){ lv.score = scoreTxt; pl.els.score.textContent = scoreTxt; }
+  if (lv.lines !== linesTxt){ lv.lines = linesTxt; pl.els.lines.textContent = linesTxt; }
+  const shieldTxt = g.shield ? "방어막" : "";
+  if (lv.shield !== shieldTxt){ lv.shield = shieldTxt; pl.els.shield.textContent = shieldTxt; }
   const nextC = pl.els.next;
-  const miniKey = [options.hold ? g.hold : "-", g.nextPieces.join(","), options.nextPreview ? 3 : 1,
-    prefs.skin, pl.view.palette.name, facesReadyKey(), nextC.width, nextC.height].join("|");
-  if (pl._miniKey !== miniKey){
-    pl._miniKey = miniKey;
+  const nextSig = (options.hold ? g.hold : "-") + "|" + (np[0] || "") + (np[1] || "") + (np[2] || "") + "|" + npCount + "|" + prefs.skin + "|" + pl.view.palette.name + "|" + fk + "|" + nextC.width + "|" + nextC.height;
+  if (pl._miniKey !== nextSig){
+    pl._miniKey = nextSig;
     drawMini(pl.els.hold, options.hold ? g.hold : null, pl.view.palette);
     const nextCtx = nextC.getContext("2d");
     nextCtx.clearRect(0, 0, nextC.width, nextC.height);
-    const list = g.nextPieces.slice(0, options.nextPreview ? 3 : 1);
+    const list = g.nextPieces.slice(0, npCount);
     if (nextC.width > nextC.height){
       // 가로 스트립: 다음 조각을 가로로 나란히
       const slotW = nextC.width / 3;
@@ -10069,21 +10395,25 @@ function updateSide(pl){
       });
     }
   }
-  pl.els.feverBox.style.display = options.fever ? "" : "none";
-  pl.els.feverFill.style.width = (g.feverActive ? 100 : Math.min(100, g.feverMeter)) + "%";
-  const comboNow = Math.max(0, g.combo);
-  pl.els.comboBox.style.display = options.comboGauge ? "" : "none";
-  pl.els.comboValue.textContent = comboNow > 0 ? comboNow + "콤보" : "0";
-  pl.els.comboFill.style.width = (comboNow === 0 ? 0 : Math.min(100, 20 + comboNow * 16)) + "%";
-  pl.els.comboBox.classList.toggle("hot", comboNow >= 3);
-  const m = g.currentMission;
-  pl.els.mission.textContent = m ? m.label + " (" + g.missionProgress + "/" + m.target + ")" : "—";
+  if (lv.feverOn !== feverOn){ lv.feverOn = feverOn; pl.els.feverBox.style.display = options.fever ? "" : "none"; }
+  if (lv.comboOn !== comboOn){ lv.comboOn = comboOn; pl.els.comboBox.style.display = options.comboGauge ? "" : "none"; }
+  const feverW = g.feverActive ? 100 : Math.min(100, g.feverMeter);
+  if (lv.feverW !== feverW){ lv.feverW = feverW; pl.els.feverFill.style.width = feverW + "%"; }
+  const comboNow = comboNow0;
+  const comboVal = comboNow > 0 ? comboNow + "콤보" : "0";
+  if (lv.comboVal !== comboVal){ lv.comboVal = comboVal; pl.els.comboValue.textContent = comboVal; }
+  const comboW = comboNow === 0 ? 0 : Math.min(100, 20 + comboNow * 16);
+  if (lv.comboW !== comboW){ lv.comboW = comboW; pl.els.comboFill.style.width = comboW + "%"; }
+  const hot = comboNow >= 3;
+  if (lv.hot !== hot){ lv.hot = hot; pl.els.comboBox.classList.toggle("hot", hot); }
+  const missionTxt = mission0 ? mission0.label + " (" + g.missionProgress + "/" + mission0.target + ")" : "—";
+  if (lv.mission !== missionTxt){ lv.mission = missionTxt; pl.els.mission.textContent = missionTxt; }
 }
 
 /* 배경+쌓인 블록을 한 장으로 합친 정적 레이어 (성능 모드에서 프레임당 큰 blit 1번) */
-function staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, progress){
+function staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, progress, preHash){
   const bg = boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, progress);
-  const st = settledLayer(view, W, H, frame, cell, palette);
+  const st = settledLayer(view, W, H, frame, cell, palette, preHash);
   const key = view._bgKey + "|" + view._settledKey;
   if (view._staticKey === key && view._staticCanvas) return view._staticCanvas;
   const c = view._staticCanvas || (view._staticCanvas = document.createElement("canvas"));
@@ -10182,11 +10512,13 @@ function v3OpenSettings(){
   try { sound.ensure(); sound.click(); } catch (e) {}
   V3.homeView = "settings";
   v3SetHomeView("settings");
+  try { v3PushTvUi(); } catch (e) {} // v3.3: 방장 폰에 TV 화면 상태(설정 열림) 알림
 }
 function v3CloseSettings(){
   V3.homeView = v3IsTv() ? "tv" : "phone";
   v3SetHomeView(V3.homeView);
   try { sound.ensure(); sound.click(); } catch (e) {}
+  try { v3PushTvUi(); } catch (e) {}
 }
 
 /* ---------- 화면 전환 (v2 showScreen + v3 새 화면들) ---------- */
@@ -10226,6 +10558,7 @@ function showScreen(name){
   }
   if (typeof syncUiScale === "function") syncUiScale();
   if (typeof syncPadLayout === "function") syncPadLayout();
+  if (typeof v3SyncHostCtl === "function") v3SyncHostCtl();
   if (name === "home") v3OnHomeShown();
 }
 function v3IsTvGame(){
@@ -10237,6 +10570,7 @@ function v3OnHomeShown(){
   V3.homeView = tv ? "tv" : "phone";
   v3SetHomeView(V3.homeView);
   if (tv && !room.hostActive && !V3.enteringRoom) enterTvRoom();
+  try { if (room.hostActive) v3PushTvUi(); } catch (e) {} // v3.3: 랭킹·설정에서 대기실로 돌아오면 방장 폰에 알림
 }
 
 /* ---------- go(): 홈으로 갈 때 방을 유지할지 판단 ---------- */
@@ -10368,7 +10702,7 @@ function tvRoomStartGame(){ v3HostHandleStartRequest(); }
 function tvHostBroadcastRoster(){
   const payload = tvRosterPayload();
   room.hostRid = v3HostRid();
-  room.members.forEach(m => { if (m.online && !m.self) tvHostSend(m, { t: "roster", players: payload, hostRid: room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0 }); });
+  room.members.forEach(m => { if (m.online && !m.self) tvHostSend(m, { t: "roster", players: payload, hostRid: room.hostRid, phase: room.phase, cfg: room.cfg, hp: room.hostOnPhone ? 1 : 0, tvView: v3TvUiView() }); });
   if (room.hostOnPhone) v3RenderPwait();
   else renderTvLobby();
   try { renderTvConnMini(); } catch (e) {}
@@ -10466,6 +10800,8 @@ function tvHostHandle(rid, via, msg, conn){
   }
   if (msg.t === "cfg"){ if (mem.rid === v3HostRid()) v3ApplyHostCfg(msg); return; }
   if (msg.t === "start"){ if (mem.rid === v3HostRid()) v3HostHandleStartRequest(); return; }
+  // v3.3: 방장(1P) 폰의 TV 원격 제어 — 방장이 아니면 무시
+  if (msg.t === "ctl"){ if (mem.rid === v3HostRid()) v3TvHandleCtl(msg.a); return; }
   // v3.2: 입력은 seq 로 중복만 거른다 — 폰이 "아직 적용 안 됨"일 때 같은 seq 를 다시 보내도 새 mid 로 통과
   if (msg.t === "input"){
     if (msg.seq != null){
@@ -10693,6 +11029,7 @@ function v3ApplyBoardSize(pl, cell, dpr){
   if (c.width !== pxW || c.height !== pxH){
     c.width = pxW; c.height = pxH;
     pl.view._bgKey = ""; pl.view._settledKey = ""; pl.view._staticKey = "";
+    pl.view._clipKey = ""; pl.view._idleKey = ""; pl.view._drawnOnce = false;
   }
   c.style.width = cssW + "px";
   c.style.height = cssH + "px";
@@ -10735,7 +11072,14 @@ function resizeBoards(){
   const vp = syncViewportVars();
   const winH = vp.h || window.innerHeight || 1080;
   const many = players.length >= 4;
-  const topPad = many ? 27 : 1;          // 4~5인: 상단 26px 바 + 1px / 1~3인: 위쪽 여백 1px
+  // v3.3: 4~5인 상단 바는 CSS --tv-topbar-h (clamp 26px,3.4vh,44px) 만큼 커진다 — 보드 높이를 깎지 않도록 정확히 읽어 쓴다
+  let topBar = 27;
+  if (many){
+    const hCss = parseFloat(getComputedStyle(gameEl).getPropertyValue("--tv-topbar-h"));
+    topBar = Math.round(isFinite(hCss) && hCss > 0 ? hCss : 27);
+    if (gmEl) gmEl.style.paddingTop = (topBar + 1) + "px";
+  } else if (gmEl) gmEl.style.paddingTop = "";
+  const topPad = many ? (topBar + 1) : 1; // 4~5인: 상단 바 + 1px / 1~3인: 위쪽 여백 1px
   const bottomPad = 1;                   // .game-main 아래쪽 여백 1px
   const rowHpx = Math.max(120, winH - topPad - bottomPad);
   gameEl.style.height = winH + "px";
@@ -10865,11 +11209,23 @@ function phoneUpdateBadge(){
   else if (room.phoneActive && room.phonePeer && room.phonePeer.open && room.conn && !room.conn.open && now - (room.lastConnectTry || 0) > 8000){ cls = "badge-warn"; text = "🟠 P2P 연결 대기 중…"; title = ""; }
   else if (room.phoneActive && room.lastHostMsgAt && now - room.lastHostMsgAt > 7000){ cls = "badge-warn"; text = "🟠 재연결 중…"; title = ""; }
   else if (room.phoneActive){ cls = "badge-wait"; text = "⏳ 방 찾는 중…"; title = ""; }
-  if (el){ el.className = "conn-badge " + cls; el.textContent = text; el.title = title; }
+  // v3.3: 같은 배지 글씨를 매 스냅샷마다 다시 쓰지 않는다 (바꿘 때만 DOM 쓰기)
+  const bm = room._badgeMemo || (room._badgeMemo = {});
+  if (el){
+    const ecls = "conn-badge " + cls;
+    if (bm.cls !== ecls){ bm.cls = ecls; el.className = ecls; }
+    if (bm.text !== text){ bm.text = text; el.textContent = text; }
+    if (bm.title !== title){ bm.title = title; el.title = title; }
+  }
   const hmB = $("hmBadge");
-  if (hmB && room.joined){ hmB.className = "conn-badge " + (room.via === "p2p" ? "badge-p2p" : room.via === "local" ? "badge-local" : cls); hmB.textContent = room.via === "p2p" ? "🟢 P2P 연결" : room.via === "local" ? "🟡 로컬 연결" : text; }
+  if (hmB && room.joined){
+    const hcls = "conn-badge " + (room.via === "p2p" ? "badge-p2p" : room.via === "local" ? "badge-local" : cls);
+    const htxt = room.via === "p2p" ? "🟢 P2P 연결" : room.via === "local" ? "🟡 로컬 연결" : text;
+    if (bm.hcls !== hcls){ bm.hcls = hcls; hmB.className = hcls; }
+    if (bm.htxt !== htxt){ bm.htxt = htxt; hmB.textContent = htxt; }
+  }
   const pwB = $("pwBadge");
-  if (pwB && room.hostOnPhone){ const si = v3SignalShort(); pwB.className = "conn-badge " + si.cls; pwB.textContent = si.text; pwB.title = si.title; }
+  if (pwB && room.hostOnPhone){ const si = v3SignalShort(); const pcls = "conn-badge " + si.cls; if (bm.pcls !== pcls || bm.ptxt !== si.text){ bm.pcls = pcls; bm.ptxt = si.text; pwB.className = pcls; pwB.textContent = si.text; pwB.title = si.title; } }
   const st = $("joinStatus");
   if (st && room.phoneActive && !room.joined && $("screen-roomjoin").classList.contains("hidden") === false){
     st.classList.remove("error");
@@ -10901,6 +11257,7 @@ function phoneHandleFromHost(env, via){
     case "ev": phoneOnEv(env); break;
     case "over": phoneOnOver(env); break;
     case "lobby": phoneOnLobby(env); break;
+    case "tvui": room.tvView = env.view || "lobby"; if (V3.screen === "hostmenu") v3RenderHostMenu(); break; // v3.3: TV 화면 상태(설정·랭킹·대기실) 동기화
     case "close": phoneOnClosed(); break;
     case "reject": phoneOnReject(env.reason); break;
     case "ping": phoneRawSend({ v: 1, room: room.code, from: room.rid, to: "host", mid: ++room.phoneMid, t: "pong" }, room.via === "p2p" ? "p2p" : "local"); break;
@@ -10950,11 +11307,13 @@ function v3PhoneOnRoster(env){
   if (env.phase) room.phase = env.phase;
   if (env.cfg) room.cfg = env.cfg;
   if (env.hp != null) room.hostIsPhone = !!env.hp;
+  if (env.tvView) room.tvView = env.tvView; // v3.3
   const rp = $("remotePlayers"); if (rp) rp.textContent = room.players.map(p => p.nick).join(" · ");
   if (room.hostOnPhone && room.hostActive){ v3RenderPwait(); return; }
   if (!room.phoneActive || !room.joined) return;
   const isHost = !!room.hostRid && room.hostRid === room.rid;
   room.isHost = isHost;
+  try { v3SyncHostCtl(); } catch (e) {}
   if (V3.screen === "hostmenu") v3RenderHostMenu();
   else if (V3.screen === "waitjoin"){
     if (isHost) v3ShowHostMenu(); else v3RenderWaitJoin();
@@ -10989,6 +11348,7 @@ function v3EnterRemoteNow(){
   applyPadModeUi(); syncPadLayout(); remoteInit();
   $("remoteNick").textContent = room.nick + " · " + (room.idx + 1) + "P";
   if (room.inputArmedAt == null || !isFinite(room.inputArmedAt) || room.inputArmedAt < performance.now() - 5000) room.inputArmedAt = 0;
+  try { v3SyncHostCtl(); } catch (e) {}
   try { updateDiagBadges(); } catch (e) {}
 }
 function phoneOnEv(env){
@@ -11129,6 +11489,27 @@ function v3RenderHostMenu(){
   if (ban){
     if (room.banner){ ban.textContent = room.banner + " — ▶ 게임 시작! 을 누르면 다음 판"; ban.classList.remove("hidden"); }
     else { ban.textContent = ""; ban.classList.add("hidden"); }
+  }
+  // v3.3: 방장 폰의 TV 원격 조종 상태 (설정·랭킹 열림/닫힘)
+  if ($("hmTvSolo")){
+    const tvView = room.tvView || "lobby";
+    $("hmTvSettings").classList.toggle("on", tvView === "settings");
+    $("hmTvRanking").classList.toggle("on", tvView === "ranking");
+    const badge = $("hmTvViewBadge");
+    if (badge){
+      const btxt = tvView === "settings" ? "설정 열림" : tvView === "ranking" ? "랭킹 열림" : tvView === "game" ? "게임 중" : "대기실";
+      if (badge.textContent !== btxt) badge.textContent = btxt;
+      badge.classList.toggle("busy", tvView === "settings" || tvView === "ranking");
+    }
+    const back = $("hmTvBack");
+    if (back){
+      const showBack = tvView === "settings" || tvView === "ranking";
+      back.classList.toggle("hidden", !showBack);
+      if (showBack){
+        const bt = tvView === "settings" ? "← TV 설정 닫고 대기실로 돌아가기" : "← TV 랭킹 닫고 대기실로 돌아가기";
+        if (back.textContent !== bt) back.textContent = bt;
+      }
+    }
   }
   phoneUpdateBadge();
 }
@@ -11314,7 +11695,85 @@ function roomLeaveAll(notify){
     setTimeout(() => { try { if (conn) conn.close(); } catch (e) {} try { if (peer) peer.destroy(); } catch (e) {} try { if (bc) bc.close(); } catch (e) {} }, 160);
     removeRoomParamFromUrl();
   }
-  document.body.classList.remove("host-on-phone");
+  document.body.classList.remove("host-on-phone", "host-ctl-on");
+  room.tvView = "lobby"; room.paused = false; room.snapKick = false; room._gridCache = null; room._badgeMemo = null; room._hudLast = null;
+}
+
+/* ============================================================
+   v3.3 — 방장(1P) 폰 TV 원격 제어 + TV 화면 상태 동기화
+   ============================================================ */
+function v3PauseBtnUi(pausedNow){
+  const b = $("pauseBtn"); if (!b) return;
+  const ico = b.querySelector(".rail-ico"), lbl = b.querySelector(".rail-lbl");
+  if (ico && lbl){
+    ico.textContent = pausedNow ? "▶" : "⏸";
+    lbl.textContent = pausedNow ? "계속" : "멈춤";
+    b.setAttribute("aria-label", pausedNow ? "계속하기" : "멈춤");
+  } else b.textContent = pausedNow ? "▶ 계속" : "멈춤";
+}
+function v3TvUiView(){
+  if (V3.screen === "guide") return "ranking";
+  if (V3.screen === "home" && V3.homeView === "settings") return "settings";
+  if (V3.screen === "game") return "game";
+  if (V3.screen === "controller") return "solo";
+  return "lobby";
+}
+function v3PushTvUi(){
+  const view = v3TvUiView();
+  room.tvView = view;
+  if (!room.hostActive || room.hostOnPhone) return;
+  room.members.forEach(m => { if (m.online && !m.self) tvHostSend(m, { t: "tvui", view }); });
+}
+function v3TvHandleCtl(a){
+  if (!room.hostActive || room.hostOnPhone) return;
+  if (a === "pause"){
+    if (V3.screen === "game" && mode === "room" && players.length && !roundOver){ togglePause(); }
+    return;
+  }
+  if (a === "restart"){
+    if (V3.screen === "game" && mode === "room" && players.length && !roundOver){ clickSound(); startRound(); }
+    return;
+  }
+  if (a === "home"){
+    if (V3.screen === "game" && mode === "room"){ sound.stopBgm(); go("home"); }
+    return;
+  }
+  if (a === "tvsolo"){
+    if (V3.screen === "home" && V3.homeView !== "settings"){ v3TvSoloDirect(); }
+    return;
+  }
+  if (a === "tvsettings"){
+    if (V3.screen === "home"){
+      if (V3.homeView === "settings") v3CloseSettings(); else v3OpenSettings();
+    }
+    return;
+  }
+  if (a === "tvranking"){
+    if (V3.screen === "home"){
+      if (V3.homeView === "settings") v3CloseSettings();
+      V3.keepRoomOnHome = true;
+      showGuide("ranking");
+      try { v3PushTvUi(); } catch (e) {}
+    }
+    return;
+  }
+  if (a === "tvback"){
+    if (V3.screen === "guide"){ V3.keepRoomOnHome = true; go("home"); }
+    else if (V3.screen === "home" && V3.homeView === "settings") v3CloseSettings();
+    return;
+  }
+}
+function v3SyncHostCtl(){
+  const el = $("padHostCtl"); if (!el) return;
+  const show = V3.screen === "remote" && !!room.isHost && !room.hostIsPhone && room.phoneActive && room.joined;
+  document.body.classList.toggle("host-ctl-on", !!show);
+  const disp = show ? "flex" : "none";
+  if (el.style.display !== disp) el.style.display = disp;
+  if (show){
+    const b = $("hostCtlPause");
+    const txt = room.paused ? "▶ 계속" : "⏸ 멈춤";
+    if (b && b.textContent !== txt) b.textContent = txt;
+  }
 }
 
 /* ---------- v3 초기화: 홈 버튼 연결 ---------- */
@@ -11341,7 +11800,7 @@ function v3BindHome(){
   bindTap($("phOpenRanking"), () => { V3.keepRoomOnHome = false; showGuide("ranking"); });
   bindTap($("phOpenSettings"), v3OpenSettings);
   bindTap($("tvOpenSettings"), v3OpenSettings);
-  bindTap($("tvOpenRanking"), () => { V3.keepRoomOnHome = true; showGuide("ranking"); });
+  bindTap($("tvOpenRanking"), () => { V3.keepRoomOnHome = true; showGuide("ranking"); try { v3PushTvUi(); } catch (e) {} });
   bindTap($("tvSoloDirect"), v3TvSoloDirect);
   bindTap($("settingsClose"), v3CloseSettings);
   bindTap($("wjLeave"), () => { sound.stopBgm(); go("home"); });
@@ -11369,6 +11828,14 @@ function v3BindHome(){
     else st.textContent = "▶ 시작 신호를 보냈어요… TV 화면을 보세요!";
   });
   bindTap($("hmLeave"), () => { sound.stopBgm(); go("home"); });
+  // v3.3: 방장(1P) 폰 TV 원격 제어 + TV 화면 원격 조종
+  bindTap($("hostCtlHome"), () => { phoneSend({ t: "ctl", a: "home" }); clickSound(); });
+  bindTap($("hostCtlPause"), () => { phoneSend({ t: "ctl", a: "pause" }); clickSound(); });
+  bindTap($("hostCtlRestart"), () => { phoneSend({ t: "ctl", a: "restart" }); clickSound(); });
+  bindTap($("hmTvSolo"), () => { phoneSend({ t: "ctl", a: "tvsolo" }); clickSound(); });
+  bindTap($("hmTvSettings"), () => { phoneSend({ t: "ctl", a: "tvsettings" }); clickSound(); });
+  bindTap($("hmTvRanking"), () => { phoneSend({ t: "ctl", a: "tvranking" }); clickSound(); });
+  bindTap($("hmTvBack"), () => { phoneSend({ t: "ctl", a: "tvback" }); clickSound(); });
   // 초대 대기실
   bindTap($("pwClose"), v3PhoneCloseHostRoom);
   bindTap($("pwCopy"), v3CopyInvite);
@@ -11399,6 +11866,8 @@ function v3BindHome(){
     phase: room.phase, hostOnPhone: !!room.hostOnPhone, isHost: !!room.isHost, hostRid: room.hostRid || "",
     cfg: room.cfg ? Object.assign({}, room.cfg) : null, banner: room.banner || "",
     haptic: v3HapticOn, tvGame: document.body.classList.contains("v3-tv-game"),
+    paused, tvView: room.tvView || "lobby", hostCtl: document.body.classList.contains("host-ctl-on"),
+    drawSkips: window.__v33DrawSkips || 0, drawCalls: window.__v33DrawCalls || 0,
   });
   // 첫 화면: TV면 곧바로 QR·코드 대기실, 폰이면 간단 홈
   showScreen("home");
