@@ -51,7 +51,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="version" content="v3.5.0" />
+<meta name="version" content="v3.6.0" />
 <link rel="icon" href="data:," />
 <link rel="preload" as="image" href="assets/bg-kid-dino-tall.webp" media="(orientation: portrait)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/bg-kid-dino-wide.webp" media="(orientation: landscape)" fetchpriority="high" />
@@ -2239,6 +2239,260 @@
     #homeSettings .v3-sound-row button { flex: 1 1 auto; min-width: 0; padding: .5rem .34rem; font-size: clamp(.66rem, 3.1vw, .84rem); }
   }
 
+/* ============================================================================
+   v3.6 phase2 (2단계 15~22) 로컬 시안 CSS — 새 요소만 추가한다 (기존 규칙 덮어쓰기 최소)
+   ============================================================================ */
+/* TV 대기실 버전 표기: 내용이 길어져도 TV 정보 칸 안에 들어가게 조금 작고 촘촘하게 */
+#v35VerTv { font-size: clamp(.56rem, .92vh, .78rem); line-height: 1.12; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- 15) 쉬움 보호막 배지 (이름표 안) ---------- */
+.v36-easy-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 4px; padding: 0 .34em; border-radius: 999px;
+  background: linear-gradient(180deg, #34d399, #059669); color: #052e16;
+  font-size: .74em; font-weight: 900; line-height: 1.5; vertical-align: middle;
+  box-shadow: 0 0 0 1px rgba(167, 243, 208, .85);
+  white-space: nowrap;
+}
+
+/* ---------- 16) 팀전: 팀 색 테두리 · 팀 점수 칩 · 팀 응원 배너 ---------- */
+.player-col.v36-team-0 { box-shadow: inset 0 0 0 3px rgba(248, 113, 113, .78), inset 0 0 26px rgba(239, 68, 68, .20); border-radius: 12px; }
+.player-col.v36-team-1 { box-shadow: inset 0 0 0 3px rgba(96, 165, 250, .82), inset 0 0 26px rgba(59, 130, 246, .22); border-radius: 12px; }
+.v36-team-chip {
+  display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; padding: 0 .42em;
+  border-radius: 999px; font-size: .82em; font-weight: 900; line-height: 1.55; vertical-align: middle;
+  white-space: nowrap; text-shadow: none;
+}
+.v36-team-chip.t0 { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff7f7; box-shadow: 0 0 0 1px #fecaca; }
+.v36-team-chip.t1 { background: linear-gradient(180deg, #60a5fa, #1d4ed8); color: #f0f7ff; box-shadow: 0 0 0 1px #bfdbfe; }
+#v36TeamBar {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 .5em; border-radius: 999px;
+  background: rgba(6, 18, 44, .8); border: 1px solid rgba(255, 255, 255, .28);
+  font-size: .82rem; font-weight: 900; white-space: nowrap;
+}
+#v36TeamBar.hidden { display: none !important; }
+.v36-team-cheer {
+  position: fixed; left: 50%; top: 17%; transform: translate(-50%, 0) scale(.72);
+  z-index: 66; pointer-events: none; opacity: 0;
+  padding: .32em 1.1em; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .75);
+  font-size: clamp(1.1rem, 3.4vh, 2.3rem); font-weight: 900; color: #fff; white-space: nowrap;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
+  background: linear-gradient(180deg, #f87171, #b91c1c);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .45);
+}
+.v36-team-cheer.t1 { background: linear-gradient(180deg, #60a5fa, #1d4ed8); }
+.v36-team-cheer.show { animation: v36CheerPop 1.25s ease-out forwards; }
+@keyframes v36CheerPop {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.65); }
+  18% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+  70% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1.04); }
+}
+
+/* ---------- 17) 관전 응원 이모지 ---------- */
+.v36-emoji-layer { position: fixed; inset: 0; z-index: 64; pointer-events: none; overflow: hidden; }
+.v36-emoji {
+  position: absolute; bottom: 6%; left: var(--x, 50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: clamp(2rem, 7.2vh, 4.6rem); line-height: 1;
+  animation: v36EmojiUp 1.9s ease-out forwards;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
+  will-change: transform, opacity;
+}
+.v36-emoji-nick {
+  font-size: .62em; line-height: 1.25; font-weight: 900; color: #fff; white-space: nowrap;
+  background: rgba(2, 12, 32, .72); padding: 0 .5em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35);
+}
+@keyframes v36EmojiUp {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.5) rotate(0deg); }
+  14% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * .3), -7vh) scale(1.12) rotate(var(--rot, 0deg)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -76vh) scale(1.42) rotate(calc(var(--rot, 0deg) * 2.2)); }
+}
+.v36-emoji-bar {
+  display: none; flex: 1; min-height: 0; align-items: center; justify-content: center;
+  gap: 8px; flex-wrap: wrap; padding: 6px 8px; box-sizing: border-box;
+}
+body.v36-spectator .v36-emoji-bar { display: flex; }
+body.v36-spectator #remotePad { display: none !important; }
+body.v36-spectator #padHostCtl { display: none !important; }
+body.v36-spectator:not(.pad-boards-on) .pad-body { display: none !important; }
+/* 관전 폰은 세로로 들고 이모지를 눌러도 되게 — 세로일 때 90도 회전을 풀어 정면으로 보여 준다 */
+body.v36-spectator.pad-rot90 #screen-remote {
+  position: relative !important; left: auto; top: auto; width: 100%; height: var(--view-h);
+  transform: none;
+}
+.v36-emoji-lead {
+  flex: 1 0 100%; text-align: center; font-size: .9rem; font-weight: 900; color: #fde047;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7); margin: 0 0 2px; white-space: nowrap;
+}
+.v36-emoji-btn {
+  flex: 1 1 0; min-width: 3.3rem; min-height: 3.3rem; max-width: 6rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: clamp(1.7rem, 8vmin, 3.1rem); line-height: 1;
+  border-radius: 22px; border: 2px solid rgba(255, 255, 255, .42);
+  background: linear-gradient(180deg, rgba(59, 130, 246, .85), rgba(30, 64, 175, .9));
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+  touch-action: manipulation; cursor: pointer; padding: 0;
+}
+.v36-emoji-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.v36-emoji-btn.v36-hot { border-color: #fde047; box-shadow: 0 0 0 3px rgba(253, 224, 71, .4), 0 5px 0 rgba(0, 0, 0, .35); }
+
+/* ---------- 18) 아이템 난입 모드 ---------- */
+.v36-item-toast {
+  /* v3.6.0 (보완 1): TV 큰 화면은 JS(v36PlaceItemToast)가 이름표 바 아래(top)로 내려 겹침 0 — 기본값은 폰 26px */
+  position: fixed; left: 50%; top: var(--v36-toast-top, 26px); transform: translate(-50%, -10px) scale(.86);
+  z-index: 68; pointer-events: none; opacity: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: .45em 1.1em .45em .8em; border-radius: 999px;
+  background: rgba(8, 14, 34, .93); border: 2px solid #fde047;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 22px rgba(253, 224, 71, .35);
+  color: #fff; white-space: nowrap; max-width: 94vw; box-sizing: border-box;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.v36-item-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.v36-item-toast .v36-it-ico { font-size: clamp(1.6rem, 4.6vh, 2.7rem); line-height: 1; }
+.v36-item-toast .v36-it-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.18; min-width: 0; }
+.v36-item-toast .v36-it-txt b { font-size: clamp(.95rem, 2.5vh, 1.45rem); font-weight: 900; color: #fde047; }
+.v36-item-toast .v36-it-txt small { font-size: clamp(.7rem, 1.7vh, .98rem); font-weight: 800; color: #e0f2fe; }
+.v36-item-toast[data-kind="bomb"] { border-color: #fb7185; box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 22px rgba(251, 113, 133, .45); }
+.v36-item-toast[data-kind="ghost"] { border-color: #c4b5fd; }
+.v36-item-toast[data-kind="flip"] { border-color: #5eead4; }
+.v36-item-toast[data-kind="speed"] { border-color: #fbbf24; }
+
+.board-shell.v36-ghost canvas.board { opacity: .42 !important; }
+.board-shell.v36-ghost::after {
+  content: "👻 투명 블록!"; position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  z-index: 5; pointer-events: none; font-size: clamp(.72rem, 1.8vh, 1rem); font-weight: 900; color: #ede9fe;
+  background: rgba(30, 27, 75, .82); padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+}
+.board-shell.v36-flip canvas.board { transform: scaleX(-1); }
+.board-shell.v36-flip::after {
+  content: "🙃 거꾸로!"; position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  z-index: 5; pointer-events: none; font-size: clamp(.72rem, 1.8vh, 1rem); font-weight: 900; color: #ccfbf1;
+  background: rgba(19, 78, 74, .86); padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+}
+.board-shell.v36-speed::after {
+  content: "⚡ 속도 올라감!"; position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  z-index: 5; pointer-events: none; font-size: clamp(.72rem, 1.8vh, 1rem); font-weight: 900; color: #fef3c7;
+  background: rgba(120, 53, 15, .86); padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+}
+
+/* ---------- 19) 리벤지 · 시상식 ---------- */
+/* 폭죽 시상식 순간: #confetti(꽃가루 캔버스)를 결과 카드 위(z 56)로 잠시 올리고, 전용 폭죽 캔버스(z 57)를 띄운다 */
+body.v36-fw #confetti { z-index: 56 !important; }
+#v36Fireworks { position: fixed; inset: 0; z-index: 57; pointer-events: none; display: none; }
+#nextRoundBtn { background: linear-gradient(180deg, #f97316, #dc2626) !important; }
+.v36-result-crown {
+  display: none; font-size: clamp(2.2rem, 7vh, 4.2rem); line-height: 1; margin: -.2rem 0 -.1rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)) drop-shadow(0 0 12px rgba(253, 224, 71, .8));
+}
+.v36-result-crown.show { display: block; animation: v36CrownDrop .85s cubic-bezier(.22, 1.4, .36, 1) both, v36CrownBob 1.6s 0.85s ease-in-out infinite; }
+@keyframes v36CrownDrop {
+  0% { opacity: 0; transform: translateY(-46px) scale(.4) rotate(-18deg); }
+  70% { opacity: 1; transform: translateY(4px) scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes v36CrownBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+.v36-result-series {
+  margin: 0; font-size: clamp(.78rem, 2vh, 1.05rem); font-weight: 900; color: #fde68a; line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6); min-height: 1.2em;
+}
+.player-col.v36-winner .player-name {
+  box-shadow: 0 0 0 3px #fde047, 0 0 20px rgba(253, 224, 71, .85) !important;
+  border-color: #fde047 !important;
+}
+.player-col.v36-winner .player-name::before { content: "👑 "; }
+
+/* ---------- 21) 궤적 꼬리 + 타격 흔들림 ---------- */
+.board-shell.v36-hit-shake { animation: v36Hit .18s ease-out; }
+@keyframes v36Hit {
+  0% { transform: translateY(-3px); }
+  45% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- 20) 신규 테마 미리보기 칩 (설정) ---------- */
+.v36-theme-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.v36-theme-chip {
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0;
+  padding: 3px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .26);
+  background: rgba(15, 34, 68, .8); color: #e2e8f0; cursor: pointer; touch-action: manipulation;
+}
+.v36-theme-chip .v36-theme-sw {
+  display: block; height: 2.5rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35);
+  background-size: cover; background-position: center; box-shadow: inset 0 0 12px rgba(0, 0, 0, .28);
+}
+.v36-theme-chip .v36-theme-nm { font-size: clamp(.56rem, 2.5vw, .76rem); font-weight: 900; line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v36-theme-chip.on { border-color: #fde047; background: linear-gradient(160deg, #2563eb, #7c3aed); box-shadow: 0 0 0 3px rgba(253, 224, 71, .35); }
+@media (max-width: 360px) {
+  .v36-theme-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .v36-theme-chip .v36-theme-sw { height: 2.1rem; }
+}
+
+/* ---------- 15·16·18·19 방장 메뉴 새 패널 (폰) ---------- */
+.v36-hm-panel {
+  display: flex; flex-direction: column; gap: 6px; margin: 6px 0 2px;
+  padding: 8px 10px 9px; border-radius: 16px; box-sizing: border-box;
+  background: rgba(8, 24, 52, .74); border: 1px solid rgba(196, 181, 253, .42);
+}
+.v36-hm-title { margin: 0; font-size: .82rem; font-weight: 900; color: #c4b5fd; letter-spacing: .01em; }
+.v36-hm-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.v36-hm-row.v36-hm-col { flex-direction: column; align-items: stretch; gap: 4px; }
+.v36-hm-row .v36-hm-lbl { flex: none; font-size: .78rem; font-weight: 900; color: #e0f2fe; white-space: nowrap; }
+.v36-hm-row.v36-hm-col .v36-hm-lbl { white-space: normal; }
+.v36-hm-row .v35-chip-row { flex: 1; min-width: 0; }
+.v36-hm-row .v35-chip { min-height: 2.15rem; font-size: .82rem; padding: .2rem .3rem; border-radius: 12px; }
+.v36-easy-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.v36-easy-chip {
+  flex: 1 1 42%; min-width: 0; min-height: 2.15rem; padding: .2rem .4rem; border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, .28); background: rgba(15, 34, 68, .8); color: #e2e8f0;
+  font-weight: 900; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  touch-action: manipulation; cursor: pointer;
+}
+.v36-easy-chip.on { background: linear-gradient(180deg, #34d399, #059669); border-color: #a7f3d0; color: #052e16; }
+.v36-easy-chip .v36-ez-nm { overflow: hidden; text-overflow: ellipsis; }
+.v36-hm-toggle {
+  flex: none; min-height: 2.15rem; min-width: 4.2rem; padding: .2rem .7rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .4); font-weight: 900; font-size: .82rem; color: #fff;
+  background: rgba(71, 85, 105, .9); touch-action: manipulation; cursor: pointer;
+}
+.v36-hm-toggle[aria-pressed="true"] { background: linear-gradient(180deg, #34d399, #059669); border-color: #a7f3d0; color: #052e16; }
+.v36-hm-note { margin: 0; font-size: .68rem; font-weight: 700; color: #93c5fd; line-height: 1.3; }
+
+/* ---------- 설정 v3.6 패널 (v3.6.0 보완 2: 밝은 테마 위에서도 글씨 대비 선명) ---------- */
+body.v3-mode-phone #v36SettingsPanel { max-width: 100%; box-sizing: border-box; }
+#v36SettingsPanel .v35-set-lbl b { display: block; }
+#v36SettingsPanel .v36-set-note { margin: 0; font-size: .72rem; font-weight: 800; color: #93c5fd; line-height: 1.3; }
+/* v3.6.0: 새 테마 5종(사탕성·우주·바다·한옥·레트로) 위에서는 설정 카드 배경을 불투명한 어두운 카드로 깔아
+   사탕성처럼 밝은 테마에서도 회색·흰 설명 글씨가 흐려지지 않게 한다 (테마와 무관하게 같은 대비). */
+body[data-v36-theme] #homeSettings .panel-3d {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .03) 34%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(160deg, #2b3f63 0%, #16233f 46%, #0c1630 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#v36SettingsPanel {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .03) 34%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(160deg, #2b3f63 0%, #16233f 46%, #0c1630 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-color: rgba(196, 181, 253, .55);
+}
+#v36SettingsPanel > h3 { color: #fecdd3 !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+#v36SettingsPanel .v35-set-lbl b { color: #f1f7ff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+#v36SettingsPanel .v35-set-lbl small { color: #c9dcff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+#v36SettingsPanel .v35-set-row { border-bottom-color: rgba(255, 255, 255, .2); }
+/* 선택된 칩(흰 글씨)도 밝은 배경 없이 대비 4.5:1 이상이 나오게 그라데이션을 조금 더 진하게 */
+#v36SettingsPanel .v35-chip.on { background: linear-gradient(160deg, #1d4ed8 0%, #1e40af 55%, #5b21b6 100%); }
+#v36SettingsPanel .v36-theme-chip.on { background: linear-gradient(160deg, #1d4ed8 0%, #3b1e8f 100%); }
+
+/* 작은 TV(1280×720 이하) 팀 점수 칩은 조금 작게 */
+@media (max-width: 1300px) {
+  .v36-team-chip { font-size: .74em; padding: 0 .34em; }
+}
+
 </style>
 </head>
 <body>
@@ -2274,7 +2528,7 @@
           <ol class="v3-slots" id="tvSlotList"></ol>
           <p class="v3-banner hidden" id="tvLobbyBanner"></p>
           <p class="v3-hint" id="tvRoomHint">폰으로 QR을 찍으면 바로 연결돼요 · 먼저 들어온 폰이 방장(1P)이에요</p>
-          <p class="v35-ver-tv" id="v35VerTv">v3.5.0</p>
+          <p class="v35-ver-tv" id="v35VerTv">v3.6.0</p>
         </div>
       </div>
       <div class="v3-diag" id="tvDiagBadge" aria-live="off"></div>
@@ -2423,6 +2677,33 @@
           <h3 class="font-display" style="margin-top:1.1rem;color:#fca5a5">컴퓨터 난이도 (혼자 하기)</h3>
           <div class="chip-row" id="diffChips"></div>
         </section>
+        <!-- v3.6 phase2 (20·21·22·19·18): 새 기능 — 테마 5종 · 궤적/흔들림 · 가족 음성 · 아이템 난입 · 시리즈 -->
+        <section class="panel-3d" id="v36SettingsPanel">
+          <h3 class="font-display" style="color:#fda4af;margin:0 0 .3rem">🎉 v3.6 새 기능 — 테마·궤적·음성·아이템</h3>
+          <div class="v35-set-row v35-set-col">
+            <div class="v35-set-lbl"><b>🎨 새 테마 5종</b><small>사탕성 · 우주 · 바다 · 한옥 · 레트로 오락실 — 누르면 바로 바뀌고 기기에 저장돼요</small></div>
+            <div class="v36-theme-chips" id="v36ThemeChips" role="group" aria-label="새 테마 5종 미리보기 칩"></div>
+          </div>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>✨ 궤적 꼬리 &amp; 타격 흔들림</b><small>쾅! 내리면 잔상 꼬리와 미세한 보드 흔들림 (저사양 TV·성능 모드에서는 꺼도 돼요)</small></div>
+            <button type="button" class="v35-toggle" id="v36TrailToggle" aria-pressed="true">켜짐 ✨</button>
+          </div>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>🗣 가족 음성 응원</b><small>“나이스!”, “아이고!”, “테트리스!”, “콤보!”, “역전!” 한국어 짧은 응원 보이스 (미지원 기기에서는 조용히 합성음 · 끄면 기존 ‘응원 켜짐’ 목소리만 나와요)</small></div>
+            <button type="button" class="v35-toggle" id="v36VoicePackToggle" aria-pressed="true">켜짐 🗣</button>
+          </div>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>🎁 아이템 난입 모드</b><small>10초마다 💣폭탄 · 👻투명 블록 · 🙃거꾸로 · ⚡속도↑ 깜짝 이벤트 (기본 꺼짐 · 방 대전은 방장 메뉴에서도 켜요)</small></div>
+            <button type="button" class="v35-toggle" id="v36ItemRushToggle" aria-pressed="false">꺼짐</button>
+          </div>
+          <div class="v35-set-row v35-set-col">
+            <div class="v35-set-lbl"><b>🏆 시리즈 (한 사람 이기기)</b><small>3판 2선승을 고르면 결과 화면에 시리즈 전적과 연승이 표시돼요 (방 대전은 방장 메뉴에서도 선택)</small></div>
+            <div class="v35-chip-row" id="v36SeriesChips" role="group" aria-label="시리즈 방식">
+              <button type="button" class="v35-chip" data-v36series="1">단판</button>
+              <button type="button" class="v35-chip" data-v36series="3">3판 2선승</button>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -2458,6 +2739,7 @@
       <span class="font-display" id="roundLabel">1판</span>
       <span id="trackLabel" style="color:#a5f3fc;font-size:.92rem"></span>
       <span class="spacer"></span>
+      <span id="v36TeamBar" class="v36-team-bar hidden" aria-live="off"></span>
       <span id="tvConnMini" class="tv-conn-mini" aria-live="off"></span>
       <span id="winLabel" class="font-display"></span>
       <button type="button" id="padsToggle" style="display:none">조작 버튼</button>
@@ -2467,6 +2749,10 @@
     </div>
     <div class="game-main" id="gameMain"></div>
     <div id="touchArea"></div>
+    <!-- v3.6 phase2 (18·16·17): 아이템 토스트 · 팀 응원 배너 · 응원 이모지 레이어 -->
+    <div class="v36-item-toast hidden" id="v36ItemToast" role="status" aria-live="polite"></div>
+    <div class="v36-team-cheer" id="v36TeamCheer" aria-hidden="true"></div>
+    <div class="v36-emoji-layer" id="v36EmojiLayer" aria-hidden="true"></div>
   </main>
 
   <!-- ================= 조작 전용 화면 (TV 연결 시 폰은 버튼만) ================= -->
@@ -2565,6 +2851,35 @@
           </div>
         </div>
       </div>
+    </section>
+    <!-- v3.6 phase2 (15·16·18·19): 팀전 · 쉬움 보호막 · 아이템 난입 · 시리즈 -->
+    <section class="v36-hm-panel" id="v36HmPanel" aria-label="v3.6 팀전·쉬움 보호막·아이템·시리즈 설정">
+      <h3 class="v36-hm-title">🎉 v3.6 새 대전 설정 (TV 방)</h3>
+      <div class="v36-hm-row v36-hm-col">
+        <span class="v36-hm-lbl">⚔️ 팀전</span>
+        <div class="v35-chip-row" id="v36TeamChips" role="group" aria-label="팀전 방식">
+          <button type="button" class="v35-chip" data-v36team="off">개인전</button>
+          <button type="button" class="v35-chip" data-v36team="2:2">2:2</button>
+          <button type="button" class="v35-chip" data-v36team="1vs">1 vs 가족</button>
+        </div>
+      </div>
+      <div class="v36-hm-row v36-hm-col">
+        <span class="v36-hm-lbl">🛡 쉬움 보호막 <small style="font-weight:800;color:#93c5fd">(낙하 1.7배 느리게 · 방해 줄 절반)</small></span>
+        <div class="v36-easy-list" id="v36HmEasyList" role="group" aria-label="플레이어별 쉬움 보호막"></div>
+      </div>
+      <div class="v36-hm-row">
+        <span class="v36-hm-lbl">🎁 아이템 난입 (10초마다)</span>
+        <span style="flex:1"></span>
+        <button type="button" class="v36-hm-toggle" id="v36HmItemToggle" aria-pressed="false">꺼짐</button>
+      </div>
+      <div class="v36-hm-row v36-hm-col">
+        <span class="v36-hm-lbl">🏆 시리즈</span>
+        <div class="v35-chip-row" id="v36HmSeriesChips" role="group" aria-label="시리즈 방식">
+          <button type="button" class="v35-chip" data-v36series="1">단판</button>
+          <button type="button" class="v35-chip" data-v36series="3">3판 2선승</button>
+        </div>
+      </div>
+      <p class="v36-hm-note" id="v36HmNote"></p>
     </section>
     <div class="v3-hm-tvcard">
       <span class="ico" aria-hidden="true">📺</span>
@@ -2691,6 +3006,15 @@
         </div>
       </div>
     </div>
+    <!-- v3.6 (17): 관전·탈락 폰 — 응원 이모지 폭탄 바 (평소엔 숨김, 탈락/관전이면 조작 패드 대신 표시) -->
+    <div class="v36-emoji-bar" id="v36EmojiBar" role="group" aria-label="관전 응원 이모지 폭탄">
+      <p class="v36-emoji-lead">👀 관전 중! 응원 이모지를 TV로 날려 보세요</p>
+      <button type="button" class="v36-emoji-btn" data-emoji="🔥" aria-label="불 이모지 보내기">🔥</button>
+      <button type="button" class="v36-emoji-btn" data-emoji="😂" aria-label="웃긴 이모지 보내기">😂</button>
+      <button type="button" class="v36-emoji-btn" data-emoji="👏" aria-label="박수 이모지 보내기">👏</button>
+      <button type="button" class="v36-emoji-btn" data-emoji="❤️" aria-label="하트 이모지 보내기">❤️</button>
+      <button type="button" class="v36-emoji-btn" data-emoji="🎉" aria-label="축하 이모지 보내기">🎉</button>
+    </div>
     <div class="pad-toasts" id="remoteToasts" aria-live="polite"></div>
     <span id="remoteTitle" hidden></span>
     <span id="remotePlayers" hidden></span>
@@ -2709,11 +3033,13 @@
   <div class="animal-dance" id="animalDance" aria-hidden="true">
     <img src="assets/animal-cat.png" data-animal="assets/animal-cat.png" alt="" /><img src="assets/animal-dog.png" data-animal="assets/animal-dog.png" alt="" /><img src="assets/animal-rabbit.png" data-animal="assets/animal-rabbit.png" alt="" /><img src="assets/animal-panda.png" data-animal="assets/animal-panda.png" alt="" />
   </div>
+  <div class="v36-result-crown" id="v36ResultCrown" aria-hidden="true">👑</div>
   <p class="result-title font-display" id="resultTitle"></p>
   <p class="result-sub" id="resultSub"></p>
+  <p class="v36-result-series" id="v36ResultSeries"></p>
   <p class="result-hint" id="resultHint">다음 판을 누르면 바로 이어서 해요</p>
   <div class="result-btns">
-    <button type="button" class="btn-3d font-display" id="nextRoundBtn">다음 판 ▶</button>
+    <button type="button" class="btn-3d font-display" id="nextRoundBtn">🔥 한 판 더!</button>
     <button type="button" class="btn-3d font-display" id="resultHomeBtn">홈으로</button>
   </div>
  </div>
@@ -2791,7 +3117,8 @@ const THEMES = [
   ["kidUnicorn","무지개 유니콘","assets/bg-kid-unicorn-thumb.webp"],["kidSpace","우주 로켓","assets/bg-kid-space-thumb.webp"],
   ["auto","실사 자동 (폭포·바다거북·오로라 번갈아)","assets/bg-jungle-thumb.webp"],
   ["jungle","에메랄드 폭포 (실사)","assets/bg-jungle-thumb.webp"],["underwater","햇살 바다거북 (실사)","assets/bg-underwater-thumb.webp"],["aurora","오로라 설원 (실사)","assets/bg-aurora-thumb.webp"],
-  ["space","우주"],["ocean","바다"],["forest","숲"],["sunset","노을"],["city","도시 야경"],
+  ["candyCastle","🍬 사탕성"],["space","🚀 우주"],["ocean","🌊 바다"],["hanok","🏯 한옥"],["retroArcade","🕹️ 레트로 오락실"],
+  ["forest","숲"],["sunset","노을"],["city","도시 야경"],
 ];
 const SKINS = [["animal","동물 얼굴 (투명 유리 젤리)"],["real","크리스탈 컷"],["neon","네온"],["candy","캔디"],["gem","보석"],["metal","메탈"],["pixel","픽셀"]];
 const DIFFS = [["easy","쉬움"],["normal","보통"],["hard","어려움 (보스)"]];
@@ -5146,6 +5473,26 @@ const THEME_DEFS = {
   sunset:{name:"노을",sky:["#6d28a8","#c2417c","#ea7a2c"],boardTop:"rgba(84,34,68,0.30)",boardBottom:"rgba(52,20,48,0.38)",grid:"rgba(253,186,116,0.12)",accent:"#fb7c2c"},
   city:{name:"도시 야경",sky:["#2b3a7a","#4c3fa0","#334155"],boardTop:"rgba(42,38,88,0.30)",boardBottom:"rgba(22,20,56,0.38)",grid:"rgba(196,181,253,0.11)",accent:"#8a63e8"},
 };
+
+/* v3.6 phase2 (20): 테마 5종 추가/개편 — 외부 유료 이미지 없이 CSS 다중 그라데이션 배경 + 보드 톤 + 포인트 컬러.
+   사진 로딩이 없어 저사양 TV 부담이 적다 (정적 그라데이션, 애니메이션 0). */
+Object.assign(THEME_DEFS, {
+  candyCastle: { name: "사탕성", sky: ["#ffe4f3", "#fbcfe8", "#f472b6"], v36: 1, grade: "none",
+    cssBg: "radial-gradient(circle at 18% 16%, rgba(255,255,255,.95) 0 2.1%, transparent 2.5%), radial-gradient(circle at 74% 9%, rgba(255,255,255,.9) 0 1.7%, transparent 2.1%), radial-gradient(circle at 46% 26%, rgba(253,224,71,.95) 0 1.5%, transparent 1.9%), radial-gradient(circle at 88% 34%, rgba(255,255,255,.8) 0 1.2%, transparent 1.6%), repeating-linear-gradient(115deg, rgba(255,255,255,.42) 0 24px, rgba(255,255,255,0) 24px 48px), radial-gradient(ellipse at 50% 118%, #f472b6 0 24%, #db2777 24% 34%, transparent 35%), linear-gradient(180deg, #ffe4f3 0%, #fbcfe8 46%, #f9a8d4 78%, #f472b6 100%)",
+    boardTop: "rgba(255,214,236,0.34)", boardBottom: "rgba(219,39,119,0.40)", grid: "rgba(255,255,255,0.30)", accent: "#f472b6" },
+  space: { name: "우주", sky: ["#050816", "#1e1b4b", "#312e81"], v36: 1, grade: "none",
+    cssBg: "radial-gradient(circle at 12% 14%, #ffffff 0 .45%, transparent .7%), radial-gradient(circle at 28% 32%, #ffffff 0 .32%, transparent .55%), radial-gradient(circle at 44% 8%, #fde68a 0 .42%, transparent .68%), radial-gradient(circle at 62% 22%, #ffffff 0 .38%, transparent .6%), radial-gradient(circle at 79% 12%, #a5b4fc 0 .45%, transparent .7%), radial-gradient(circle at 90% 38%, #ffffff 0 .3%, transparent .52%), radial-gradient(circle at 20% 52%, #ffffff 0 .28%, transparent .5%), radial-gradient(circle at 70% 55%, #fbcfe8 0 .33%, transparent .55%), radial-gradient(ellipse at 78% 26%, rgba(124,58,237,.55) 0 16%, transparent 44%), radial-gradient(ellipse at 18% 72%, rgba(14,165,233,.42) 0 18%, transparent 46%), radial-gradient(ellipse at 55% 96%, rgba(236,72,153,.35) 0 14%, transparent 40%), linear-gradient(180deg, #050816 0%, #0b1030 42%, #1e1b4b 76%, #312e81 100%)",
+    boardTop: "rgba(12,16,52,0.42)", boardBottom: "rgba(5,6,24,0.52)", grid: "rgba(165,180,252,0.22)", accent: "#a78bfa" },
+  ocean: { name: "바다", sky: ["#7dd3fc", "#0ea5e9", "#0c4a6e"], v36: 1, grade: "none",
+    cssBg: "radial-gradient(circle at 14% 84%, rgba(255,255,255,.55) 0 1.3%, transparent 1.8%), radial-gradient(circle at 22% 68%, rgba(255,255,255,.45) 0 .9%, transparent 1.3%), radial-gradient(circle at 86% 78%, rgba(255,255,255,.5) 0 1.1%, transparent 1.6%), radial-gradient(circle at 72% 90%, rgba(255,255,255,.4) 0 .8%, transparent 1.2%), radial-gradient(ellipse at 18% 6%, rgba(255,255,255,.85) 0 10%, transparent 38%), radial-gradient(ellipse at 82% 4%, rgba(186,230,253,.65) 0 8%, transparent 34%), repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 16px, rgba(255,255,255,0) 16px 40px), linear-gradient(180deg, #bae6fd 0%, #38bdf8 18%, #0ea5e9 42%, #0369a1 70%, #0c4a6e 100%)",
+    boardTop: "rgba(8,72,110,0.36)", boardBottom: "rgba(4,34,58,0.48)", grid: "rgba(186,230,253,0.24)", accent: "#38bdf8" },
+  hanok: { name: "한옥", sky: ["#f5e6c8", "#d9b98a", "#7c4a22"], v36: 1, grade: "none",
+    cssBg: "repeating-linear-gradient(90deg, rgba(120,53,15,.16) 0 2px, transparent 2px 52px), repeating-linear-gradient(0deg, rgba(120,53,15,.10) 0 2px, transparent 2px 52px), linear-gradient(180deg, #3f2a1d 0 7%, #6b4423 7% 10%, transparent 10%), radial-gradient(ellipse at 50% 30%, rgba(255,247,224,.7) 0 22%, transparent 55%), linear-gradient(180deg, #f8eed8 0%, #ecd9b0 46%, #d2ad76 78%, #8b5e34 100%)",
+    boardTop: "rgba(92,62,30,0.34)", boardBottom: "rgba(56,36,16,0.46)", grid: "rgba(254,240,200,0.24)", accent: "#d97706" },
+  retroArcade: { name: "레트로 오락실", sky: ["#0b0420", "#3b0764", "#0f172a"], v36: 1, grade: "none",
+    cssBg: "repeating-linear-gradient(90deg, rgba(56,189,248,.22) 0 2px, transparent 2px 64px), repeating-linear-gradient(0deg, rgba(236,72,153,.20) 0 2px, transparent 2px 48px), radial-gradient(circle at 50% 52%, #fde047 0 5%, #fb923c 7% 9%, transparent 10%), radial-gradient(ellipse at 50% 62%, rgba(236,72,153,.5) 0 18%, transparent 50%), radial-gradient(ellipse at 50% 16%, rgba(56,189,248,.35) 0 16%, transparent 46%), linear-gradient(180deg, #0b0420 0%, #1b0b3a 38%, #3b0764 66%, #0f172a 100%)",
+    boardTop: "rgba(30,10,60,0.42)", boardBottom: "rgba(10,4,28,0.54)", grid: "rgba(236,72,153,0.28)", accent: "#e879f9" },
+});
 const BG_CYCLE = ["jungle", "underwater", "aurora"]; // 폭포 → 바다거북 → 오로라
 const KID_BG_CYCLE = ["kidDino", "kidCandy", "kidUnicorn", "kidSpace"]; // 공룡 → 사탕 → 유니콘 → 우주
 function resolveTheme(round, cycle){
@@ -6972,7 +7319,7 @@ function applyBackground(cycle){
     if (seq !== bgRequestSeq) return; // 그 사이 다른 배경으로 바뀌었으면 버린다
     bgShownKey = key;
     const img = src ? "url(" + src + ")"
-      : "linear-gradient(180deg," + theme.sky[0] + "," + theme.sky[1] + " 55%," + theme.sky[2] + ")";
+      : (theme.cssBg || ("linear-gradient(180deg," + theme.sky[0] + "," + theme.sky[1] + " 55%," + theme.sky[2] + ")")); // v3.6 (20): CSS 테마 배경
     bgGrade = theme.grade || "brightness(1.02) saturate(1.05) contrast(1.02)";
     const first = !bgFrontEl.style.backgroundImage;
     const incoming = first ? bgFrontEl : bgBackEl;
@@ -6997,6 +7344,7 @@ function applyBackground(cycle){
     document.body.style.backgroundPosition = incoming.style.backgroundPosition;
     document.body.style.backgroundAttachment = "fixed";
     document.body.style.backgroundColor = theme.sky[1];
+    document.body.dataset.v36Theme = theme.v36 ? themeKey : ""; // v3.6 (20): CSS 테마 표시
     preloadNextBackground(themeKey, variant);
   };
   if (!src){ swap(); return; }
@@ -10665,7 +11013,7 @@ function phoneOnState(snap){
     for (const k in snap.op) room.oppPieces[k] = snap.op[k];
   }
   // v3.2: start 메시지를 놓쳤거나 순서가 뒤바뀌어도, 판이 시작돼 스냅샷이 오면 조작 화면으로 들어간다
-  if (room.phase === "playing" && room.joined && $("screen-remote").style.display !== "flex" && (V3.screen === "waitjoin" || V3.screen === "hostmenu")){
+  if (room.phase === "playing" && room.joined && !(snap.ro === 1) && $("screen-remote").style.display !== "flex" && (V3.screen === "waitjoin" || V3.screen === "hostmenu")){ // v3.6 (19): 판 종료 스냅샷(ro=1)이면 결과 화면 유지
     try { v3EnterRemoteNow(); } catch (e) {}
     // v3.4.3 (결함 ①): start 를 놓쳐 폴백으로 들어오면 myIdx·matchPlayers 가 초기값(0/null)으로 남는다
     //   → hello 를 다시 보내 welcome(you·matchPlayers·round·palette·th 포함)으로 완전 재동기화 (1.2초 쓰로틀)
@@ -14580,6 +14928,1098 @@ function v35BindSettings(){
       bgmPct: V35AUDIO.bgmPct,
     });
   } catch (e) {}
+})();
+
+
+/* ============================================================================
+   v3.6 phase2 (2단계 15~22) 로컬 시안 — v3.5.0 위에 덧붙이기만 한다.
+     15. 아이 전용 '쉬움 보호막' 핸디캡   (낙하 1.7배 느리게 + 방해 줄 절반 + 🛡 배지)
+     16. 2:2 / 1vs가족 팀전 모드           (팀 색 · 팀 점수 합산 · 같은 팀 공격 차단 · 팀 응원 · 팀 승리)
+     17. 관전 응원 이모지 폭탄              (탈락·관전 폰 이모지 바 → TV 둥둥 애니메이션 · 쿨다운/상한)
+     18. 아이템 난입 모드                   (10초마다 폭탄·투명 블록·거꾸로·속도↑ + 토스트)
+     19. 리벤지 '한 판 더!' + 왕관/폭죽 시상식 (3판 2선승 · 연승 스트릭)
+     20. 테마 5종 (사탕성·우주·바다·한옥·레트로 오락실) — CSS 배경 · 저장 · 스냅샷 th
+     21. 궤적 꼬리 + 타격 흔들림 ON/OFF
+     22. 가족 음성 효과음 팩 (speechSynthesis ko-KR · 미지원 시 합성음 폴백 · 콘솔 에러 0)
+   ============================================================================ */
+const V36_VERSION = "v3.6.0";
+window.__tetrisVersion = V36_VERSION;
+
+const V36_THEME_KEYS = ["candyCastle", "space", "ocean", "hanok", "retroArcade"];
+const V36_THEME_SHORT = { candyCastle: "🍬 사탕성", space: "🚀 우주", ocean: "🌊 바다", hanok: "🏯 한옥", retroArcade: "🕹️ 오락실" };
+const V36_THEME_LS = "tfm-tetris-theme";
+const V36_TRAIL_LS = "tfm-tetris-v36-trail";
+const V36_VOICE_LS = "tfm-tetris-v36-voice";
+const V36_ITEM_LS = "tfm-tetris-v36-itemrush";
+const V36_SERIES_LS = "tfm-tetris-v36-series";
+const V36_STREAK_LS = "tfm-tetris-v36-streak";
+
+const V36 = {
+  fx: { trail: true, shakes: 0, skipped: 0, lastShakeAt: 0, lastShakePlayer: "" },
+  voice: { on: true, log: [], fallback: 0, lastAt: 0, lastLeader: "" },
+  rush: { local: false, on: false, nextAt: 0, interval: 10000, lastKind: "", effects: {}, log: [], fired: 0 },
+  emotes: { shots: 0, dropped: 0, droppedCap: 0, droppedRate: 0, droppedCooldown: 0, active: 0, maxActive: 0, total: 0, log: [], recent: [] },
+  team: { cheers: 0, lastAt: 0, last: null },
+  hm: { team: "off", easy: [], itemRush: false, series: 1 },
+  series: { target: 1, localTarget: 1, wins: {}, done: false, rounds: 0 },
+  streak: { name: "", count: 0 },
+  result: { crownShown: false, fireworks: 0, lastWinner: "", lastSummary: "", lobbyDelay: 9000 },
+  spec: false, specWhy: "",
+  _teamUiAt: 0, _lastEmoteAt: 0, _toastT: 0, _cheerT: 0, _itemToastT: 0,
+};
+window.__v36 = V36;
+
+/* ============================================================================
+   15) 쉬움 보호막 — 플레이어별(rid) 핸디캡: 낙하 1.7배 느리게 + 받는 방해 줄 절반(짝수 누적)
+   ============================================================================ */
+function v36EasyRids(){ const e = room && room.cfg && room.cfg.easy; return Array.isArray(e) ? e : []; }
+function v36IsEasyPl(pl){ return !!(mode === "room" && pl && pl.rid && v36EasyRids().indexOf(pl.rid) >= 0); }
+function v36ApplyPlayerEasy(pl){
+  if (!pl || !pl.game) return;
+  const easy = v36IsEasyPl(pl);
+  pl._v36Easy = easy;
+  const g = pl.game;
+  if (easy && !g._v36EasyGrav){
+    const orig = g.gravityInterval.bind(g);
+    g._v36EasyGrav = orig;
+    g.gravityInterval = function(){ return Math.max(45, Math.round(orig() * 1.7)); };
+  }
+  if (easy && !g._v36EasyAdd){
+    g._v36EasyAdd = g.addGarbage.bind(g);
+    g.addGarbage = function(amount){
+      if (!(amount > 0) || !this.alive) return;
+      this._v36EasyRaw = (this._v36EasyRaw || 0) + amount;
+      this._v36EasyAcc = (this._v36EasyAcc || 0) + amount;
+      const give = Math.floor(this._v36EasyAcc / 2);
+      this._v36EasyAcc -= give * 2;
+      this._v36EasyGiven = (this._v36EasyGiven || 0) + give;
+      this._v36EasyBlocked = Math.max(0, (this._v36EasyRaw || 0) - (this._v36EasyGiven || 0));
+      if (give > 0) return g._v36EasyAdd(give);
+      try { this.changed(); } catch (e) {}
+    };
+  }
+  const nameEl = pl.els && (pl.els.name || (pl.els.col && pl.els.col.querySelector(".player-name")));
+  if (nameEl){
+    let b = nameEl.querySelector(".v36-easy-badge");
+    if (easy && !b){
+      b = document.createElement("span"); b.className = "v36-easy-badge"; b.textContent = "🛡";
+      b.title = "쉬움 보호막 — 낙하 1.7배 느리게 · 방해 줄 절반";
+      nameEl.appendChild(b);
+    } else if (!easy && b){ b.remove(); }
+  }
+}
+
+/* ============================================================================
+   16) 팀전 (2:2 / 1vs가족) — 같은 팀은 서로 공격하지 않는다
+   ============================================================================ */
+function v36TeamMode(){ const t = room && room.cfg && room.cfg.team; return (t === "2:2" || t === "1vs") ? t : "off"; }
+function v36TeamOf(pl){ const m = v36TeamMode(); if (m === "off" || !pl) return -1; if (m === "2:2") return pl.idx % 2; return pl.idx === 0 ? 0 : 1; }
+function v36TeamMeta(t){
+  const oneVs = v36TeamMode() === "1vs";
+  if (t === 0) return { team: 0, ico: "🔴", name: oneVs ? "아빠팀" : "레드팀", cls: "t0" };
+  return { team: 1, ico: "🔵", name: oneVs ? "가족팀" : "블루팀", cls: "t1" };
+}
+function v36TeamScore(t){
+  let s = 0;
+  if (players) for (let i = 0; i < players.length; i++){ const p = players[i]; if (p && p.game && v36TeamOf(p) === t) s += p.game.score || 0; }
+  return s;
+}
+const _v36_pickOpponent = pickOpponent;
+pickOpponent = function(pl){
+  if (v36TeamMode() !== "off" && players && players.length > 1){
+    const my = v36TeamOf(pl);
+    let best = null;
+    for (const p of players){
+      if (p === pl || !p.game || !p.game.alive) continue;
+      if (v36TeamOf(p) === my) continue;         // 같은 팀에게는 방해 줄·화면 가리기를 보내지 않는다
+      if (!best || p.game.score > best.game.score) best = p;
+    }
+    return best;
+  }
+  return _v36_pickOpponent.apply(this, arguments);
+};
+function v36OnPlayerDied(game){
+  if (mode !== "room" || roundOver || v36TeamMode() === "off" || !players || players.length < 2) return;
+  const pl = players.find(p => p.game === game);
+  if (!pl) return;
+  const alive = players.filter(p => p.game && p.game.alive);
+  if (!alive.length) return;                     // 전원 탈락: 기존 흐름에 맡긴다
+  const aliveTeams = new Set(alive.map(p => v36TeamOf(p)));
+  if (aliveTeams.size === 1 && !aliveTeams.has(v36TeamOf(pl))){
+    const winTeam = aliveTeams.values().next().value;
+    const winner = alive.filter(p => v36TeamOf(p) === winTeam).sort((a, b) => b.game.score - a.game.score)[0];
+    const loser = players.filter(p => v36TeamOf(p) !== winTeam).sort((a, b) => b.game.score - a.game.score)[0] || pl;
+    endRound(winner, loser);
+  }
+}
+const _v36_die = TetrisGame.prototype.die;
+TetrisGame.prototype.die = function(){
+  const wasAlive = this.alive;
+  const r = _v36_die.apply(this, arguments);
+  if (wasAlive && !this.alive){ try { v36OnPlayerDied(this); } catch (e) {} }
+  return r;
+};
+function v36UpdateTeamChips(){
+  if (!players || !players.length) return;
+  const tm = v36TeamMode();
+  players.forEach(pl => {
+    if (!pl || !pl.els) return;
+    const t = v36TeamOf(pl);
+    const col = pl.els.col;
+    if (col){
+      col.classList.toggle("v36-team-0", tm !== "off" && t === 0);
+      col.classList.toggle("v36-team-1", tm !== "off" && t === 1);
+    }
+    const host = pl.els.nameMain || pl.els.name || (col && col.querySelector(".player-name"));
+    if (!host) return;
+    let chip = host.querySelector(".v36-team-chip");
+    if (tm === "off" || t < 0){ if (chip) chip.remove(); return; }
+    if (!chip){
+      chip = document.createElement("span");
+      chip.className = "v36-team-chip " + (t === 0 ? "t0" : "t1");
+      host.appendChild(chip);
+    }
+    const meta = v36TeamMeta(t);
+    const txt = meta.ico + " " + meta.name.replace("팀", "") + " " + v36TeamScore(t).toLocaleString();
+    if (chip.textContent !== txt) chip.textContent = txt;
+  });
+  const bar = $("v36TeamBar");
+  if (bar){
+    if (tm === "off"){ if (!bar.classList.contains("hidden")) bar.classList.add("hidden"); if (bar.textContent) bar.textContent = ""; }
+    else {
+      bar.classList.remove("hidden");
+      const m0 = v36TeamMeta(0), m1 = v36TeamMeta(1);
+      const txt = m0.ico + " " + m0.name + " " + v36TeamScore(0).toLocaleString() + "  ·  " + m1.ico + " " + m1.name + " " + v36TeamScore(1).toLocaleString();
+      if (bar.textContent !== txt) bar.textContent = txt;
+    }
+  }
+}
+function v36TeamCheer(team, text){
+  if (team < 0) return;
+  const meta = v36TeamMeta(team);
+  const el = $("v36TeamCheer");
+  if (el){
+    el.className = "v36-team-cheer " + meta.cls;
+    el.textContent = meta.ico + " " + meta.name + " " + (text || "화이팅!") + " 🎉";
+    void el.offsetWidth;
+    el.classList.add("show");
+    clearTimeout(V36._cheerT);
+    V36._cheerT = setTimeout(() => { try { el.classList.remove("show"); } catch (e) {} }, 1300);
+  }
+  V36.team.cheers++; V36.team.lastAt = Date.now();
+  V36.team.last = { team, text: text || "", at: V36.team.lastAt };
+}
+
+/* ============================================================================
+   17) 관전 응원 이모지 폭탄 — 폰(탈락·관전) → TV(둥둥 퍼짐) · 쿨다운/상한
+   ============================================================================ */
+const V36_EMOJIS = ["🔥", "😂", "👏", "❤️", "🎉"];
+function v36SpawnEmoji(emoji, nick, idx){
+  const layer = $("v36EmojiLayer"); if (!layer) return;
+  const el = document.createElement("div");
+  el.className = "v36-emoji";
+  const x = 10 + Math.random() * 80;
+  const dx = Math.round((Math.random() - 0.5) * 150);
+  const rot = Math.round((Math.random() - 0.5) * 60);
+  el.style.setProperty("--x", x.toFixed(1) + "%");
+  el.style.setProperty("--dx", dx + "px");
+  el.style.setProperty("--rot", rot + "deg");
+  const safeNick = String(nick || "").replace(/[<>&]/g, "");
+  el.innerHTML = (safeNick ? '<span class="v36-emoji-nick">' + safeNick + "</span>" : "") + '<span class="v36-emoji-ico">' + emoji + "</span>";
+  layer.appendChild(el);
+  V36.emotes.active++; V36.emotes.total++;
+  if (V36.emotes.active > V36.emotes.maxActive) V36.emotes.maxActive = V36.emotes.active;
+  V36.emotes.log.push({ at: Date.now(), emoji, nick: safeNick, idx: idx == null ? -1 : idx });
+  if (V36.emotes.log.length > 60) V36.emotes.log.shift();
+  let done = false;
+  const fin = () => { if (done) return; done = true; try { el.remove(); } catch (e) {} V36.emotes.active = Math.max(0, V36.emotes.active - 1); };
+  el.addEventListener("animationend", fin, { once: true });
+  setTimeout(fin, 2300);
+}
+function v36HostEmote(rid, e){
+  if (V36_EMOJIS.indexOf(e) < 0) return false;
+  const mem = room.members.find(m => m.rid === rid);
+  if (!mem) return false;
+  if (V3.screen !== "game") return false;
+  const now = Date.now();
+  if (mem._v36EmoteAt && now - mem._v36EmoteAt < 500){ V36.emotes.dropped++; V36.emotes.droppedCooldown++; return false; }
+  if (V36.emotes.active >= 12){ V36.emotes.dropped++; V36.emotes.droppedCap++; return false; }
+  V36.emotes.recent = (V36.emotes.recent || []).filter(t => now - t < 1000);
+  if (V36.emotes.recent.length >= 4){ V36.emotes.dropped++; V36.emotes.droppedRate++; return false; }
+  mem._v36EmoteAt = now;
+  V36.emotes.recent.push(now);
+  v36SpawnEmoji(e, mem.nick || "", mem.idx);
+  try { sound.ensure(); if (sound.emote) sound.emote(); } catch (err) {}
+  return true;
+}
+const _v36_tvHostHandle = tvHostHandle;
+tvHostHandle = function(rid, via, msg, conn){
+  try { if (msg && msg.t === "emote"){ v36HostEmote(rid, msg.e); return; } } catch (e) {}
+  return _v36_tvHostHandle.apply(this, arguments);
+};
+function v36SetSpectator(on, why){
+  const flag = !!on && V3.screen === "remote" && room.phoneActive && room.joined;
+  if (V36.spec !== flag || (flag && why && V36.specWhy !== why)){
+    V36.spec = flag; V36.specWhy = why || "";
+    document.body.classList.toggle("v36-spectator", flag);
+  }
+  return flag;
+}
+function v36PhoneEmote(e){
+  if (V36_EMOJIS.indexOf(e) < 0) return false;
+  const now = Date.now();
+  if (now - (V36._lastEmoteAt || 0) < 450) return false;
+  V36._lastEmoteAt = now;
+  try { phoneSend({ t: "emote", e }); } catch (err) {}
+  try { v3Haptic("rotate"); } catch (err) {}
+  const b = document.querySelector('#v36EmojiBar [data-emoji="' + e + '"]');
+  if (b){ b.classList.add("v36-hot"); setTimeout(() => { try { b.classList.remove("v36-hot"); } catch (err) {} }, 260); }
+  V36.emotes.shots++;
+  return true;
+}
+
+/* ============================================================================
+   18) 아이템 난입 모드 — 10초마다 깜짝 이벤트 4종 + TV 토스트
+   ============================================================================ */
+const V36_ITEMS = {
+  bomb:  { ico: "💣", name: "폭탄 난입!", desc: "보드 아래 1~2줄이 사라져요", ms: 0 },
+  ghost: { ico: "👻", name: "투명 블록!", desc: "4초 동안 블록이 반투명해져요", ms: 4000 },
+  flip:  { ico: "🙃", name: "거꾸로!", desc: "4초 동안 좌우가 반전돼요", ms: 4000 },
+  speed: { ico: "⚡", name: "속도↑", desc: "5초 동안 빨리 떨어져요", ms: 5000 },
+};
+const V36_ITEM_ORDER = ["bomb", "ghost", "flip", "speed"];
+function v36ItemRushOn(){ if (mode === "room") return !!(room && room.cfg && room.cfg.itemRush); return !!V36.rush.local; }
+function v36BombRows(g, n){
+  let removed = 0;
+  for (let y = ROWS - 1; y >= 0 && removed < n; y--){
+    const row = g.board[y];
+    if (row && row.some(c => c !== null)){
+      g.board.splice(y, 1);
+      g.board.unshift(Array(COLS).fill(null));
+      removed++; y++;
+    }
+  }
+  if (removed && g.current && collides(g.board, g.current.type, g.current.rot, g.current.x, g.current.y)){
+    g.current.y = Math.max(0, g.current.y - removed);
+  }
+  return removed;
+}
+function v36SetEffectClass(kind, on){
+  if (!players) return;
+  const cls = "v36-" + kind;
+  players.forEach(pl => { const sh = pl && pl.els && pl.els.shell; if (sh) sh.classList.toggle(cls, !!on); });
+}
+function v36ApplyEffect(kind, on, ms){
+  const eff = V36.rush.effects;
+  if (on){
+    const dur = ms || (V36_ITEMS[kind] ? V36_ITEMS[kind].ms : 4000);
+    eff[kind] = { until: Date.now() + dur, at: Date.now(), ms: dur };
+    v36SetEffectClass(kind, true);
+    if (kind === "speed" && players) players.forEach(pl => { if (pl && pl.game) pl.game._v36SpeedUntil = eff[kind].until; });
+  } else if (eff[kind]){
+    delete eff[kind];
+    v36SetEffectClass(kind, false);
+    if (kind === "speed" && players) players.forEach(pl => { if (pl && pl.game) pl.game._v36SpeedUntil = 0; });
+  }
+}
+/* v3.6.0 (보완 1): TV 큰 화면에서 아이템 토스트가 이름표 바(.player-name)를 가리지 않도록
+   가장 아래에 있는 이름표의 아랫변 + 6px 자리에 놓는다 (1~5인 전 뷰포트 공통 · 폰 게임은 기존 26px). */
+function v36PlaceItemToast(){
+  const el = $("v36ItemToast"); if (!el) return;
+  try {
+    if (document.body.classList.contains("phone-game")){ el.style.removeProperty("--v36-toast-top"); return; }
+    const sg = $("screen-game");
+    if (!sg || sg.style.display === "none"){ el.style.removeProperty("--v36-toast-top"); return; }
+    let bottom = 0;
+    sg.querySelectorAll(".player-name").forEach(n => {
+      const cs = getComputedStyle(n);
+      if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) return;
+      const r = n.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1 || r.bottom <= 0) return;
+      bottom = Math.max(bottom, r.bottom);
+    });
+    if (bottom > 0) el.style.setProperty("--v36-toast-top", (Math.ceil(bottom) + 6) + "px");
+    else el.style.removeProperty("--v36-toast-top");
+  } catch (e) {}
+}
+function v36ItemToast(kind){
+  const meta = V36_ITEMS[kind]; const el = $("v36ItemToast"); if (!el || !meta) return;
+  el.dataset.kind = kind;
+  el.innerHTML = '<span class="v36-it-ico" aria-hidden="true">' + meta.ico + '</span><span class="v36-it-txt"><b>' + meta.name + '</b><small>' + meta.desc + "</small></span>";
+  v36PlaceItemToast();
+  el.classList.remove("hidden", "show");
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(V36._itemToastT);
+  V36._itemToastT = setTimeout(() => { try { el.classList.remove("show"); } catch (e) {} }, 2300);
+}
+function v36ItemTrigger(kind, opts){
+  opts = opts || {};
+  if (V36_ITEM_ORDER.indexOf(kind) < 0) kind = V36_ITEM_ORDER[Math.floor(Math.random() * V36_ITEM_ORDER.length)];
+  if (!players || !players.length) return null;
+  const now = Date.now();
+  const rec = { at: now, kind, players: players.length, before: [], after: [], removed: 0 };
+  if (kind === "bomb"){
+    const n = opts.rows || (1 + (Math.random() < 0.5 ? 1 : 0));
+    players.forEach(pl => {
+      const g = pl && pl.game; if (!g || !g.alive) return;
+      rec.before.push(g.board.flat().filter(Boolean).length);
+      const removed = v36BombRows(g, n);
+      rec.after.push(g.board.flat().filter(Boolean).length);
+      rec.removed += removed;
+      try { g.changed(); } catch (e) {}
+    });
+    rec.rows = n;
+  } else {
+    v36ApplyEffect(kind, true, opts.ms);
+    rec.ms = opts.ms || V36_ITEMS[kind].ms;
+    rec.until = V36.rush.effects[kind] ? V36.rush.effects[kind].until : 0;
+  }
+  v36ItemToast(kind);
+  V36.rush.fired++;
+  V36.rush.lastKind = kind;
+  V36.rush.log.push(rec);
+  if (V36.rush.log.length > 40) V36.rush.log.shift();
+  try { sound.ensure(); if (sound.firework) sound.firework(); } catch (e) {}
+  return rec;
+}
+function v36RushTick(){
+  const screenGame = $("screen-game");
+  const active = !!(players && players.length && screenGame && screenGame.style.display === "flex" && !paused && !counting && !roundOver && mode !== null && mode !== undefined);
+  if (!active || !v36ItemRushOn()){
+    V36.rush.on = false; V36.rush.nextAt = 0;
+  } else {
+    const now = Date.now();
+    if (!V36.rush.nextAt) V36.rush.nextAt = now + V36.rush.interval;
+    V36.rush.on = true;
+    if (now >= V36.rush.nextAt){
+      V36.rush.nextAt = now + V36.rush.interval;
+      let kind = V36.rush.lastKind;
+      for (let i = 0; i < 6; i++){
+        kind = V36_ITEM_ORDER[Math.floor(Math.random() * V36_ITEM_ORDER.length)];
+        if (kind !== V36.rush.lastKind) break;
+      }
+      v36ItemTrigger(kind);
+    }
+  }
+  const now2 = Date.now();
+  Object.keys(V36.rush.effects).forEach(k => { if (V36.rush.effects[k] && now2 >= V36.rush.effects[k].until) v36ApplyEffect(k, false); });
+  if (!active) Object.keys(V36.rush.effects).forEach(k => v36ApplyEffect(k, false));
+}
+function v36ClearRush(){
+  Object.keys(V36.rush.effects).forEach(k => v36ApplyEffect(k, false));
+  V36.rush.nextAt = 0; V36.rush.on = false;
+  const el = $("v36ItemToast"); if (el) el.classList.remove("show");
+}
+const _v36_gravProto = TetrisGame.prototype.gravityInterval;
+TetrisGame.prototype.gravityInterval = function(){
+  let v = _v36_gravProto.apply(this, arguments);
+  if (this._v36SpeedUntil && Date.now() < this._v36SpeedUntil) v = Math.round(v * 0.55);
+  return Math.max(30, v);
+};
+const _v36_move = TetrisGame.prototype.move;
+TetrisGame.prototype.move = function(dx){
+  const f = V36.rush.effects.flip;
+  if (f && Date.now() < f.until) dx = -dx;
+  return _v36_move.call(this, dx);
+};
+
+/* ============================================================================
+   22) 가족 음성 효과음 팩 — speechSynthesis ko-KR · 미지원/오류 시 합성음 폴백
+   ============================================================================ */
+function v36FallbackChime(key){
+  try {
+    if (typeof sound === "undefined" || !sound || !sound.tone || !sound.ctx || !sound.sfxOn) return;
+    const m = { nice: [784, 1046], aigo: [392, 294], tetris: [784, 988, 1318, 1568], combo: [659, 880], reverse: [880, 1175] }[key] || [784];
+    m.forEach((f, i) => setTimeout(() => { try { if (sound && sound.tone) sound.tone(f, 0.14, { type: "triangle", gain: 0.09, reverb: 0.3 }); } catch (e) {} }, i * 90));
+  } catch (e) {}
+}
+function v36Speak(text, key, force){
+  if ((!V36.voice.on || !voiceOn) && !force) return false;
+  const now = Date.now();
+  if (!force && now - V36.voice.lastAt < 650) return false;
+  V36.voice.lastAt = now;
+  V36.voice.log.push({ at: now, text: String(text || ""), key: key || "" });
+  if (V36.voice.log.length > 80) V36.voice.log.shift();
+  try {
+    const ss = window.speechSynthesis;
+    if (typeof ss === "undefined" || ss == null || typeof window.SpeechSynthesisUtterance === "undefined"){
+      V36.voice.fallback++;
+      v36FallbackChime(key);
+      return false;
+    }
+    if (ss.cancel) ss.cancel();
+    const u = new SpeechSynthesisUtterance(String(text || ""));
+    u.lang = "ko-KR"; u.rate = 1.08; u.pitch = 1.18; u.volume = 0.95;
+    try {
+      const vs = ss.getVoices ? ss.getVoices() : [];
+      const ko = vs && vs.find ? vs.find(v => v && v.lang && String(v.lang).toLowerCase().indexOf("ko") === 0) : null;
+      if (ko) u.voice = ko;
+    } catch (e) {}
+    ss.speak(u);
+    return true;
+  } catch (e) {
+    V36.voice.fallback++;
+    v36FallbackChime(key);
+    return false;
+  }
+}
+const _v36_cheer = cheer;
+cheer = function(text){
+  if (V36.voice.on && voiceOn){
+    const t = String(text || "");
+    if (t.indexOf("테트리스") >= 0) v36Speak("테트리스!", "tetris");
+    else if (t.indexOf("콤보") >= 0) v36Speak("콤보!", "combo");
+    else if (t.indexOf("응원 시작") >= 0) v36Speak("나이스!", "nice", true);
+    else v36Speak("나이스!", "nice");
+    return;
+  }
+  return _v36_cheer.apply(this, arguments);
+};
+function v36CheckReversal(pl){
+  if (!players || players.length < 2 || !pl || !pl.game || !pl.game.alive) return;
+  let leader = null;
+  for (const p of players){
+    if (!p || !p.game) continue;
+    if (!leader || p.game.score > leader.game.score) leader = p;
+  }
+  if (!leader) return;
+  const name = leader.name;
+  const prev = V36.voice.lastLeader;
+  V36.voice.lastLeader = name;
+  if (prev && prev !== name && name === pl.name) v36Speak("역전!", "reverse");
+}
+
+/* ============================================================================
+   21) 궤적 꼬리 + 타격 흔들림 — ON/OFF (OFF 면 꼬리 0 · 흔들림 0)
+   ============================================================================ */
+const _v36_spawnHardDropFx = spawnHardDropFx;
+spawnHardDropFx = function(view, cells, fromY, color){
+  if (!V36.fx.trail){
+    if (view && view.trails) view.trails.length = 0;
+    V36.fx.skipped = (V36.fx.skipped || 0) + 1;
+    return;
+  }
+  const r = _v36_spawnHardDropFx.apply(this, arguments);
+  try { v36HitShake(view); } catch (e) {}
+  return r;
+};
+function v36HitShake(view){
+  if (!V36.fx.trail || !view || !players) return;
+  let pl = null;
+  for (const p of players){ if (p && p.view === view){ pl = p; break; } }
+  const shell = pl && pl.els && pl.els.shell;
+  if (shell){
+    shell.classList.remove("v36-hit-shake");
+    void shell.offsetWidth;
+    shell.classList.add("v36-hit-shake");
+    clearTimeout(shell._v36ShakeT);
+    shell._v36ShakeT = setTimeout(() => { try { shell.classList.remove("v36-hit-shake"); } catch (e) {} }, 220);
+  }
+  V36.fx.shakes++;
+  V36.fx.lastShakeAt = Date.now();
+  V36.fx.lastShakePlayer = pl ? pl.name : "";
+}
+
+/* ============================================================================
+   19) 리벤지 '한 판 더!' · 시리즈(3판 2선승) · 연승 스트릭 · 왕관/폭죽 시상식
+   ============================================================================ */
+function v36SeriesTarget(){
+  if (mode === "room") return (room && room.cfg && room.cfg.series === 3) ? 3 : 1;
+  return V36.series.localTarget === 3 ? 3 : 1;
+}
+function v36ResetSeries(){ V36.series.wins = {}; V36.series.done = false; V36.series.rounds = 0; }
+function v36FireworksShow(burstCount){
+  // v3.6 (19) 우승자 폭죽 시상식 — 결과 카드 위 전용 캔버스(#v36Fireworks, z 57)에 폭죽을 쏜다.
+  // 기존 #confetti(꽃가루)와 캔버스를 나눠 서로 지우는 충돌이 없다. 가벼운 스프라이트 점(초당 수십 개).
+  let canvas = $("v36Fireworks");
+  if (!canvas){ canvas = document.createElement("canvas"); canvas.id = "v36Fireworks"; canvas.setAttribute("aria-hidden", "true"); document.body.appendChild(canvas); }
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  canvas.style.display = "block";
+  const ctx = canvas.getContext("2d");
+  const colors = ["#fde047", "#fb7185", "#38bdf8", "#c4b5fd", "#ffffff", "#34d399"];
+  const parts = [];
+  const bursts = Math.max(1, burstCount || 5);
+  for (let b = 0; b < bursts; b++){
+    const cx = canvas.width * (0.14 + 0.72 * ((b * 0.37 + 0.13) % 1));
+    const cy = canvas.height * (0.14 + 0.34 * ((b * 0.53 + 0.21) % 1));
+    const color = colors[b % colors.length];
+    for (let i = 0; i < 48; i++){
+      const ang = (i / 48) * Math.PI * 2 + b;
+      const speed = 2.4 + (i % 5) * 1.1;
+      parts.push({ x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, born: performance.now() + b * 300, life: 1200, color, s: 4.4 + (i % 3) * 1.5 });
+    }
+  }
+  const t0 = performance.now();
+  const tick = now => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const pt of parts){
+      const age = now - pt.born;
+      if (age < 0 || age > pt.life) continue;
+      const k = age / 16.7;
+      const x = pt.x + pt.vx * k, y = pt.y + pt.vy * k + 0.05 * k * k;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - age / pt.life);
+      const dot = (typeof v34GlowDotSprite === "function") ? v34GlowDotSprite(ctx, pt.color, pt.s) : null;
+      if (dot) ctx.drawImage(dot.c, x - dot.half, y - dot.half, dot.size, dot.size);
+      else { ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(x, y, pt.s, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    if (now - t0 < 300 * bursts + 1300) requestAnimationFrame(tick);
+    else canvas.style.display = "none";
+  };
+  requestAnimationFrame(tick);
+}
+function v36AfterEndRound(winner, loser){
+  if (!winner || !winner.game) return;
+  const soloRoom = mode === "room" && players.length === 1;
+  const seq = resultSeq;
+  const teamOn = mode === "room" && v36TeamMode() !== "off" && players.length >= 2;
+  V36.series.target = v36SeriesTarget();
+  const key = teamOn ? ("team" + v36TeamOf(winner)) : String(winner.name || "");
+  if (!V36.series.wins) V36.series.wins = {};
+  if (!soloRoom) V36.series.wins[key] = (V36.series.wins[key] || 0) + 1;
+  V36.series.rounds = (V36.series.rounds || 0) + 1;
+  const need = V36.series.target === 3 ? 2 : 1;
+  const seriesWon = !soloRoom && V36.series.wins[key] >= need;
+  if (seriesWon) V36.series.done = true;
+  if (!soloRoom){
+    if (V36.streak.name === winner.name) V36.streak.count++;
+    else { V36.streak.name = winner.name; V36.streak.count = 1; }
+    try { localStorage.setItem(V36_STREAK_LS, JSON.stringify({ name: V36.streak.name, count: V36.streak.count })); } catch (e) {}
+  }
+  if (teamOn){
+    const t = v36TeamOf(winner); const meta = v36TeamMeta(t);
+    const title = $("resultTitle"); if (title) title.textContent = meta.ico + " " + meta.name + " 승리! 🎉";
+    const sub = $("resultSub");
+    if (sub) sub.textContent = v36TeamMeta(0).ico + " " + v36TeamMeta(0).name + " " + v36TeamScore(0).toLocaleString() + "점 · " +
+      v36TeamMeta(1).ico + " " + v36TeamMeta(1).name + " " + v36TeamScore(1).toLocaleString() + "점 — " + winner.name + "(" + meta.name + ") 승리!";
+    try { v36TeamCheer(t, "승리!"); } catch (e) {}
+    if (room && room.lastResult){ room.lastResult.teamWin = meta.name; }
+  }
+  if (players) players.forEach(pl => { if (pl && pl.els && pl.els.col) pl.els.col.classList.toggle("v36-winner", !soloRoom && (teamOn ? v36TeamOf(pl) === v36TeamOf(winner) : pl === winner)); });
+  const crown = $("v36ResultCrown");
+  if (crown){ crown.classList.remove("show"); void crown.offsetWidth; crown.textContent = "👑"; if (!soloRoom) crown.classList.add("show"); }
+  const ser = $("v36ResultSeries");
+  const parts = [];
+  if (teamOn){
+    const tm = v36TeamMeta(v36TeamOf(winner));
+    parts.push("🏆 " + tm.ico + " " + tm.name + " 우승 · 팀 전적 " + (V36.series.wins["team0"] || 0) + " : " + (V36.series.wins["team1"] || 0));
+  }
+  if (V36.series.target === 3){
+    const w = V36.series.wins[key] || 0;
+    parts.push(seriesWon ? ("🎉 3판 2선승 시리즈 우승: " + winner.name + " (" + w + "승)") : ("3판 2선승 · " + V36.series.rounds + "판째 " + winner.name + " " + w + "승 (2승 필요)"));
+  } else if (!soloRoom){
+    parts.push("🏆 " + winner.name + " 이번 판 승리");
+  }
+  if (V36.streak.count >= 2) parts.push("👑 " + V36.streak.name + " " + V36.streak.count + "연승!");
+  if (ser) ser.textContent = parts.join(" · ");
+  V36.result.lastSummary = parts.join(" · ");
+  setTimeout(() => {
+    if (seq !== resultSeq || !roundOver) return;
+    const ov = $("resultOverlay");
+    if (!ov || !ov.classList.contains("show")) return;
+    // 폭죽 시상식: 결과 카드 위로 폭죽이 보이도록 잠시 #confetti 층을 올렸다가 3.5초 뒤 되돌린다
+    document.body.classList.add("v36-fw");
+    clearTimeout(V36._fwClsT);
+    V36._fwClsT = setTimeout(() => { try { document.body.classList.remove("v36-fw"); } catch (e) {} }, 5100);
+    try { v36FireworksShow(8); } catch (e) {}
+    V36.result.fireworks++;
+    V36.result.crownShown = !soloRoom;
+    V36.result.lastWinner = winner.name;
+  }, 950);
+}
+const _v36_endRound = endRound;
+endRound = function(winner, loser){
+  const already = roundOver;
+  const r = _v36_endRound.apply(this, arguments);
+  if (!already){ try { v36AfterEndRound(winner, loser); } catch (e) {} }
+  return r;
+};
+const _v36_roomOnRoundOver = roomOnRoundOver;
+roomOnRoundOver = function(winner){
+  const r = _v36_roomOnRoundOver.apply(this, arguments);
+  try {
+    if (mode === "room" && room.hostActive && !room.hostOnPhone){
+      clearTimeout(V3.resultTimer);
+      // TV 방 대전: '한 판 더!'를 누를 시간을 넉넉히(9초) 준 뒤 대기실로 돌아간다
+      V3.resultTimer = setTimeout(() => { if (mode === "room" && roundOver) v3TvReturnToLobby(); }, V36.result.lobbyDelay);
+    }
+  } catch (e) {}
+  return r;
+};
+
+/* ============================================================================
+   16·18·19) 시작/종료 흐름 끼워 넣기
+   ============================================================================ */
+const V36_TEAMBATTLE_BASE = !!options.teamBattle;
+const _v36_startRound = startRound;
+startRound = function(){
+  try {
+    if (round === 1 || V36.series.done) v36ResetSeries();
+    v36ClearRush();
+    V36.voice.lastLeader = "";
+    const crown = $("v36ResultCrown"); if (crown) crown.classList.remove("show");
+    const ser = $("v36ResultSeries"); if (ser) ser.textContent = "";
+    document.body.classList.remove("v36-fw");
+    const fw = $("v36Fireworks"); if (fw) fw.style.display = "none";
+  } catch (e) {}
+  const r = _v36_startRound.apply(this, arguments);
+  try { v36AfterStartRound(); } catch (e) {}
+  return r;
+};
+function v36AfterStartRound(){
+  if (!players || !players.length) return;
+  if (mode === "room"){
+    const tm = v36TeamMode();
+    if (tm === "2:2" && players.length >= 4) options.teamBattle = true;       // 기존 2:2 팀 승리 판정 사용
+    else if (tm !== "off") options.teamBattle = false;                        // 1vs·3명 이하는 자체 판정(die 훅)
+    else options.teamBattle = V36_TEAMBATTLE_BASE;
+  }
+  players.forEach(pl => { try { v36ApplyPlayerEasy(pl); } catch (e) {} });
+  try { v36UpdateTeamChips(); } catch (e) {}
+  V36.rush.nextAt = v36ItemRushOn() ? Date.now() + V36.rush.interval : 0;
+  const nr = $("nextRoundBtn"); if (nr && nr.textContent.indexOf("한 판 더") < 0) nr.textContent = "🔥 한 판 더!";
+  V36.roundStartedAt = Date.now();
+}
+const _v36_buildGameDom = buildGameDom;
+buildGameDom = function(){
+  const r = _v36_buildGameDom.apply(this, arguments);
+  try {
+    if (players && players.length){
+      players.forEach(pl => { try { v36ApplyPlayerEasy(pl); } catch (e) {} });
+      v36UpdateTeamChips();
+    }
+  } catch (e) {}
+  return r;
+};
+const _v36_updateSide = updateSide;
+updateSide = function(pl){
+  const r = _v36_updateSide.apply(this, arguments);
+  const now = performance.now();
+  if (!V36._teamUiAt || now - V36._teamUiAt > 250){
+    V36._teamUiAt = now;
+    if (players && players.length){ try { v36UpdateTeamChips(); } catch (e) {} }
+  }
+  return r;
+};
+const _v36_v3UpdateNamePlates = v3UpdateNamePlates;
+v3UpdateNamePlates = function(){
+  const r = _v36_v3UpdateNamePlates.apply(this, arguments);
+  try { if (players && players.length) v36UpdateTeamChips(); } catch (e) {}
+  return r;
+};
+const _v36_updateWinLabel = updateWinLabel;
+updateWinLabel = function(){
+  const r = _v36_updateWinLabel.apply(this, arguments);
+  try {
+    if (v36TeamMode() !== "off" && players && players.length){
+      const wl = $("winLabel");
+      if (wl){
+        let w0 = 0, w1 = 0;
+        players.forEach((p, i) => { if (v36TeamOf(p) === 0) w0 += wins[i] || 0; else if (v36TeamOf(p) === 1) w1 += wins[i] || 0; });
+        wl.textContent = v36TeamMeta(0).ico + " " + w0 + " : " + w1 + " " + v36TeamMeta(1).ico;
+      }
+    }
+  } catch (e) {}
+  return r;
+};
+const _v36_onGameEvent = onGameEvent;
+onGameEvent = function(pl, opp, e){
+  const r = _v36_onGameEvent.apply(this, arguments);
+  try { v36AfterGameEvent(pl, opp, e); } catch (err) {}
+  return r;
+};
+function v36AfterGameEvent(pl, opp, e){
+  if (!e || !pl) return;
+  if (e.kind === "clear" && pl.human && v36TeamMode() !== "off" && players && players.length >= 2){
+    const team = v36TeamOf(pl);
+    const now = Date.now();
+    if (team >= 0 && (e.lines >= 2 || (e.combo || 0) >= 2) && now - (V36.team.lastAt || 0) > 1400){
+      const txt = e.lines >= 4 ? "테트리스!" : (e.combo >= 2 ? (e.combo + "콤보!") : (e.lines + "줄!"));
+      v36TeamCheer(team, txt);
+    }
+  }
+  // 22) 가족 음성 응원은 사람 플레이어 이벤트에만 (컴퓨터 상대 하드드롭·줄 지우기에는 조용히)
+  if (pl.human && V36.voice.on && voiceOn){
+    if (e.kind === "clear"){
+      if (e.lines >= 4) v36Speak("테트리스!", "tetris");
+      else if ((e.combo || 0) >= 2) v36Speak("콤보!", "combo");
+      else if (e.lines >= 3) v36Speak("나이스!", "nice");
+      v36CheckReversal(pl);
+    } else if (e.kind === "harddrop"){
+      if ((e.distance || 0) >= 10) v36Speak("나이스!", "nice");
+    } else if (e.kind === "ko"){
+      v36Speak("아이고!", "aigo");
+    }
+  }
+}
+const _v36_startMatch = startMatch;
+startMatch = function(){
+  try { options.teamBattle = V36_TEAMBATTLE_BASE; } catch (e) {}
+  return _v36_startMatch.apply(this, arguments);
+};
+const _v36_v3TvReturnToLobby = v3TvReturnToLobby;
+v3TvReturnToLobby = function(){
+  const r = _v36_v3TvReturnToLobby.apply(this, arguments);
+  try {
+    v36ResetSeries(); v36ClearRush();
+    options.teamBattle = V36_TEAMBATTLE_BASE;
+    if (players) players.forEach(pl => { if (pl && pl.els && pl.els.col) pl.els.col.classList.remove("v36-winner"); });
+  } catch (e) {}
+  return r;
+};
+const _v36_roomLeaveAll = roomLeaveAll;
+roomLeaveAll = function(){
+  const r = _v36_roomLeaveAll.apply(this, arguments);
+  try {
+    v36ClearRush(); v36ResetSeries();
+    options.teamBattle = V36_TEAMBATTLE_BASE;
+    V36.spec = false; document.body.classList.remove("v36-spectator");
+    const c = $("v36ResultCrown"); if (c) c.classList.remove("show");
+    const s = $("v36ResultSeries"); if (s) s.textContent = "";
+  } catch (e) {}
+  return r;
+};
+
+/* ============================================================================
+   20) 테마 저장 · 미리보기 칩 · 스냅샷 th
+   ============================================================================ */
+const _v36_applyBackground = applyBackground;
+applyBackground = function(){
+  const r = _v36_applyBackground.apply(this, arguments);
+  try {
+    if (prefs && prefs.theme) localStorage.setItem(V36_THEME_LS, prefs.theme);
+    v36RefreshThemeChips();
+  } catch (e) {}
+  return r;
+};
+function v36RefreshThemeChips(){
+  document.querySelectorAll("#v36ThemeChips [data-v36theme]").forEach(b => {
+    const on = b.getAttribute("data-v36theme") === prefs.theme;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+  });
+}
+function v36BuildThemeChips(){
+  const box = $("v36ThemeChips"); if (!box) return;
+  box.innerHTML = "";
+  V36_THEME_KEYS.forEach(k => {
+    const t = THEME_DEFS[k]; if (!t) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "v36-theme-chip"; b.dataset.v36theme = k;
+    b.setAttribute("aria-pressed", "false");
+    const sw = document.createElement("span"); sw.className = "v36-theme-sw";
+    if (t.cssBg) sw.style.backgroundImage = t.cssBg;
+    else if (t.sky) sw.style.backgroundImage = "linear-gradient(180deg," + t.sky[0] + "," + t.sky[1] + " 55%," + t.sky[2] + ")";
+    const nm = document.createElement("span"); nm.className = "v36-theme-nm"; nm.textContent = V36_THEME_SHORT[k] || t.name || k;
+    b.append(sw, nm);
+    box.appendChild(b);
+  });
+  v36RefreshThemeChips();
+}
+function v36SetTheme(id, silent){
+  if (!THEME_DEFS[id]) return false;
+  prefs.theme = id;
+  try { localStorage.setItem(V36_THEME_LS, id); } catch (e) {}
+  try { applyBackground(); } catch (e) {}
+  v36RefreshThemeChips();
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return true;
+}
+const _v36_buildRoomSnapshot = buildRoomSnapshot;
+buildRoomSnapshot = function(pl, i, withBoard){
+  const snap = _v36_buildRoomSnapshot.apply(this, arguments);
+  try {
+    if (snap && typeof snap === "object"){
+      // v3.4.3 의 th 계산(20줄마다 배경 회전 cycle 포함)을 그대로 둔다 — 없을 때만 보충
+      if (!snap.th || !THEME_DEFS[snap.th]){
+        const thKey = resolveTheme(round, 0);
+        if (typeof thKey === "string" && THEME_DEFS[thKey]) snap.th = thKey;
+      }
+      snap.ro = roundOver ? 1 : 0; // v3.6 (19): 판 종료 직후 스냅샷 — 폰이 결과 화면을 유지하게
+    }
+  } catch (e) {}
+  return snap;
+};
+
+/* ============================================================================
+   15·16·18·19) 방장 메뉴 확장 + TV cfg 반영
+   ============================================================================ */
+function v36SyncHmFromCfg(){
+  const c = (room && room.cfg) || {};
+  V36.hm.team = (c.team === "2:2" || c.team === "1vs") ? c.team : "off";
+  V36.hm.easy = Array.isArray(c.easy) ? c.easy.slice() : [];
+  V36.hm.itemRush = !!c.itemRush;
+  V36.hm.series = c.series === 3 ? 3 : 1;
+}
+function v36RenderHostMenuExtras(){
+  const panel = $("v36HmPanel"); if (!panel) return;
+  const hm = V36.hm;
+  panel.querySelectorAll("[data-v36team]").forEach(b => { const on = b.getAttribute("data-v36team") === hm.team; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  panel.querySelectorAll("[data-v36series]").forEach(b => { const on = (+b.getAttribute("data-v36series")) === hm.series; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  const it = $("v36HmItemToggle");
+  if (it){ it.setAttribute("aria-pressed", String(!!hm.itemRush)); it.textContent = hm.itemRush ? "켜짐 🎁" : "꺼짐"; }
+  const list = $("v36HmEasyList");
+  if (list){
+    const ps = (room.players || []).slice().sort((a, b) => (a.idx || 0) - (b.idx || 0));
+    list.innerHTML = "";
+    if (!ps.length){ const sp = document.createElement("span"); sp.className = "v36-hm-note"; sp.textContent = "참가자가 입장하면 여기서 켜고 끌 수 있어요"; list.appendChild(sp); }
+    ps.forEach(p => {
+      const on = hm.easy.indexOf(p.rid) >= 0;
+      const b = document.createElement("button"); b.type = "button";
+      b.className = "v36-easy-chip" + (on ? " on" : ""); b.dataset.rid = p.rid;
+      b.setAttribute("aria-pressed", String(on));
+      b.innerHTML = '<span class="v36-ez-nm">' + ((p.idx != null ? (p.idx + 1) + "P " : "") + String(p.nick || "").replace(/[<>&]/g, "") + (p.rid === room.rid ? " (나)" : "") + " 🛡") + "</span>";
+      list.appendChild(b);
+    });
+  }
+  const st = $("v36HmNote");
+  if (st){
+    const countTxt = { "2:2": "2:2 — 1P·3P 🔴레드 vs 2P·4P 🔵블루 (4명 권장)", "1vs": "1 vs 가족 — 1P 🔴아빠팀 vs 나머지 🔵가족팀" }[hm.team] || "개인전 — 모두가 서로 공격해요";
+    st.textContent = "⚔️ " + countTxt + " · 🛡 쉬움 " + (hm.easy.length ? hm.easy.length + "명" : "없음") + " · 🎁 아이템 " + (hm.itemRush ? "켜짐" : "꺼짐") + " · 🏆 " + (hm.series === 3 ? "3판 2선승" : "단판");
+  }
+}
+const _v36_v3ShowHostMenu = v3ShowHostMenu;
+v3ShowHostMenu = function(){
+  try { v36SyncHmFromCfg(); } catch (e) {}
+  const r = _v36_v3ShowHostMenu.apply(this, arguments);
+  try { v36RenderHostMenuExtras(); } catch (e) {}
+  return r;
+};
+/* v3.6.0 (보완 3): 방장 메뉴 하단 준비 문구 — 팀전이거나 3인 이상이면 '둘이 대전 (4/2)' 같은 어색한 표기를
+   '2:2 팀전 준비 완료 (4명)', '1 vs 가족 준비 완료 (4명)', '여럿이 대전 준비 완료 (N명)'으로 자연스럽게 바꾼다. */
+function v36HmReadyStatus(){
+  const hs = $("hmStatus"); if (!hs || !room) return false;
+  if (room.over || room.phase === "playing" || room.phase === "result") return false;
+  const hm = V3.hm || {};
+  if (!hm.mode || hm.mode === "solo") return false;
+  let team = (V36.hm && V36.hm.team) || (room.cfg && room.cfg.team) || "off";
+  if (team !== "2:2" && team !== "1vs") team = "off";
+  const count = (room.players || []).filter(p => p && p.nick != null).length;
+  const target = hm.mode === "duo" ? 2 : Math.max(3, +hm.trioCount || 3);
+  if (room.phase === "waiting"){
+    if (team !== "off"){
+      hs.textContent = (team === "2:2" ? "2:2 팀전" : "1 vs 가족") + " · " + target + "P 입장을 기다리는 중 (" + count + "/" + target + ") — ▶를 한 번 더 누르면 지금 인원으로 바로 시작!";
+      return true;
+    }
+    return false;
+  }
+  if (count < target) return false;   // 아직 인원이 덜 찼으면 기본 안내문 유지
+  let txt;
+  if (team === "2:2") txt = "2:2 팀전 준비 완료 (" + count + "명" + (count === 4 ? "" : " · 4명 권장") + ") — ▶ 게임 시작!";
+  else if (team === "1vs") txt = "1 vs 가족 준비 완료 (" + count + "명) — ▶ 게임 시작!";
+  else if (count >= 3) txt = "여럿이 대전 준비 완료 (" + count + "명) — ▶ 게임 시작!";
+  else txt = "👥 둘이 대전 준비 완료 (" + count + "명) — ▶ 게임 시작!";
+  hs.textContent = txt;
+  return true;
+}
+const _v36_v3RenderHostMenu = v3RenderHostMenu;
+v3RenderHostMenu = function(){
+  const r = _v36_v3RenderHostMenu.apply(this, arguments);
+  try {
+    v36RenderHostMenuExtras();
+    const st = $("hmStart");
+    if (room && room.over && !room.hostOnPhone){
+      if (st) st.textContent = "🔥 한 판 더!";
+      const hs = $("hmStatus");
+      if (hs) hs.textContent = "🏆 판이 끝났어요! 🔥 한 판 더! 를 누르면 같은 방·설정 그대로 바로 새 판이 시작돼요"
+        + (V36.result.lastSummary ? (" · " + V36.result.lastSummary) : "");
+    } else if (st && st.textContent.indexOf("한 판 더") >= 0){
+      st.textContent = "▶ 게임 시작!";
+    }
+    if (!(room && room.over)) v36HmReadyStatus();
+  } catch (e) {}
+  return r;
+};
+function v3SendHostCfg(){
+  const hm = V3.hm;
+  const target = hm.mode === "solo" ? 1 : hm.mode === "duo" ? 2 : hm.trioCount;
+  const s = V36.hm;
+  phoneSend({ t: "cfg", mode: hm.mode, target, speed: hm.speed, level: hm.level,
+    team: s.team || "off", easy: (s.easy || []).slice(), itemRush: !!s.itemRush, series: s.series === 3 ? 3 : 1 });
+}
+function v3ApplyHostCfg(msg){
+  const mode2 = ["solo", "duo", "trio"].indexOf(msg.mode) >= 0 ? msg.mode : "duo";
+  const target = mode2 === "solo" ? 1 : mode2 === "duo" ? 2 : Math.max(3, Math.min(5, +msg.target || 3));
+  const speed = Math.max(0.3, Math.min(1.5, +msg.speed || 1));
+  const level = Math.max(1, Math.min(10, +msg.level || 1));
+  const team = (msg.team === "2:2" || msg.team === "1vs") ? msg.team : "off";
+  const easy = Array.isArray(msg.easy) ? msg.easy.filter(x => typeof x === "string").slice(0, 5) : [];
+  const itemRush = !!msg.itemRush;
+  const series = (+msg.series === 3) ? 3 : 1;
+  room.cfg = { mode: mode2, target, speed, level, team, easy, itemRush, series };
+  tvHostBroadcastRoster();
+  try {
+    if (room.hostActive && !room.hostOnPhone && V3.screen === "game" && players && players.length){
+      players.forEach(pl => { try { v36ApplyPlayerEasy(pl); } catch (e) {} });
+      v36UpdateTeamChips();
+    }
+  } catch (e) {}
+  if (!room.hostOnPhone) v3MaybeAutoStart();
+}
+function v36BindHostPanel(){
+  const panel = $("v36HmPanel"); if (!panel || panel.dataset.v36Bound) return;
+  panel.dataset.v36Bound = "1";
+  panel.addEventListener("click", (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!t || !panel.contains(t)) return;
+    try { sound.ensure(); sound.click(); } catch (e) {}
+    if (t.hasAttribute("data-v36team")){ V36.hm.team = t.getAttribute("data-v36team") || "off"; }
+    else if (t.hasAttribute("data-v36series")){ V36.hm.series = (+t.getAttribute("data-v36series") === 3) ? 3 : 1; }
+    else if (t.id === "v36HmItemToggle"){ V36.hm.itemRush = !V36.hm.itemRush; }
+    else if (t.classList.contains("v36-easy-chip")){
+      const rid = t.dataset.rid || ""; if (!rid) return;
+      const i = V36.hm.easy.indexOf(rid);
+      if (i >= 0) V36.hm.easy.splice(i, 1); else V36.hm.easy.push(rid);
+    } else return;
+    try { v3SendHostCfg(); } catch (e) {}
+    try { v3RenderHostMenu(); } catch (e) {}
+  });
+}
+
+/* ============================================================================
+   17·21·22) 폰 상태 · 설정 토글 · 초기화
+   ============================================================================ */
+const _v36_showScreen = showScreen;
+showScreen = function(name){
+  const r = _v36_showScreen.apply(this, arguments);
+  try {
+    if (name !== "remote"){ V36.spec = false; document.body.classList.remove("v36-spectator"); }
+    if (name === "home"){ try { v36RefreshSettingsUi(); } catch (e) {} }
+  } catch (e) {}
+  return r;
+};
+const _v36_phoneOnState = phoneOnState;
+phoneOnState = function(snap){
+  const r = _v36_phoneOnState.apply(this, arguments);
+  try {
+    if (snap && V3.screen === "remote") v36SetSpectator(!!(snap.a === 0) || !!room.over, (snap.a === 0) ? "ko" : "over");
+  } catch (e) {}
+  return r;
+};
+const _v36_phoneOnStart = phoneOnStart;
+phoneOnStart = function(env){
+  const r = _v36_phoneOnStart.apply(this, arguments);
+  try { V36.spec = false; document.body.classList.remove("v36-spectator"); } catch (e) {}
+  return r;
+};
+const _v36_phoneOnOver = phoneOnOver;
+phoneOnOver = function(env){
+  const r = _v36_phoneOnOver.apply(this, arguments);
+  try { if (V3.screen === "remote") v36SetSpectator(true, "over"); } catch (e) {}
+  return r;
+};
+const _v36_phoneOnLobby = phoneOnLobby;
+phoneOnLobby = function(env){
+  const r = _v36_phoneOnLobby.apply(this, arguments);
+  try { room.over = false; V36.result.lastSummary = ""; } catch (e) {}
+  return r;
+};
+function v36SetTrail(on, silent){
+  V36.fx.trail = !!on;
+  try { localStorage.setItem(V36_TRAIL_LS, V36.fx.trail ? "1" : "0"); } catch (e) {}
+  if (!V36.fx.trail && players) players.forEach(pl => { if (pl && pl.view && pl.view.trails) pl.view.trails.length = 0; });
+  const b = $("v36TrailToggle");
+  if (b){ b.setAttribute("aria-pressed", String(V36.fx.trail)); b.textContent = V36.fx.trail ? "켜짐 ✨" : "꺼짐"; }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return V36.fx.trail;
+}
+function v36SetVoicePack(on, silent){
+  V36.voice.on = !!on;
+  try { localStorage.setItem(V36_VOICE_LS, V36.voice.on ? "1" : "0"); } catch (e) {}
+  if (!V36.voice.on){ try { if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel(); } catch (e) {} }
+  const b = $("v36VoicePackToggle");
+  if (b){ b.setAttribute("aria-pressed", String(V36.voice.on)); b.textContent = V36.voice.on ? "켜짐 🗣" : "꺼짐"; }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} if (V36.voice.on && !silent) v36Speak("나이스!", "nice", true); }
+  return V36.voice.on;
+}
+function v36SetItemRushLocal(on, silent){
+  V36.rush.local = !!on;
+  try { localStorage.setItem(V36_ITEM_LS, V36.rush.local ? "1" : "0"); } catch (e) {}
+  if (!V36.rush.local) v36ClearRush();
+  const b = $("v36ItemRushToggle");
+  if (b){ b.setAttribute("aria-pressed", String(V36.rush.local)); b.textContent = V36.rush.local ? "켜짐 🎁" : "꺼짐"; }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return V36.rush.local;
+}
+function v36RefreshSettingsUi(){
+  v36RefreshThemeChips();
+  const tb = $("v36TrailToggle"); if (tb){ tb.setAttribute("aria-pressed", String(V36.fx.trail)); tb.textContent = V36.fx.trail ? "켜짐 ✨" : "꺼짐"; }
+  const vb = $("v36VoicePackToggle"); if (vb){ vb.setAttribute("aria-pressed", String(V36.voice.on)); vb.textContent = V36.voice.on ? "켜짐 🗣" : "꺼짐"; }
+  const ib = $("v36ItemRushToggle"); if (ib){ ib.setAttribute("aria-pressed", String(V36.rush.local)); ib.textContent = V36.rush.local ? "켜짐 🎁" : "꺼짐"; }
+  document.querySelectorAll("#v36SettingsPanel [data-v36series]").forEach(b => {
+    const on = (+b.getAttribute("data-v36series")) === (V36.series.localTarget === 3 ? 3 : 1);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+  });
+}
+function v36BindSettings(){
+  const panel = $("v36SettingsPanel"); if (!panel || panel.dataset.v36Bound) return;
+  panel.dataset.v36Bound = "1";
+  panel.addEventListener("click", (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!t || !panel.contains(t)) return;
+    if (t.dataset.v36theme){ v36SetTheme(t.dataset.v36theme); return; }
+    if (t.id === "v36TrailToggle"){ v36SetTrail(!V36.fx.trail); return; }
+    if (t.id === "v36VoicePackToggle"){ v36SetVoicePack(!V36.voice.on); return; }
+    if (t.id === "v36ItemRushToggle"){ v36SetItemRushLocal(!V36.rush.local); return; }
+    if (t.hasAttribute("data-v36series")){
+      V36.series.localTarget = (+t.getAttribute("data-v36series") === 3) ? 3 : 1;
+      try { localStorage.setItem(V36_SERIES_LS, String(V36.series.localTarget)); } catch (e) {}
+      v36RefreshSettingsUi();
+      try { sound.ensure(); sound.click(); } catch (e) {}
+    }
+  });
+}
+function v36BindEmojiBar(){
+  const bar = $("v36EmojiBar"); if (!bar || bar.dataset.v36Bound) return;
+  bar.dataset.v36Bound = "1";
+  const fire = (ev) => {
+    const b = ev.target && ev.target.closest ? ev.target.closest(".v36-emoji-btn") : null;
+    if (!b) return;
+    ev.preventDefault();
+    v36PhoneEmote(b.getAttribute("data-emoji") || "");
+  };
+  bar.addEventListener("click", fire);
+}
+let V36_TICK = 0;
+function v36StartTicker(){ if (V36_TICK) return; V36_TICK = setInterval(() => { try { v36RushTick(); } catch (e) {} }, 200); }
+
+(function v36Init(){
+  window.__tetrisVersion = V36_VERSION;
+  try {
+    const th = localStorage.getItem(V36_THEME_LS);
+    if (th && THEME_DEFS[th]){ prefs.theme = th; try { applyBackground(); } catch (e) {} }
+    V36.fx.trail = localStorage.getItem(V36_TRAIL_LS) !== "0";
+    V36.voice.on = localStorage.getItem(V36_VOICE_LS) !== "0";
+    V36.rush.local = localStorage.getItem(V36_ITEM_LS) === "1";
+    V36.series.localTarget = localStorage.getItem(V36_SERIES_LS) === "3" ? 3 : 1;
+    const stk = localStorage.getItem(V36_STREAK_LS);
+    if (stk){ const o = JSON.parse(stk); if (o && o.name){ V36.streak.name = String(o.name); V36.streak.count = Math.max(0, +o.count || 0); } }
+  } catch (e) {}
+  try { v36BuildThemeChips(); } catch (e) {}
+  try { v36BindSettings(); } catch (e) {}
+  try { v36BindHostPanel(); } catch (e) {}
+  try { v36BindEmojiBar(); } catch (e) {}
+  try { v36RefreshSettingsUi(); } catch (e) {}
+  try { v36StartTicker(); } catch (e) {}
+  // 결과 화면 '한 판 더!' 라벨 (v3.6 19)
+  try { const nr = $("nextRoundBtn"); if (nr) nr.textContent = "🔥 한 판 더!"; } catch (e) {}
+  try {
+    const prevDbg3 = window.__tetrisRoomDebug;
+    window.__tetrisRoomDebug = () => Object.assign(prevDbg3 ? prevDbg3() : {}, {
+      v36: V36_VERSION,
+      easyRids: v36EasyRids(), team: v36TeamMode(), itemRushOn: v36ItemRushOn(),
+      rush: { on: V36.rush.on, nextAt: V36.rush.nextAt, interval: V36.rush.interval, fired: V36.rush.fired, lastKind: V36.rush.lastKind, effects: Object.keys(V36.rush.effects) },
+      emotes: { shots: V36.emotes.shots, dropped: V36.emotes.dropped, droppedCap: V36.emotes.droppedCap, droppedRate: V36.emotes.droppedRate, droppedCooldown: V36.emotes.droppedCooldown, active: V36.emotes.active, maxActive: V36.emotes.maxActive, total: V36.emotes.total },
+      fx: { trail: V36.fx.trail, shakes: V36.fx.shakes, skipped: V36.fx.skipped },
+      voice: { on: V36.voice.on, fallback: V36.voice.fallback, last: V36.voice.log[V36.voice.log.length - 1] || null },
+      series: { target: V36.series.target, localTarget: V36.series.localTarget, wins: Object.assign({}, V36.series.wins), done: V36.series.done, rounds: V36.series.rounds },
+      streak: Object.assign({}, V36.streak),
+      result: Object.assign({}, V36.result),
+      theme: prefs.theme, spectator: V36.spec,
+    });
+  } catch (e) {}
+  window.__v36Item = { trigger: v36ItemTrigger, clear: v36ClearRush, tick: v36RushTick, items: V36_ITEMS };
+  window.__v36Team = { of: v36TeamOf, mode: v36TeamMode, score: v36TeamScore };
 })();
 
 </script>
