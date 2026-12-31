@@ -51,6 +51,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex,nofollow" />
+<meta name="version" content="v3.5.0" />
 <link rel="icon" href="data:," />
 <link rel="preload" as="image" href="assets/bg-kid-dino-tall.webp" media="(orientation: portrait)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/bg-kid-dino-wide.webp" media="(orientation: landscape)" fetchpriority="high" />
@@ -2095,6 +2096,149 @@
   }
   #screen-game[data-mode="trio"] .side-panel .score-box .lines-value { font-variant-numeric: tabular-nums; }
 
+
+  /* ============================================================
+     v3.5.0 (1단계 7건) 스타일
+     11 최근 방 다시 입장 · 12 이모지 닉네임 칩 · 13 방장 넘기기/내보내기
+     14 버튼 크기 3단계 · 29 야간 저눈부심 모드 + BGM 볼륨
+     (기존 규칙 뒤에 덧붙여 '보통/낮' 설정에서는 v3.4.3 과 픽셀 동일)
+     ============================================================ */
+  .v35-ver { align-self: center; text-align: center; font-size: .64rem; font-weight: 800; color: #e2e8f0; letter-spacing: .02em; line-height: 1.3; padding: 2px 10px; border-radius: 999px; background: rgba(6,18,44,.74); border: 1px solid rgba(255,255,255,.16); }
+  .v35-ver-tv { margin: 0; font-size: clamp(.58rem, 1vh, .85rem); font-weight: 800; color: #93c5fd; opacity: .72; text-align: right; line-height: 1.2; }
+
+  /* ---------- 11) 최근 방 다시 입장 배너 (폰 홈 · 홈을 가리지 않게 한 줄) ---------- */
+  .v35-recent { display: flex; align-items: center; gap: 8px; padding: 5px 8px 5px 11px; border-radius: 16px;
+    background: linear-gradient(100deg, rgba(8,44,52,.90), rgba(10,30,66,.90));
+    border: 1px solid rgba(110,231,183,.75); box-shadow: 0 4px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.14); }
+  .v35-recent.hidden { display: none; }
+  .v35-recent-txt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; font-size: .84rem; font-weight: 800; color: #e0f2fe; }
+  .v35-recent-txt b { flex: none; color: #a7f3d0; font-size: .72rem; letter-spacing: .05em; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+  .v35-recent-code { flex: none; font-size: 1.32rem; color: #fde047; letter-spacing: .09em; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  .v35-recent-name { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .v35-recent-go { flex: none; min-height: 2rem; padding: .25rem .7rem; border-radius: 12px; border: 1px solid #a7f3d0; color: #052e16; font-weight: 900; font-size: .88rem;
+    background: linear-gradient(180deg,#6ee7b7,#10b981); box-shadow: 0 4px 0 rgba(0,0,0,.35); touch-action: manipulation; white-space: nowrap; }
+  .v35-recent-go:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .v35-recent-x { flex: none; width: 1.9rem; height: 1.9rem; min-height: 0; padding: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: rgba(15,23,42,.6); color: #e2e8f0; font-weight: 900; font-size: .78rem; touch-action: manipulation; }
+  .v35-home-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 80; max-width: 92%; padding: .5rem .95rem; border-radius: 999px;
+    background: rgba(127,29,29,.95); border: 2px solid #fecaca; color: #fff; font-weight: 900; font-size: .9rem; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,.5); pointer-events: none; }
+  .v35-home-toast.hidden { display: none; }
+
+  /* ---------- 12) 이모지 닉네임 칩 ---------- */
+  .v35-nick-chips { display: flex; gap: 5px; flex-wrap: nowrap; justify-content: space-between; }
+  .v35-nick-chip { flex: 1 1 auto; min-height: 1.9rem; padding: .16rem .4rem; border-radius: 999px; border: 1px solid rgba(125,211,252,.5); background: rgba(8,26,58,.66);
+    color: #e0f2fe; font-weight: 900; font-size: .8rem; white-space: nowrap; touch-action: manipulation; }
+  .v35-nick-chip.on { background: linear-gradient(180deg,#38bdf8,#2563eb); border-color: #e0f2fe; color: #fff; box-shadow: 0 0 0 2px rgba(125,211,252,.35); }
+  .v35-nick-chip:active { transform: translateY(1px); }
+
+  /* ---------- 13) 방장 메뉴 — 참가자 관리 (방장 넘기기 · 내보내기) ---------- */
+  .v35-hm-manage { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .v35-hm-manage.hidden { display: none; }
+  .v35-hm-manage li { display: flex; align-items: center; gap: 6px; padding: 5px 7px 5px 9px; border-radius: 14px; background: rgba(8,24,52,.74); border: 1px solid rgba(255,255,255,.22); }
+  .v35-hm-manage .who { flex: 1; min-width: 0; font-size: .84rem; font-weight: 900; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v35-hm-manage .who small { color: #7dd3fc; font-size: .72rem; margin-right: 4px; }
+  .v35-hm-btn { flex: none; min-height: 2rem; padding: .25rem .55rem; border-radius: 11px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-weight: 900; font-size: .78rem; white-space: nowrap; touch-action: manipulation; }
+  .v35-hm-btn.host { background: linear-gradient(180deg,#fbbf24,#d97706); border-color: #fde68a; color: #1f1300; }
+  .v35-hm-btn.kick { background: linear-gradient(180deg,#f87171,#b91c1c); border-color: #fecaca; }
+  .v35-hm-btn:active { transform: translateY(2px); }
+  .v35-hm-manage-msg { margin: 0; min-height: 1rem; font-size: .78rem; font-weight: 800; color: #fde68a; text-align: center; }
+  .v35-hm-manage-msg:empty { display: none; }
+  /* TV 대기실 슬롯: 내보내기 ✕ */
+  .v3-slot { position: relative; }
+  .v35-slot-kick { position: absolute; top: 3px; right: 4px; width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 999px; border: 1px solid #fecaca;
+    background: rgba(170,28,28,.92); color: #fff; font-weight: 900; font-size: .72rem; line-height: 1; }
+  .v35-slot-kick:active { transform: scale(.94); }
+
+  /* ---------- 14) 버튼 크기 3단계 (폰 조작 패드) ----------
+     '보통'(normal)은 기존 v3.4.3 규칙 그대로 — 아래 large/xlarge 만 덧붙인다 */
+  body.pad-size-large #screen-remote .v3-pad-zone { gap: .22rem; padding: .14rem .26rem .24rem; }
+  body.pad-size-large #screen-remote .v3-pad-upper { padding: 0 4%; gap: .45rem; }
+  body.pad-size-large #screen-remote .v3-pad-lower { gap: .3rem; }
+  body.pad-size-large #screen-remote .v3-pad-side { gap: .25rem; }
+  body.pad-size-large #screen-remote .v3-pad-upper .v3-pad-hold { font-size: clamp(1.4rem, 7.2vmin, 3.2rem); }
+  body.pad-size-large #screen-remote .v3-pad-upper .v3-pad-soft { font-size: clamp(1.9rem, 9.4vmin, 4.2rem); }
+  body.pad-size-large #screen-remote .v3-pad-zone .v3-pad-dir { font-size: clamp(2.4rem, 14vmin, 6.6rem); }
+  body.pad-size-large #screen-remote .v3-pad-zone .v3-pad-hold { font-size: clamp(1.35rem, 6.8vmin, 3.1rem); }
+  body.pad-size-large #screen-remote .v3-pad-zone .v3-pad-hard { font-size: clamp(1.85rem, 9.6vmin, 4.5rem); }
+  body.pad-size-large #screen-remote .v3-pad-rot { font-size: clamp(1.85rem, 9.6vmin, 4.5rem); }
+  body.pad-size-large #screen-remote .v3-pad-zone button { border-radius: 26px; }
+
+  body.pad-size-xlarge #screen-remote .v3-pad-zone { gap: .08rem; padding: .05rem .1rem .08rem; }
+  body.pad-size-xlarge #screen-remote .v3-pad-upper { padding: 0 0; gap: .22rem; }
+  body.pad-size-xlarge #screen-remote .v3-pad-lower { gap: .18rem; }
+  body.pad-size-xlarge #screen-remote .v3-pad-side { gap: .12rem; }
+  body.pad-size-xlarge #screen-remote .v3-pad-upper .v3-pad-hold { font-size: clamp(1.6rem, 8.4vmin, 3.6rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-upper .v3-pad-soft { font-size: clamp(2.2rem, 11vmin, 4.8rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-dir { font-size: clamp(2.9rem, 16.6vmin, 7.8rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-hold { font-size: clamp(1.55rem, 7.8vmin, 3.5rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-hard { font-size: clamp(2.2rem, 11.4vmin, 5.2rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-rot { font-size: clamp(2.2rem, 11.4vmin, 5.2rem); }
+  body.pad-size-xlarge #screen-remote .v3-pad-zone button { border-radius: 20px; }
+  /* 세로(pad-portrait)에서도 같은 프리셋이 이기게 (v3.4 의 pad-portrait 규칙보다 뒤·구체적) */
+  body.pad-portrait.pad-size-large #screen-remote .v3-pad-upper { flex-basis: 30%; padding: 0 3%; }
+  body.pad-portrait.pad-size-xlarge #screen-remote .v3-pad-upper { flex-basis: 31%; padding: 0 0; }
+  body.pad-portrait.pad-size-xlarge #screen-remote .v3-pad-zone { gap: .08rem; padding: .05rem .1rem .1rem; }
+  /* 참가자 보드 + 패드 화면(pad-boards-on): 프리셋이 커지면 패드가 넓어지고 보드가 그만큼 줄어든다 */
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .pad-body > .v3-pad-zone { width: min(55%, 37rem); height: 100%; max-height: none; gap: 5px; padding: 4px; }
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .pad-body > .v3-pad-zone { width: min(63%, 43rem); height: 100%; max-height: none; gap: 3px; padding: 2px; }
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone button,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .v3-pad-dir,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .v3-pad-hold,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .v3-pad-hard,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .v3-pad-soft,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .v3-pad-rot { font-size: clamp(1.55rem, 6.2vmin, 3rem); }
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .rpad-left,
+  body.pad-boards-on.pad-landscape.pad-size-large #screen-remote .v3-pad-zone .rpad-right { font-size: clamp(1.95rem, 7.6vmin, 3.6rem); }
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone button,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-dir,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-hold,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-hard,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-soft,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .v3-pad-rot { font-size: clamp(1.8rem, 7.2vmin, 3.4rem); }
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .rpad-left,
+  body.pad-boards-on.pad-landscape.pad-size-xlarge #screen-remote .v3-pad-zone .rpad-right { font-size: clamp(2.2rem, 8.6vmin, 4rem); }
+  body.pad-boards-on:not(.pad-landscape).pad-size-large #screen-remote .pad-body > .v3-pad-zone { flex: 0 0 calc(var(--app-h) * 0.52); }
+  body.pad-boards-on:not(.pad-landscape).pad-size-xlarge #screen-remote .pad-body > .v3-pad-zone { flex: 0 0 calc(var(--app-h) * 0.58); }
+
+  /* ---------- 29) 야간 저눈부심 모드 ----------
+     배경 사진은 어둡게·채도를 낮추고, 화면 전체에는 옅은 먹빛 막(multiply)을 덮는다 (터치 통과) */
+  body.v35-night .bg-wrap { filter: brightness(.5) saturate(.72); }
+  body.v35-night #frame::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 70;
+    background: rgba(7,13,28,.34); mix-blend-mode: multiply; }
+  body.v35-night #screen-remote { background: linear-gradient(180deg, #0d1e3c 0%, #081428 55%, #050d1c 100%); }
+  body.v35-night .v3-tv-foot { background: rgba(4,10,22,.8); }
+  body.v35-night .v3-qr-card canvas, body.v35-night .v3-pw-card canvas#pwQr { box-shadow: 0 0 0 6px rgba(125,211,252,.28), 0 0 0 12px rgba(37,99,235,.16), 0 18px 40px rgba(0,0,0,.55); }
+
+  /* ---------- 설정 화면: BGM 볼륨 슬라이더 + 새 편의 스위치 ---------- */
+  .v35-bgmvol { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .v35-bgmvol-lbl { font-size: .9rem; font-weight: 800; color: #dbeafe; }
+  .v35-bgmvol-lbl b { color: #fde047; font-variant-numeric: tabular-nums; }
+  .v35-range-wrap { display: flex; align-items: center; gap: 8px; }
+  .v35-range-wrap span { font-size: 1rem; flex: none; line-height: 1; }
+  #v35BgmVol { flex: 1; min-width: 0; height: 2.2rem; accent-color: #38bdf8; }
+  .v35-set-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.14); }
+  .v35-set-row:last-child { border-bottom: none; }
+  .v35-set-row.v35-set-col { flex-direction: column; align-items: stretch; gap: 8px; }
+  .v35-set-lbl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .v35-set-lbl b { font-size: .95rem; color: #e0f2fe; }
+  .v35-set-lbl small { font-size: .76rem; color: #93c5fd; font-weight: 700; line-height: 1.3; }
+  .v35-toggle { flex: none; min-height: 2.3rem; min-width: 4.4rem; padding: .3rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); font-weight: 900; font-size: .86rem; color: #fff; background: rgba(71,85,105,.9); touch-action: manipulation; }
+  .v35-toggle[aria-pressed="true"] { background: linear-gradient(180deg,#34d399,#059669); border-color: #a7f3d0; color: #052e16; }
+  .v35-chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .v35-chip { flex: 1 1 0; min-height: 2.6rem; padding: .3rem .6rem; border-radius: 14px; border: 2px solid rgba(255,255,255,.28); background: rgba(15,34,68,.8); color: #cbd5e1; font-weight: 900; font-size: .95rem; touch-action: manipulation; }
+  .v35-chip.on { background: linear-gradient(160deg,#06b6d4,#2563eb 60%,#7c3aed); border-color: #a5f3fc; color: #fff; }
+
+  /* ---------- 설정 → 소리 카드 4버튼 여백 보정 (v3.5.0) ----------
+     .sound-toggles 의 좁은 폰 규칙(flex:1 1 0; min-width:0)과 .v3-sound-row button 의 좌우 패딩(.8rem)이
+     겹쳐 390·360 폭에서 글씨가 버튼 테두리에 닿고, 오른쪽 '진동 테스트' 버튼이 카드 오른쪽 끝에 바짝 붙던 문제.
+     설정 화면의 소리 카드 안에서만: 버튼을 글자 너비에 맞춰(한 줄 유지) 테두리 안쪽 여유를 두고,
+     줄 오른쪽에 10px 여백을 둬서 마지막 버튼이 카드 오른쪽 안쪽에 여유 있게 들어가게 한다.
+     (다른 화면의 소리 버튼·나머지 규칙은 그대로) */
+  #homeSettings .v3-sound-row { padding-right: 10px; }
+  @media (max-width: 640px) {
+    #homeSettings .v3-sound-row { flex: none; flex-wrap: nowrap; gap: 5px; padding-right: 10px; justify-content: space-between; }
+    #homeSettings .v3-sound-row button { flex: 1 1 auto; min-width: 0; padding: .5rem .34rem; font-size: clamp(.66rem, 3.1vw, .84rem); }
+  }
+
 </style>
 </head>
 <body>
@@ -2130,6 +2274,7 @@
           <ol class="v3-slots" id="tvSlotList"></ol>
           <p class="v3-banner hidden" id="tvLobbyBanner"></p>
           <p class="v3-hint" id="tvRoomHint">폰으로 QR을 찍으면 바로 연결돼요 · 먼저 들어온 폰이 방장(1P)이에요</p>
+          <p class="v35-ver-tv" id="v35VerTv">v3.5.0</p>
         </div>
       </div>
       <div class="v3-diag" id="tvDiagBadge" aria-live="off"></div>
@@ -2147,6 +2292,12 @@
         <div class="v3-brand font-display">TETRIS <span>대전</span></div>
         <p class="v3-ph-sub">TV·친구 폰과 연결해서 함께 대전!</p>
       </header>
+      <!-- v3.5 (11): 최근 방 다시 입장 — 새로고침해도 방 코드를 다시 치지 않고 같은 자리로 -->
+      <div class="v35-recent hidden" id="v35Recent" role="region" aria-label="최근 방 다시 입장">
+        <span class="v35-recent-txt"><b id="v35RecentLbl">최근 방</b><span class="v35-recent-code font-display" id="v35RecentCode">----</span><span class="v35-recent-name" id="v35RecentName"></span></span>
+        <button type="button" class="v35-recent-go font-display" id="v35RecentGo">다시 입장 ▶</button>
+        <button type="button" class="v35-recent-x" id="v35RecentX" aria-label="최근 방 기록 지우기" title="최근 방 기록 지우기">✕</button>
+      </div>
       <div class="v3-join-card">
         <label class="v3-join-label" for="homeCodeInput">TV·친구 폰에 뜬 <b>4자리 코드</b> 입력</label>
         <div class="v3-join-row">
@@ -2156,6 +2307,14 @@
         <div class="v3-nick-row">
           <label for="homeNickInput">닉네임</label>
           <input id="homeNickInput" type="text" maxlength="10" placeholder="플레이어1" autocomplete="off" aria-label="내 닉네임" />
+        </div>
+        <!-- v3.5 (12): 자주 쓰는 이모지 닉네임 칩 — 누르면 닉네임이 채워지고 기기에 자동 저장 -->
+        <div class="v35-nick-chips" id="homeNickChips" role="group" aria-label="자주 쓰는 닉네임 (누르면 채워져요)">
+          <button type="button" class="v35-nick-chip" data-nick="아빠👨">아빠👨</button>
+          <button type="button" class="v35-nick-chip" data-nick="엄마👩">엄마👩</button>
+          <button type="button" class="v35-nick-chip" data-nick="서율🧒">서율🧒</button>
+          <button type="button" class="v35-nick-chip" data-nick="할머니👵">할머니👵</button>
+          <button type="button" class="v35-nick-chip" data-nick="할아버지👴">할아버지👴</button>
         </div>
         <p class="v3-home-msg" id="homeJoinMsg" role="status"></p>
       </div>
@@ -2207,6 +2366,39 @@
             <button type="button" id="toggleSfx" aria-pressed="true">효과음 켜짐</button>
             <button type="button" id="toggleVoice" aria-pressed="true">응원 켜짐</button>
             <button type="button" id="vibrateTest">진동 테스트</button>
+          </div>
+          <!-- v3.5 (29): BGM 볼륨 개별 슬라이더 0~100% -->
+          <div class="v35-bgmvol" id="v35BgmVolRow">
+            <label class="v35-bgmvol-lbl" for="v35BgmVol">🎵 배경음 볼륨 <b id="v35BgmVolVal">100%</b></label>
+            <div class="v35-range-wrap">
+              <span aria-hidden="true">🔈</span>
+              <input type="range" id="v35BgmVol" min="0" max="100" step="5" value="100" aria-label="배경음 볼륨 0~100퍼센트" />
+              <span aria-hidden="true">🔊</span>
+            </div>
+          </div>
+        </section>
+        <!-- v3.5 (14·29·11·23): 화면·조작 편의 — 야간 저눈부심 · 버튼 크기 3단계 · 최근 방 자동 다시 입장 · Web Worker -->
+        <section class="panel-3d" id="v35ScreenPanel">
+          <h3 class="font-display" style="color:#c4b5fd;margin:0 0 .3rem">🌙 화면 · 조작 편의</h3>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>야간 저눈부심 모드</b><small>배경과 화면 밝기를 낮춰 밤에도 눈부심을 줄여요 (기존 테마와 함께)</small></div>
+            <button type="button" class="v35-toggle" id="v35NightToggle" aria-pressed="false">꺼짐</button>
+          </div>
+          <div class="v35-set-row v35-set-col">
+            <div class="v35-set-lbl"><b>🎛️ 버튼 크기</b><small>폰 조작 패드(가로·세로)를 보통 · 크게 · 초대형으로 — 어르신·어린이에게 초대형</small></div>
+            <div class="v35-chip-row" id="v35PadSizeChips" role="group" aria-label="버튼 크기 3단계">
+              <button type="button" class="v35-chip" data-padsize="normal">보통</button>
+              <button type="button" class="v35-chip" data-padsize="large">크게</button>
+              <button type="button" class="v35-chip" data-padsize="xlarge">초대형</button>
+            </div>
+          </div>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>최근 방 자동 다시 입장</b><small>새로고침해도 최근 방 코드로 자동 복귀 (기본 꺼짐 · 켜면 홈에서 바로 들어가요)</small></div>
+            <button type="button" class="v35-toggle" id="v35AutoRejoin" aria-pressed="false">꺼짐</button>
+          </div>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>⚡ AI 계산 분리 (Web Worker)</b><small id="v35WorkerState">컴퓨터 상대 계산을 별도 스레드에서 해요 (응답 없으면 자동 폴백)</small></div>
+            <button type="button" class="v35-toggle" id="v35WorkerToggle" aria-pressed="true">켜짐</button>
           </div>
         </section>
         <section class="panel-3d">
@@ -2336,6 +2528,9 @@
       </div>
       <div class="v3-hm-title font-display">TV 메뉴를 골라 주세요</div>
       <ol class="v3-hm-players" id="hmPlayers"></ol>
+      <!-- v3.5 (13): 참가자 관리 — 1탭 방장 넘기기 · 내보내기 -->
+      <ul class="v35-hm-manage hidden" id="hmManage" aria-label="참가자 관리 (방장 넘기기 · 내보내기)"></ul>
+      <p class="v35-hm-manage-msg" id="hmManageMsg" role="status"></p>
       <p class="v3-hm-banner hidden" id="hmBanner"></p>
       <div class="join-diag-row">
         <p class="join-diag" id="hmDiag" aria-live="off"></p>
@@ -2448,6 +2643,7 @@
       <span class="pad-id"><span class="font-display" id="remoteNick">플레이어</span><span class="conn-badge badge-wait" id="remoteBadge" title="연결 상태">⏳ 연결 중…</span></span>
       <span class="pad-stats"><b id="remoteScore">0</b><span id="remoteLines">0줄 · Lv.1</span><span id="remoteCombo">콤보 0</span></span>
       <button type="button" id="hapticBtn" aria-pressed="true" title="버튼 진동 켜기/끄기">📳 진동</button>
+      <button type="button" id="remotePadSizeBtn" title="조작 버튼 크기 바꾸기 (보통 → 크게 → 초대형)" aria-label="조작 버튼 크기: 보통">🔲 보통</button>
       <button type="button" id="remoteOriBtn" aria-label="가로·세로 조작 화면 전환">🔄 세로로</button>
     </div>
     <!-- v3.3: 방장(1P) 폰 전용 TV 원격 제어 (참가자 2P~5P 에는 보이지 않음) -->
@@ -2918,7 +3114,7 @@ class SoundEngine {
             this.sfxGain.gain.value = 0.9; // 음원 효과음은 마스터링돼 있어 크게 틀어도 리미터가 잡아 준다
             this.sfxGain.connect(compressor);
             this.bgmGain = this.ctx.createGain();
-            this.bgmGain.gain.value = 0.58; // 배경음 음원을 또렷하게 (이전 합성음보다 훨씬 크게 들린다)
+            this.bgmGain.gain.value = v35BgmBase(); // v3.5 (29): BGM 볼륨 슬라이더 0~100% 반영 (100% = 기존 0.58)
             const filter = this.ctx.createBiquadFilter();
             filter.type = "lowpass";
             filter.frequency.value = 17500; // 음원 배경음은 고음을 깎지 않는다
@@ -2979,8 +3175,8 @@ class SoundEngine {
         if (!this.ctx || !this.bgmGain) return;
         const t = this.ctx.currentTime, g = this.bgmGain.gain;
         g.cancelScheduledValues(t);
-        g.setTargetAtTime(0.24, t, 0.012);
-        g.setTargetAtTime(0.58, t + 0.24, 0.1);
+        g.setTargetAtTime(v35BgmBase() * 0.41, t, 0.012); // v3.5 (29): 0.24 = 0.58 의 41%
+        g.setTargetAtTime(v35BgmBase(), t + 0.24, 0.1);
     }
     hapticThump(delaySec, durSec, strength) {
         try {
@@ -3863,7 +4059,7 @@ class SoundEngine {
             // 쾅 소리에 잠깐 낮춰졌던 배경음 볼륨을 제자리로
             const g = this.bgmGain.gain;
             g.cancelScheduledValues(t);
-            g.setTargetAtTime(0.58, t, 0.35);
+            g.setTargetAtTime(v35BgmBase(), t, 0.35); // v3.5 (29): BGM 볼륨 슬라이더 반영
             src.onended = () => {
                 if (this.bgmSource === src) {
                     this.bgmSource = null; this.bgmSourceGain = null; this.bgmPlayingTrack = null;
@@ -5953,7 +6149,8 @@ function drawBoard(view, now){
   const danceOn = options.blockDance && !REDUCED_MOTION && view.danceUntil && now < view.danceUntil;
   const perfOn = isPerfMode();
   const flashOn = squashAge < 220 && view.lockCells.length > 0; // 착지 번쩍임
-  const staticOn = !squashOn && !danceOn && (perfOn || prefs.skin !== "animal"); // v2: 성능 모드면 모든 스킨을 한 장으로 합쳐 그린다
+  // v3.5 (24): 이중 캐시(배경·고정 보드) 합성 한 장을 매 프레임 drawImage 1번으로 — 스킨·성능 모드와 무관하게 같은 결과
+  const staticOn = !squashOn && !danceOn;
   const revealP = bgRevealProgress(game.lines);
   const p = game.current;
   // v3.3: 떨어지는 조각의 보간 위치를 먼저 갱신 (v3.2 와 같은 식 · 건너뛰기 판정에 쓴다)
@@ -6007,16 +6204,18 @@ function drawBoard(view, now){
   view._drawnOnce = true;
   window.__v33DrawCalls = (window.__v33DrawCalls || 0) + 1;
   ctx.clearRect(0, 0, W, H);
-  if (staticOn) ctx.drawImage(staticBoardLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, revealP, bhHash), 0, 0);
-  else ctx.drawImage(boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, revealP), 0, 0);
   // v3.3: 보드 클립 모양은 크기별로 한 번만 만들어 재사용
   if (view._clipKey !== W + "x" + H){ view._clipKey = W + "x" + H; view._clipPath = rrPath2D(frame, frame, bw, bh, frame * .8); }
+  if (staticOn){
+    // v3.5 (24): 배경·고정 보드 이중 오프스크린 캐시 — 블록이 쌓이거나 줄이 지워질 때/크기·테마 변경 시에만 다시 합성
+    ctx.drawImage(v35CompositeLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, revealP, bhHash, view._clipPath), 0, 0);
+  } else {
+    ctx.drawImage(boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, revealP), 0, 0);
+  }
   ctx.save();
   ctx.clip(view._clipPath);
   if (staticOn){
-    /* 배경 + 쌓인 블록을 이미 한 장으로 그렸다 */
-  } else if (!squashOn && !danceOn){
-    ctx.drawImage(settledLayer(view, W, H, frame, cell, palette, bhHash), 0, 0);
+    /* v3.5: 배경 + 쌓인 블록을 이중 캐시 합성 한 장으로 이미 그렸다 */
   } else {
     const danceSpan = danceOn ? Math.max(1, view.danceUntil - (view.danceAt || now)) : 1;
     const danceEnv = danceOn
@@ -9143,6 +9342,8 @@ const room = {
   lastPingAt: 0, rttDebug: null,
   // --- v3.4.3 원격 진단 ---
   hostDiag: null, hostDiagAt: 0, linkPath: "", linkPathAt: 0, diagAskAt: 0, needResyncAt: 0,
+  // --- v3.5 phase1 (13): 방장 넘기기 · 강제 내보내기 ---
+  hostOverride: "", kicked: null,
 };
 try { if (localStorage.getItem(ROOM_PAD_KEY) === "portrait") room.padMode = "portrait"; } catch (e) {}
 window.__tetrisRoom = room;
@@ -9401,7 +9602,8 @@ function v34PerfTick(ts){
 
 /* ---------- 공통 도우미 ---------- */
 function cleanNick(nick, idx){
-  let n = String(nick == null ? "" : nick).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 10);
+  // v3.5 (12): 이모지 닉네임이 중간에서 잘리지 않게 코드 포인트(Array.from) 단위로 10글자
+  let n = Array.from(String(nick == null ? "" : nick).replace(/[<>]/g, "").replace(/\s+/g, " ").trim()).slice(0, 10).join("");
   if (!n) n = "플레이어" + ((idx || 0) + 1);
   return n;
 }
@@ -9632,13 +9834,16 @@ function updateDiagBadges(){
   });
   try { if (typeof v34UpdateLinkWarn === "function") v34UpdateLinkWarn(); } catch (e) {}
 }
-function tvRoomNewCode(){
+function tvRoomNewCode(prefCode){
   tvRoomStopHostTransports();
   room.hostActive = true;
   room.members = []; room.roster = []; room.round = 1; room.lastStateAt = 0;
   room.inputRecv = {}; room.inputApplied = {}; room.inputDropped = 0; room.inputDropWhy = "";
-  let code;
-  do { code = String(1000 + Math.floor(Math.random() * 9000)); } while (code === room.code);
+  room.hostOverride = ""; room.kicked = null; // v3.5 (13)
+  let code = "";
+  // v3.5 (11): 최근에 연 방 코드(prefCode)로 다시 열기 — 그 코드가 사용 중이면 unavailable-id 처리에서 새 코드로 재시도
+  if (prefCode && /^[0-9]{4}$/.test(String(prefCode)) && String(prefCode) !== String(room.code || "")) code = String(prefCode);
+  if (!code) do { code = String(1000 + Math.floor(Math.random() * 9000)); } while (code === room.code);
   room.code = code;
   room.url = roomJoinUrl(code);
   room.signal = "connecting"; room.signalDetail = "";
@@ -11506,7 +11711,10 @@ function v3OnlineMembers(){
 }
 function v3HostRid(){
   const on = v3OnlineMembers();
-  return on.length ? on[0].rid : "";
+  if (!on.length) return "";
+  // v3.5 (13): 방장을 넘겼으면(hostOverride) 그 사람이 온라인일 때 방장 — 끊기면 기존 규칙(최저 idx)
+  if (room.hostOverride){ const h = on.find(m => m.rid === room.hostOverride); if (h) return h.rid; }
+  return on[0].rid;
 }
 function v3DefaultCfg(mode){
   return { mode: mode || "duo", target: mode === "solo" ? 1 : mode === "duo" ? 2 : 3, speed: 1, level: 1 };
@@ -11533,6 +11741,7 @@ function enterTvRoom(){
   if (room.hostActive || room.phoneActive || room.joined) roomLeaveAll(false);
   V3.enteringRoom = true;
   room.hostOnPhone = false; room.phase = "lobby"; room.cfg = v3DefaultCfg("duo"); room.hostRid = ""; room.banner = ""; room.lastResult = null; room.lastRound = 0;
+  room.hostOverride = ""; room.kicked = null; // v3.5 (13)
   V3.homeView = "tv";
   showScreen("home");
   v3SetHomeView("tv");
@@ -11635,6 +11844,8 @@ function tvHostHandle(rid, via, msg, conn){
   const now = Date.now();
   let mem = room.members.find(m => m.rid === rid);
   if (msg.t === "hello"){
+    // v3.5 (13): 방장이 내보낸(kick) 기기는 같은 방에 다시 못 들어온다 (다음 판 시작 때 해제)
+    if (room.kicked && room.kicked.has(rid)){ tvHostSendToRid(rid, via, conn, { t: "reject", reason: "kicked" }); return; }
     // v3.2: 로비 단계에서는 끊긴(offline·연결 없는) 유령 멤버를 정리해 그 자리를 다시 쓴다
     if (mode !== "room" && room.phase !== "playing"){
       const before = room.members.length;
@@ -11717,6 +11928,8 @@ function tvHostHandle(rid, via, msg, conn){
   if (msg.t === "start"){ if (mem.rid === v3HostRid()) v3HostHandleStartRequest(); return; }
   // v3.3: 방장(1P) 폰의 TV 원격 제어 — 방장이 아니면 무시
   if (msg.t === "ctl"){ if (mem.rid === v3HostRid()) v3TvHandleCtl(msg.a); return; }
+  // v3.5 (13): 방장(1P) 폰의 참가자 관리 — 방장 넘기기 · 내보내기 (방장이 아니면 무시)
+  if (msg.t === "hostctl"){ if (mem.rid === v3HostRid()) v35HostCtl(msg.act, msg.rid); return; }
   // v3.4.3: 폰의 원격 진단 요청 — 이 슬롯의 받음/적용/유실/상태를 그대로 돌려준다 (전송/TV제한 vs 매핑 버그 판별)
   if (msg.t === "diag"){
     const pi = (mem.playerIdx != null) ? mem.playerIdx : mem.idx;
@@ -11790,6 +12003,7 @@ function v3TvStartRoomGame(online){
   clearTimeout(V3.autoStartTimer); V3.autoStartTimer = 0;
   room.roster = online.slice(0, ROOM_MAX_PLAYERS).map(m => ({ rid: m.rid, nick: m.nick }));
   room.round = (room.lastRound || 0) + 1; round = room.round; playerCount = room.roster.length;
+  room.kicked = null; // v3.5 (13): 판이 시작되면 내보냈던 기기도 다시 들어올 수 있다
   room.phase = "playing"; room.banner = "";
   wins = Array(playerCount).fill(0);
   mode = "room"; roundOver = false; paused = false;
@@ -11806,6 +12020,7 @@ function v3TvStartNextRound(){
   if (!online.length) return;
   room.roster = online.slice(0, ROOM_MAX_PLAYERS).map(m => ({ rid: m.rid, nick: m.nick }));
   room.round = (round || 1) + 1; round = room.round;
+  room.kicked = null; // v3.5 (13)
   playerCount = room.roster.length;
   wins = wins.slice(0, playerCount); while (wins.length < playerCount) wins.push(0);
   room.phase = "playing"; room.banner = "";
@@ -12263,7 +12478,7 @@ function v3PhoneOnRoster(env){
   const isHost = !!room.hostRid && room.hostRid === room.rid;
   room.isHost = isHost;
   try { v3SyncHostCtl(); } catch (e) {}
-  if (V3.screen === "hostmenu") v3RenderHostMenu();
+  if (V3.screen === "hostmenu"){ if (isHost) v3RenderHostMenu(); else v3ShowWaitJoin(); } // v3.5 (13): 방장이 넘어가면 옛 방장은 대기 화면으로
   else if (V3.screen === "waitjoin"){
     if (isHost) v3ShowHostMenu(); else v3RenderWaitJoin();
   }
@@ -12336,6 +12551,13 @@ function phoneOnLobby(env){
   if (room.isHost) v3ShowHostMenu(); else v3ShowWaitJoin();
 }
 function phoneOnReject(reason){
+  // v3.5 (13): 방장이 내보낸 경우 — 안내 토스트와 함께 홈으로 복귀
+  if (reason === "kicked"){
+    try { v35ClearRecentRoom(); } catch (e) {} // 내보낸 방은 최근 방 배너에 남기지 않는다
+    v3PhoneCleanupToHome("방장이 내보냈어요 — 다시 들어가려면 방 코드·QR을 다시 받아 주세요");
+    try { v35HomeToast("🚪 방장이 내보냈어요"); } catch (e) {}
+    return;
+  }
   v3PhoneCleanupToHome(reason === "full" ? "방이 가득 찼어요 (최대 5명)" : "입장할 수 없어요");
 }
 function phoneOnClosed(){
@@ -12508,7 +12730,7 @@ function v3DrawQrTo(c, text){
     } else { c.dataset.qr = "missing"; }
   } catch (e) { c.dataset.qr = "error"; }
 }
-function v3PhoneCreateRoom(kind){
+function v3PhoneCreateRoom(kind, prefCode){
   kind = kind === "trio" ? "trio" : "duo";
   if (room.hostActive || room.phoneActive || room.joined) roomLeaveAll(true);
   if (!room.rid) room.rid = v3StableRid();
@@ -12523,7 +12745,7 @@ function v3PhoneCreateRoom(kind){
   V3.hm = { mode: kind, trioCount: 3, speed: 1, level: 1 };
   room.cfg = { mode: kind, target: kind === "duo" ? 2 : 3, speed: 1, level: 1 };
   V3.enteringRoom = true;
-  tvRoomNewCode();
+  tvRoomNewCode(prefCode);
   V3.enteringRoom = false;
   room.members = [{ rid: room.rid, nick: room.nick, idx: 0, via: "self", conn: null, localOk: false, online: true,
     lastSeen: Date.now(), seenMid: new Set(), joinedAt: Date.now(), wantBoard: false, lastSnapSig: "", seenSeq: null, self: true }];
@@ -12581,6 +12803,7 @@ function v3PhoneHostStart(){
   if (online.length < 2) return;
   room.roster = online.slice(0, ROOM_MAX_PLAYERS).map(m => ({ rid: m.rid, nick: m.nick }));
   room.round = 1; round = 1; playerCount = room.roster.length;
+  room.kicked = null; // v3.5 (13)
   room.phase = "playing"; room.banner = "";
   wins = Array(playerCount).fill(0);
   mode = "room"; roundOver = false; paused = false;
@@ -12655,6 +12878,7 @@ function roomLeaveAll(notify){
     removeRoomParamFromUrl();
   }
   document.body.classList.remove("host-on-phone", "host-ctl-on");
+  room.hostOverride = ""; room.kicked = null; // v3.5 (13)
   room.tvView = "lobby"; room.paused = false; room.snapKick = false; room._gridCache = null; room._badgeMemo = null; room._hudLast = null;
   room.kickSet = null; room.lastKickAt = 0; room.rttDirty = false; room.everP2P = false; room.reconnects = 0; room.manualReconnects = 0; room.lastReconnectAt = 0;
   clearTimeout(room.connectTimer); room.connectTimer = 0;
@@ -13669,6 +13893,694 @@ window.addEventListener("pageshow", () => { if (!document.hidden) v341Resume("pa
 window.addEventListener("focus", () => { if (!document.hidden) v341Resume("focus"); });
 window.addEventListener("online", () => { if (!document.hidden) v341Resume("online", true); });
 window.addEventListener("pagehide", () => { V341R.hiddenAt = Date.now(); });
+
+
+/* ============================================================================
+   v3.5.0 (1단계 7건)
+   이 블록은 v3.4.3 위에 덧붙이기만 하며,
+   '보통/낮/기본' 설정에서는 v3.4.3 과 같은 동작·같은 화면을 유지한다.
+    11 최근 방 자동 재입장 (최근 방 다시 입장 배너 + 자동 다시 입장 옵션)
+    12 로비 기기 이름 자동 저장 & 이모지 닉네임 칩
+    13 방장 넘기기 / 강제 내보내기 (방장 폰 메뉴 · TV 대기실 슬롯)
+    14 버튼 크기 3단계 (보통 / 크게 / 초대형)
+    23 Web Worker 물리·AI 분리 (인라인 Blob · 미지원/file:// 자동 폴백)
+    24 오프스크린 '배경·고정 보드' 이중 캐시
+    29 야간 저눈부심 모드 & BGM 볼륨 개별 슬라이더
+   ============================================================================ */
+const V35_VERSION = "v3.5.0";
+window.__tetrisVersion = V35_VERSION;
+
+const V35 = {
+  padSize: "normal",        // normal | large | xlarge
+  night: false,
+  autoRejoin: false,
+  workerOn: true,
+  recent: null,
+  autoTried: false,
+  hmMsg: "",
+  _nickT: 0, _jnT: 0,
+  log: [],
+};
+window.__v35 = V35;
+
+/* ---------- 공용: 작은 홈 토스트 (강퇴 안내 등) ---------- */
+function v35HomeToast(text, kind){
+  let el = $("v35HomeToast");
+  if (!el){
+    el = document.createElement("div");
+    el.id = "v35HomeToast"; el.className = "v35-home-toast hidden"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    document.body.appendChild(el);
+  }
+  el.textContent = text || "";
+  el.style.background = kind === "ok" ? "rgba(6,95,70,.95)" : "";
+  el.classList.remove("hidden");
+  clearTimeout(V35._toastT);
+  V35._toastT = setTimeout(() => { try { el.classList.add("hidden"); } catch (e) {} }, 4200);
+}
+
+/* ============================================================================
+   29) BGM 볼륨 개별 슬라이더 (0~100%) — 기존 배경음 게인 0.58 을 100% 기준으로 비율 조절
+   ============================================================================ */
+var V35AUDIO = { bgmPct: 100 };
+function v35BgmBase(){
+  const p = (typeof V35AUDIO !== "undefined" && V35AUDIO && isFinite(V35AUDIO.bgmPct)) ? V35AUDIO.bgmPct : 100;
+  return 0.58 * (Math.max(0, Math.min(100, p)) / 100);
+}
+SoundEngine.prototype.setBgmVolume = function(pct){
+  const p = Math.max(0, Math.min(100, Math.round(+pct || 0)));
+  V35AUDIO.bgmPct = p;
+  try { localStorage.setItem("tfm-tetris-bgm-vol", String(p)); } catch (e) {}
+  try {
+    if (this.bgmGain && this.ctx){
+      const t = this.ctx.currentTime, g = this.bgmGain.gain;
+      g.cancelScheduledValues(t);
+      g.setTargetAtTime(v35BgmBase(), t, 0.03);
+    }
+  } catch (e) {}
+  return p;
+};
+function v35SetBgmPct(pct, fromSlider){
+  const p = sound.setBgmVolume(pct);
+  const val = $("v35BgmVolVal"); if (val) val.textContent = p + "%";
+  const sl = $("v35BgmVol"); if (sl && +sl.value !== p) sl.value = String(p);
+  const lbl = $("v35BgmVol"); if (lbl) lbl.setAttribute("aria-valuetext", p + "%");
+  if (fromSlider){
+    clearTimeout(V35._volT);
+    V35._volT = setTimeout(() => { try { sound.ensure(); if (sound.bgmOn) sound.click(); } catch (e) {} }, 60);
+  }
+  return p;
+}
+
+/* ============================================================================
+   29) 야간 저눈부심 모드
+   ============================================================================ */
+function v35SetNight(on, silent){
+  V35.night = !!on;
+  document.body.classList.toggle("v35-night", V35.night);
+  try { localStorage.setItem("tfm-tetris-night", V35.night ? "1" : "0"); } catch (e) {}
+  const b = $("v35NightToggle");
+  if (b){ b.setAttribute("aria-pressed", String(V35.night)); b.textContent = V35.night ? "켜짐 🌙" : "꺼짐"; }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return V35.night;
+}
+
+/* ============================================================================
+   14) 버튼 크기 3단계 — 보통 / 크게 / 초대형
+   ============================================================================ */
+const V35_PAD_SIZES = ["normal", "large", "xlarge"];
+const V35_PAD_LABEL = { normal: "보통", large: "크게", xlarge: "초대형" };
+function v35PadSizeName(v){ return V35_PAD_LABEL[v] ? v : "normal"; }
+function v35ApplyPadSize(){
+  const s = v35PadSizeName(V35.padSize);
+  document.body.classList.toggle("pad-size-large", s === "large");
+  document.body.classList.toggle("pad-size-xlarge", s === "xlarge");
+  document.querySelectorAll("#v35PadSizeChips [data-padsize]").forEach(b => {
+    const on = b.getAttribute("data-padsize") === s;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+  });
+  const rb = $("remotePadSizeBtn");
+  if (rb){ rb.textContent = "🔲 " + V35_PAD_LABEL[s]; rb.setAttribute("aria-label", "조작 버튼 크기: " + V35_PAD_LABEL[s] + " — 누르면 바뀌어요"); rb.dataset.size = s; }
+  return s;
+}
+function v35SetPadSize(size, silent){
+  V35.padSize = v35PadSizeName(size);
+  try { localStorage.setItem("tfm-tetris-pad-size", V35.padSize); } catch (e) {}
+  v35ApplyPadSize();
+  // 화면이 열려 있으면 바로 다시 배치 (보드+패드 화면은 보드 크기도 다시 계산)
+  try { if (document.body.classList.contains("pad-landscape") || document.body.classList.contains("pad-portrait")) syncPadLayout(); } catch (e) {}
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return V35.padSize;
+}
+function v35CyclePadSize(){
+  const i = V35_PAD_SIZES.indexOf(v35PadSizeName(V35.padSize));
+  v35SetPadSize(V35_PAD_SIZES[(i + 1) % V35_PAD_SIZES.length], true);
+  try { v3Haptic("rotate"); } catch (e) {}
+  return V35.padSize;
+}
+
+/* ============================================================================
+   11) 최근 방 자동 재입장 — localStorage 최근 code·role·name·rid·ts (3시간 유효)
+   ============================================================================ */
+const V35_RECENT_KEY = "tfm-tetris-recent-room";
+const V35_RECENT_TTL = 3 * 60 * 60 * 1000;
+function v35ReadRecent(){
+  try {
+    const raw = localStorage.getItem(V35_RECENT_KEY);
+    if (!raw) return null;
+    const r = JSON.parse(raw);
+    if (!r || !/^[0-9]{4}$/.test(String(r.code || ""))) return null;
+    if (!r.ts || (Date.now() - r.ts) > V35_RECENT_TTL) return null;
+    return r;
+  } catch (e) { return null; }
+}
+function v35SaveRecentRoom(code, role, name, mode){
+  try {
+    const rec = { code: String(code || ""), role: role === "host" ? "host" : "player", name: String(name || ""),
+      mode: mode === "trio" ? "trio" : (mode === "duo" ? "duo" : ""), rid: (room && room.rid) || "", ts: Date.now() };
+    if (!/^[0-9]{4}$/.test(rec.code)) return null;
+    localStorage.setItem(V35_RECENT_KEY, JSON.stringify(rec));
+    V35.recent = rec;
+    return rec;
+  } catch (e) { return null; }
+}
+function v35ClearRecentRoom(){
+  try { localStorage.removeItem(V35_RECENT_KEY); } catch (e) {}
+  V35.recent = null;
+  try { v35RenderRecentRoom(); } catch (e) {}
+}
+function v35RenderRecentRoom(){
+  const box = $("v35Recent"); if (!box) return;
+  const rec = v35ReadRecent();
+  V35.recent = rec;
+  const show = !!rec && !v3IsTv() && V3.screen === "home" && !room.joinFromUrl && !room.phoneActive && !room.hostActive;
+  if (!show){ box.classList.add("hidden"); return; }
+  const codeEl = $("v35RecentCode"), nameEl = $("v35RecentName"), goEl = $("v35RecentGo"), lblEl = $("v35RecentLbl");
+  if (codeEl) codeEl.textContent = rec.code;
+  if (nameEl) nameEl.textContent = rec.name || (rec.role === "host" ? "내 방" : "참가자");
+  if (lblEl) lblEl.textContent = rec.role === "host" ? "최근에 연 방" : "최근 방";
+  if (goEl) goEl.textContent = rec.role === "host" ? "다시 열기 ▶" : "다시 입장 ▶";
+  box.dataset.role = rec.role; box.dataset.code = rec.code;
+  box.classList.remove("hidden");
+}
+function v35RecentEnter(){
+  const rec = v35ReadRecent();
+  if (!rec){ v35RenderRecentRoom(); return false; }
+  try { sound.ensure(); } catch (e) {}
+  if (rec.role === "host"){
+    // 내가 만들었던 폰 방(둘이하기/여럿이서)을 같은 코드로 다시 연다 (그 새 코드가 사용 중이면 기존 로직이 새 코드로 재시도)
+    try { v3PhoneCreateRoom(rec.mode === "trio" ? "trio" : "duo", rec.code); } catch (e) {}
+    return true;
+  }
+  const ci = $("homeCodeInput"), ni = $("homeNickInput");
+  if (ci) ci.value = rec.code;
+  if (ni && rec.name) ni.value = rec.name;
+  const m = $("homeJoinMsg"); if (m) m.textContent = "최근 방 " + rec.code + " 으로 다시 들어가는 중…";
+  try { v3HomeJoin(); } catch (e) {}
+  return true;
+}
+function v35OnHome(){
+  try { v35RenderRecentRoom(); } catch (e) {}
+  try { v35SyncNickChips(); } catch (e) {}
+  if (!V35.autoTried && V35.autoRejoin && !v3IsTv() && V3.screen === "home" && !room.joinFromUrl && !room.phoneActive && !room.hostActive){
+    V35.autoTried = true;
+    const rec = v35ReadRecent();
+    if (rec){
+      setTimeout(() => {
+        try { if (V3.screen === "home" && !room.phoneActive && !room.hostActive && !room.joinFromUrl) v35RecentEnter(); } catch (e) {}
+      }, 450);
+    }
+  }
+}
+function v35SetAutoRejoin(on, silent){
+  V35.autoRejoin = !!on;
+  try { localStorage.setItem("tfm-tetris-auto-rejoin", V35.autoRejoin ? "1" : "0"); } catch (e) {}
+  const b = $("v35AutoRejoin");
+  if (b){ b.setAttribute("aria-pressed", String(V35.autoRejoin)); b.textContent = V35.autoRejoin ? "켜짐" : "꺼짐"; }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return V35.autoRejoin;
+}
+
+/* ============================================================================
+   12) 로비 기기 이름 자동 저장 & 이모지 닉네임 칩
+   ============================================================================ */
+function v35SyncNickChips(){
+  const inp = $("homeNickInput"); if (!inp) return;
+  const cur = (inp.value || "").trim();
+  document.querySelectorAll("#homeNickChips .v35-nick-chip").forEach(b => {
+    const on = b.getAttribute("data-nick") === cur;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+  });
+}
+function v35PickNick(nick){
+  const inp = $("homeNickInput"); if (!inp) return;
+  inp.value = nick || "";
+  try { localStorage.setItem("tfm-tetris-nick", inp.value); } catch (e) {}
+  v35SyncNickChips();
+  try { sound.ensure(); sound.click(); } catch (e) {}
+}
+
+/* ============================================================================
+   13) 방장 넘기기 / 강제 내보내기
+   ============================================================================ */
+function v35HostCtl(act, rid){
+  if (!room.hostActive || room.hostOnPhone) return false;
+  rid = String(rid || "");
+  if (!rid) return false;
+  if (act === "kick") return v35DoKick(rid);
+  if (act === "host") return v35DoTransfer(rid);
+  return false;
+}
+function v35DoKick(rid){
+  if (!room.hostActive) return false;
+  const hostRid = v3HostRid();
+  if (!rid || rid === hostRid || rid === room.rid) return false;   // 방장·자기 자신은 내보낼 수 없다
+  const mem = room.members.find(m => m.rid === rid && !m.self);
+  if (!mem) return false;
+  if (!room.kicked) room.kicked = new Set();
+  room.kicked.add(rid);
+  try { tvHostSend(mem, { t: "reject", reason: "kicked" }); } catch (e) {}
+  const conn = mem.conn || null;
+  // reject 가 먼저 도착하도록 잠깐 뒤에 연결을 닫는다
+  setTimeout(() => { try { if (conn && conn.close) conn.close(); } catch (e) {} }, 150);
+  room.members = room.members.filter(m => m !== mem);
+  if (room.roster) room.roster = room.roster.filter(r => r.rid !== rid);
+  room.hostRid = v3HostRid();
+  V35.hmMsg = "🚪 " + mem.nick + " 내보냄";
+  v35PushHostManageMsg();
+  tvHostBroadcastRoster();
+  if (!room.hostOnPhone && V3.screen === "home"){ try { renderTvLobby(); } catch (e) {} }
+  if (!room.hostOnPhone){ try { v3MaybeAutoStart(); } catch (e) {} }
+  V35.log.push({ at: Date.now(), act: "kick", rid, nick: mem.nick });
+  return true;
+}
+function v35DoTransfer(rid){
+  if (!room.hostActive || room.hostOnPhone) return false;
+  const mem = room.members.find(m => m.rid === rid && !m.self && m.online);
+  if (!mem) return false;
+  if (rid === v3HostRid()) return false;
+  room.hostOverride = rid;            // v3HostRid() 가 이 값을 우선한다
+  room.hostRid = rid;
+  V35.hmMsg = "👑 " + mem.nick + " → 새 방장";
+  tvHostBroadcastRoster();
+  if (!room.hostOnPhone && V3.screen === "home"){ try { renderTvLobby(); } catch (e) {} }
+  if (!room.hostOnPhone){ try { v3MaybeAutoStart(); } catch (e) {} }
+  V35.log.push({ at: Date.now(), act: "host", rid, nick: mem.nick });
+  return true;
+}
+function v35PushHostManageMsg(){
+  const el = $("hmManageMsg"); if (!el) return;
+  if (el.textContent !== V35.hmMsg) el.textContent = V35.hmMsg || "";
+  if (V35.hmMsg){ clearTimeout(V35._hmMsgT); V35._hmMsgT = setTimeout(() => { V35.hmMsg = ""; const e2 = $("hmManageMsg"); if (e2) e2.textContent = ""; }, 3600); }
+}
+function v35RenderHostManage(){
+  const ul = $("hmManage"); if (!ul) return;
+  let others = [];
+  // 폰(참가자) 쪽에는 room.hostActive / room.members 가 없다 — 방장 여부는 roster 로 받은 room.isHost 로 판단
+  if (room.phoneActive && room.joined && room.isHost && !room.hostOnPhone){
+    others = (room.players || []).filter(p => p && p.rid && p.rid !== room.rid);
+  }
+  if (!others.length){ ul.classList.add("hidden"); ul.innerHTML = ""; return; }
+  ul.innerHTML = "";
+  others.forEach(p => {
+    const li = document.createElement("li");
+    const who = document.createElement("span"); who.className = "who";
+    const sm = document.createElement("small"); sm.textContent = ((p.idx != null ? p.idx : 0) + 1) + "P";
+    who.appendChild(sm); who.appendChild(document.createTextNode(p.nick || "참가자"));
+    const bHost = document.createElement("button"); bHost.type = "button"; bHost.className = "v35-hm-btn host"; bHost.dataset.act = "host"; bHost.dataset.rid = p.rid;
+    bHost.textContent = "👑 방장 넘기기"; bHost.title = (p.nick || "") + "에게 방장(1P) 넘기기";
+    const bKick = document.createElement("button"); bKick.type = "button"; bKick.className = "v35-hm-btn kick"; bKick.dataset.act = "kick"; bKick.dataset.rid = p.rid;
+    bKick.textContent = "🚪 내보내기"; bKick.title = (p.nick || "") + " 내보내기";
+    li.append(who, bHost, bKick);
+    ul.appendChild(li);
+  });
+  ul.classList.remove("hidden");
+}
+function v35DecorateTvSlots(){
+  if (!room.hostActive || room.hostOnPhone) return;
+  const list = $("tvSlotList"); if (!list) return;
+  const hostRid = v3HostRid();
+  [...list.children].forEach((li, i) => {
+    const m = room.members.find(x => x.idx === i);
+    if (!m || !m.online || m.rid === hostRid) return;
+    if (li.querySelector(".v35-slot-kick")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "v35-slot-kick"; b.dataset.rid = m.rid;
+    b.textContent = "✕"; b.title = (m.nick || "") + " 내보내기"; b.setAttribute("aria-label", (m.nick || "") + " 내보내기");
+    li.appendChild(b);
+  });
+}
+
+/* ============================================================================
+   23) Web Worker 물리·AI 분리 — 인라인 Blob 워커 (같은 순수 함수 소스로 계산 → 결과 동일)
+   미지원·file://·워커 오류·응답 지연(45ms)은 100% 기존 메인 스레드 계산으로 폴백
+   ============================================================================ */
+const V35_WORKER_KEY = "tfm-tetris-worker";
+const V35_WORKER_SRC = [
+  "\"use strict\";",
+  "const COLS = " + COLS + ", ROWS = " + ROWS + ";",
+  "const SHAPES = " + JSON.stringify(SHAPES) + ";",
+  "const SHAPE_CELLS_CACHE = {};",
+  shapeCells.toString(),
+  collides.toString(),
+  ghostY.toString(),
+  evaluatePlacement.toString(),
+  "self.onmessage = function(ev){",
+  "  var m = ev.data; if (!m || m.kind !== \"plan\") return;",
+  "  try {",
+  "    var options = [], board = m.board, type = m.type;",
+  "    for (var rot = 0; rot < 4; rot++){",
+  "      for (var x = -2; x < COLS; x++){",
+  "        if (collides(board, type, rot, x, -2)) continue;",
+  "        var score = evaluatePlacement(board, type, rot, x);",
+  "        if (score > -Infinity) options.push({ rot: rot, x: x, score: score });",
+  "      }",
+  "    }",
+  "    self.postMessage({ kind: \"plan\", id: m.id, pieceId: m.pieceId, options: options });",
+  "  } catch (e) { self.postMessage({ kind: \"plan\", id: m.id, pieceId: m.pieceId, error: String(e && e.message || e) }); }",
+  "};",
+].join("\n");
+
+const V35W = {
+  worker: null, url: "", ready: false, failedReason: "", seq: 0,
+  pending: new Map(),
+  enabled: true,
+  requests: 0, replies: 0, errors: 0, localPlans: 0, localFallback: 0,
+  lastMs: 0, avgMs: 0, maxMs: 0,
+  available(){ return !!this.enabled && !!this.worker && !this.failedReason; },
+  init(){
+    if (!this.enabled || this.worker || this.failedReason) return this.available();
+    try {
+      if (typeof Worker !== "function" || typeof Blob !== "function" || !window.URL || typeof URL.createObjectURL !== "function"){ this.failedReason = "unsupported"; return false; }
+      const blob = new Blob([V35_WORKER_SRC], { type: "text/javascript" });
+      this.url = URL.createObjectURL(blob);
+      const w = new Worker(this.url);
+      const me = this;
+      w.onmessage = function(ev){ me._onMessage(ev.data); };
+      w.onerror = function(ev){ me._fail("worker-error" + (ev && ev.message ? ":" + ev.message : "")); };
+      this.worker = w; this.ready = true; this.failedReason = "";
+      return true;
+    } catch (e) { this._fail("init:" + ((e && e.message) || e)); return false; }
+  },
+  _fail(reason){
+    this.failedReason = reason || "error";
+    const w = this.worker; this.worker = null; this.ready = false;
+    try { if (w && w.terminate) w.terminate(); } catch (e) {}
+    try { if (this.url && URL.revokeObjectURL) URL.revokeObjectURL(this.url); } catch (e) {}
+    this.url = ""; this.errors++;
+    const pend = Array.from(this.pending.values()); this.pending.clear();
+    pend.forEach(p => { try { p.cb(null); } catch (e) {} });
+  },
+  _onMessage(m){
+    if (!m || m.kind !== "plan") return;
+    const p = this.pending.get(m.id);
+    if (!p) return;
+    this.pending.delete(m.id);
+    this.replies++;
+    const ms = performance.now() - p.at;
+    this.lastMs = ms; if (ms > this.maxMs) this.maxMs = ms;
+    this.avgMs = this.avgMs ? (this.avgMs * 0.8 + ms * 0.2) : ms;
+    if (m.error){ this.errors++; try { p.cb(null); } catch (e) {} return; }
+    try { p.cb(m.options || []); } catch (e) {}
+  },
+  requestPlan(board, type, pieceId, cb){
+    if (!this.available()) return false;
+    try {
+      const id = ++this.seq;
+      this.pending.set(id, { cb, at: performance.now(), pieceId });
+      this.requests++;
+      this.worker.postMessage({ kind: "plan", id, pieceId, type, board });
+      return true;
+    } catch (e) { this._fail("post:" + ((e && e.message) || e)); return false; }
+  },
+  setEnabled(on){
+    this.enabled = !!on;
+    try { localStorage.setItem(V35_WORKER_KEY, this.enabled ? "1" : "0"); } catch (e) {}
+    if (this.enabled && !this.worker && !this.failedReason) this.init();
+    if (!this.enabled && this.worker){
+      const w = this.worker; this.worker = null; this.ready = false; this.failedReason = "";
+      try { w.terminate(); } catch (e) {}
+      this.pending.forEach(p => { try { p.cb(null); } catch (e) {} }); this.pending.clear();
+    }
+    return this.enabled;
+  },
+};
+window.__v35Worker = V35W;
+
+/* CPU(봇) 계획 계산을 워커로 — 응답(보통 1~3ms)은 첫 이동 간격(≥85ms)보다 훨씬 짧아 행동이 같다.
+   워커가 없거나 늦으면(45ms) 즉시 기존 메인 스레드 계산으로 폴백 → 결정성·동기화 손실 0 */
+const _v35_cpu_plan_orig = CpuController.prototype.plan;
+function v35CpuApplyOptions(cpu, p, options){
+  if (!options || !options.length){ cpu.target = { rot: 0, x: p.x }; return; }
+  options.sort((a, b) => b.score - a.score);
+  const mistake = CPU_MISTAKE[cpu.difficulty] + (cpu.blinded ? 0.45 : 0);
+  if (Math.random() < mistake){
+    const idx = Math.floor(Math.random() * Math.min(options.length, 8));
+    const pick = options[idx] || options[0];
+    cpu.target = pick ? { rot: pick.rot, x: pick.x } : null;
+  } else {
+    const best = options[0];
+    cpu.target = best ? { rot: best.rot, x: best.x } : null;
+  }
+}
+CpuController.prototype.plan = function(){
+  const p = this.game.current;
+  if (!p) return;
+  const pid = this.game.pieceId;
+  this.plannedPieceId = pid;
+  this._v35PlanReady = -1;
+  if (V35W.available()){
+    this._v35PendingPid = pid; this._v35PendingAt = performance.now();
+    this.target = null;
+    const ok = V35W.requestPlan(this.game.board, p.type, pid, (options) => {
+      if (this.plannedPieceId !== pid || this.game.pieceId !== pid) return;
+      if (this._v35PlanReady === pid) return;
+      this._v35PlanReady = pid; this._v35PendingPid = 0;
+      if (!options){ V35W.localFallback++; V35W.localPlans++; _v35_cpu_plan_orig.call(this); return; }
+      v35CpuApplyOptions(this, this.game.current || p, options);
+    });
+    if (ok) return;
+    this._v35PendingPid = 0;
+  }
+  V35W.localPlans++;
+  _v35_cpu_plan_orig.call(this);
+};
+const _v35_cpu_update_orig = CpuController.prototype.update;
+CpuController.prototype.update = function(dtMs){
+  if (this._v35PendingPid && this._v35PendingPid === this.game.pieceId && !this.target){
+    const waited = performance.now() - (this._v35PendingAt || 0);
+    if (waited > 45){   // 워커 응답이 늦으면 첫 이동 전에 즉시 로컬 계산으로 폴백
+      this._v35PendingPid = 0; this._v35PlanReady = this.game.pieceId;
+      V35W.localFallback++; V35W.localPlans++;
+      _v35_cpu_plan_orig.call(this);
+    }
+  }
+  return _v35_cpu_update_orig.apply(this, arguments);
+};
+function v35SetWorker(on, silent){
+  const en = V35W.setEnabled(on);
+  V35.workerOn = en;
+  const b = $("v35WorkerToggle");
+  if (b){ b.setAttribute("aria-pressed", String(en)); b.textContent = en ? "켜짐" : "꺼짐"; }
+  const st = $("v35WorkerState");
+  if (st){
+    st.textContent = en
+      ? (V35W.available() ? "컴퓨터 상대 계산을 별도 스레드에서 해요 (응답 없으면 자동 폴백)" : "이 브라우저에서는 지원되지 않아 기본 경로로 계산해요")
+      : "켜면 컴퓨터 상대 계산을 별도 스레드로 옮겨요 (기본 경로 사용 중)";
+  }
+  if (!silent){ try { sound.ensure(); sound.click(); } catch (e) {} }
+  return en;
+}
+
+/* ============================================================================
+   24) 오프스크린 '배경·고정 보드' 이중 캐시
+   배경 캔버스(view._bgCanvas)와 고정(쌓인) 블록 캔버스(view._settledCanvas)는 그대로 두고,
+   둘을 합친 합성 캔버스(view._v35CompCanvas)를 '블록이 새로 쌓이거나 줄이 지워질 때 /
+   크기·테마·스킨이 바뀔 때'에만 다시 만들고, 매 프레임은 합성 한 장을 붙이기만 한다.
+   ============================================================================ */
+const V35C = { refreshes: 0, hits: 0, bgKeys: 0, settledKeys: 0, lastKey: "", lastReason: "", log: [] };
+window.__v35Cache = V35C;
+function v35CompositeLayer(view, W, H, frame, bw, bh, cell, palette, theme, themeKey, progress, preHash, clipPath){
+  const bgKey = [W, H, themeKey, Math.round(progress * 20)].join("|");
+  const sig = preHash != null ? preHash : boardHashOf(view.game.board);
+  const settledKey = W + "|" + H + "|" + prefs.skin + "|" + palette.name + "|" + facesReadyKey() + "|" + sig;
+  const key = bgKey + "||" + settledKey;
+  if (view._v35CompKey === key && view._v35CompCanvas){
+    V35C.hits++;
+    return view._v35CompCanvas;
+  }
+  // 이중 캐시: 배경 레이어(테마·크기·드러남 변화 시에만) + 고정 블록 레이어(보드 해시 변화 시에만)
+  const bgBefore = view._bgKey, stBefore = view._settledKey;
+  const bg = boardBgLayer(view, W, H, frame, bw, bh, cell, theme, themeKey, progress);
+  const st = settledLayer(view, W, H, frame, cell, palette, sig);
+  if (view._bgKey !== bgBefore) V35C.bgKeys++;
+  if (view._settledKey !== stBefore) V35C.settledKeys++;
+  let c = view._v35CompCanvas;
+  if (!c){ c = view._v35CompCanvas = document.createElement("canvas"); }
+  if (c.width !== W || c.height !== H){ c.width = W; c.height = H; }
+  const g = c.getContext("2d");
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  g.clearRect(0, 0, W, H);
+  g.drawImage(bg, 0, 0);
+  if (clipPath){ g.save(); g.clip(clipPath); g.drawImage(st, 0, 0); g.restore(); }
+  else g.drawImage(st, 0, 0);
+  g.restore();
+  view._v35CompKey = key;
+  V35C.refreshes++;
+  V35C.lastKey = key;
+  V35C.log.push({ at: Math.round(performance.now()), W, H, themeKey, sig });
+  if (V35C.log.length > 60) V35C.log.shift();
+  return c;
+}
+
+/* ============================================================================
+   기존 흐름에 끼워 넣기 (뒤에 선언된 함수가 앞의 것을 덮어쓰는 이 파일 방식 그대로)
+   ============================================================================ */
+/* 11·12: 홈 화면이 열릴 때마다 최근 방 배너·닉 칩 갱신 */
+const _v35_showScreen = showScreen;
+showScreen = function(name){
+  const r = _v35_showScreen.apply(this, arguments);
+  if (name === "home"){ try { v35OnHome(); } catch (e) {} }
+  else { const rb = $("v35Recent"); if (rb) rb.classList.add("hidden"); } // 홈을 벗어나면 최근 방 배너 숨김
+  return r;
+};
+/* 11: 명시적으로 방을 나갈 때(notify=true) 최근 방 기록을 지운다 — 새로고침(pagehide)은 지우지 않는다 */
+const _v35_roomLeaveAll = roomLeaveAll;
+roomLeaveAll = function(notify){
+  if (notify){ try { v35ClearRecentRoom(); } catch (e) {} }
+  return _v35_roomLeaveAll.apply(this, arguments);
+};
+/* 11: 방 입장 성공( welcome ) → 최근 방 기록 */
+const _v35_phoneOnWelcome = phoneOnWelcome;
+phoneOnWelcome = function(env){
+  const r = _v35_phoneOnWelcome.apply(this, arguments);
+  try {
+    if (room.joined && room.code) v35SaveRecentRoom(room.code, room.hostOnPhone ? "host" : "player", room.nick, room.cfg ? room.cfg.mode : "");
+  } catch (e) {}
+  return r;
+};
+/* 11: 폰 방(둘이하기/여럿이서) 생성 → 최근에 연 방(host) 기록 */
+const _v35_v3PhoneCreateRoom = v3PhoneCreateRoom;
+v3PhoneCreateRoom = function(kind, prefCode){
+  const r = _v35_v3PhoneCreateRoom.apply(this, arguments);
+  try { if (room.hostOnPhone && room.code) v35SaveRecentRoom(room.code, "host", room.nick, room.cfg ? room.cfg.mode : kind); } catch (e) {}
+  return r;
+};
+/* 13: TV 대기실 슬롯에 내보내기 ✕ */
+const _v35_renderTvLobby = renderTvLobby;
+renderTvLobby = function(){
+  const r = _v35_renderTvLobby.apply(this, arguments);
+  try { v35DecorateTvSlots(); } catch (e) {}
+  return r;
+};
+/* 13: 방장 메뉴에 참가자 관리(방장 넘기기·내보내기) — 방장이 바뀌면 메뉴 설정도 room.cfg 와 맞춘다 */
+const _v35_v3ShowHostMenu = v3ShowHostMenu;
+v3ShowHostMenu = function(){
+  try {
+    const c = room.cfg;
+    if (c && c.mode && ["solo", "duo", "trio"].indexOf(c.mode) >= 0){
+      V3.hm.mode = c.mode;
+      V3.hm.trioCount = Math.max(3, Math.min(5, +c.target || 3));
+      V3.hm.speed = +c.speed || 1;
+      V3.hm.level = +c.level || 1;
+    }
+  } catch (e) {}
+  return _v35_v3ShowHostMenu.apply(this, arguments);
+};
+const _v35_v3RenderHostMenu = v3RenderHostMenu;
+v3RenderHostMenu = function(){
+  const r = _v35_v3RenderHostMenu.apply(this, arguments);
+  try { v35RenderHostManage(); } catch (e) {}
+  return r;
+};
+
+/* ============================================================================
+   초기화 · 설정 화면/폰 화면 버튼 연결
+   ============================================================================ */
+function v35ReadPrefs(){
+  const q = (location.search || "");
+  try {
+    const ps = localStorage.getItem("tfm-tetris-pad-size");
+    V35.padSize = v35PadSizeName(ps || "normal");
+    V35.night = localStorage.getItem("tfm-tetris-night") === "1";
+    V35.autoRejoin = localStorage.getItem("tfm-tetris-auto-rejoin") === "1";
+    const wv = localStorage.getItem(V35_WORKER_KEY);
+    V35.workerOn = wv !== "0";
+    const bv = localStorage.getItem("tfm-tetris-bgm-vol");
+    V35AUDIO.bgmPct = (bv == null || !isFinite(+bv)) ? 100 : Math.max(0, Math.min(100, Math.round(+bv)));
+  } catch (e) { V35AUDIO.bgmPct = 100; }
+  if (/[?&]worker=0\b/.test(q)) V35.workerOn = false;   // 테스트·구형 환경용 강제 폴백 스위치
+}
+function v35BindSettings(){
+  // 11) 최근 방 배너
+  const rg = $("v35RecentGo"); if (rg) bindTap(rg, v35RecentEnter);
+  const rx = $("v35RecentX"); if (rx) bindTap(rx, () => { v35ClearRecentRoom(); clickSound(); });
+  // 12) 이모지 닉네임 칩 + 기기 이름 자동 저장
+  document.querySelectorAll("#homeNickChips .v35-nick-chip").forEach(b => bindTap(b, () => v35PickNick(b.getAttribute("data-nick") || "")));
+  const ni = $("homeNickInput");
+  if (ni){
+    ni.addEventListener("input", () => {
+      clearTimeout(V35._nickT);
+      V35._nickT = setTimeout(() => {
+        const v = (ni.value || "").trim();
+        if (v){ try { localStorage.setItem("tfm-tetris-nick", v); } catch (e) {} }
+        v35SyncNickChips();
+      }, 180);
+    });
+    ni.addEventListener("change", () => {
+      const v = (ni.value || "").trim();
+      if (v){ try { localStorage.setItem("tfm-tetris-nick", v); } catch (e) {} }
+      v35SyncNickChips();
+    });
+  }
+  const jn = $("joinNick");
+  if (jn){
+    jn.addEventListener("input", () => {
+      clearTimeout(V35._jnT);
+      V35._jnT = setTimeout(() => { const v = (jn.value || "").trim(); if (v){ try { localStorage.setItem("tfm-tetris-nick", v); } catch (e) {} } }, 180);
+    });
+  }
+  // 13) 방장 메뉴 — 참가자 관리 (위임)
+  const mg = $("hmManage");
+  if (mg) mg.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest(".v35-hm-btn") : null;
+    if (!b) return;
+    const rid = b.getAttribute("data-rid") || "", act = b.getAttribute("data-act") || "";
+    if (!rid || !act) return;
+    try { sound.ensure(); sound.click(); } catch (err) {}
+    V35.hmMsg = act === "kick" ? "내보내는 중…" : "방장 넘기는 중…";
+    v35PushHostManageMsg();
+    try { phoneSend({ t: "hostctl", act, rid }); } catch (err) {}
+  });
+  // 13) TV 대기실 슬롯 ✕ (위임)
+  document.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest(".v35-slot-kick") : null;
+    if (!b) return;
+    const rid = b.getAttribute("data-rid") || "";
+    if (rid){ try { v35DoKick(rid); sound.ensure(); sound.click(); } catch (err) {} }
+  });
+  // 14) 버튼 크기
+  document.querySelectorAll("#v35PadSizeChips [data-padsize]").forEach(b => bindTap(b, () => v35SetPadSize(b.getAttribute("data-padsize"))));
+  const pb = $("remotePadSizeBtn"); if (pb) bindTap(pb, () => { v35CyclePadSize(); });
+  // 29) 야간 모드 · 최근 방 자동 · Worker · BGM 볼륨
+  const nt = $("v35NightToggle"); if (nt) bindTap(nt, () => v35SetNight(!V35.night));
+  const ar = $("v35AutoRejoin"); if (ar) bindTap(ar, () => v35SetAutoRejoin(!V35.autoRejoin));
+  const wt = $("v35WorkerToggle"); if (wt) bindTap(wt, () => v35SetWorker(!V35W.enabled));
+  const vol = $("v35BgmVol");
+  if (vol){
+    vol.addEventListener("input", () => v35SetBgmPct(+vol.value, true));
+    vol.addEventListener("change", () => { try { sound.ensure(); sound.click(); } catch (e) {} });
+  }
+}
+(function v35Init(){
+  window.__tetrisVersion = V35_VERSION;
+  v35ReadPrefs();
+  v35ApplyPadSize();
+  v35SetNight(V35.night, true);
+  v35SetAutoRejoin(V35.autoRejoin, true);
+  // BGM 볼륨 UI 반영 (오디오 컨텍스트는 첫 사용자 제스처 때 생성되며, 그때 v35BgmBase() 값을 그대로 쓴다)
+  V35AUDIO.bgmPct = (typeof V35AUDIO.bgmPct === "number" && isFinite(V35AUDIO.bgmPct)) ? Math.max(0, Math.min(100, Math.round(V35AUDIO.bgmPct))) : 100;
+  { const val = $("v35BgmVolVal"); if (val) val.textContent = V35AUDIO.bgmPct + "%"; const sl = $("v35BgmVol"); if (sl) sl.value = String(V35AUDIO.bgmPct); }
+  // Worker: 켜져 있고 지원되면 인라인 Blob 워커 생성, 실패하면 조용히 기존 경로
+  if (V35.workerOn){ try { V35W.init(); } catch (e) { V35W.failedReason = "boot"; } }
+  v35SetWorker(V35.workerOn, true);
+  v35BindSettings();
+  // 첫 화면: 닉 칩 표시 + 최근 방 배너(+ 자동 다시 입장 옵션이 켜져 있으면 1회 자동 입장)
+  try { v35OnHome(); } catch (e) {}
+  // 디버그·검증용 훅
+  try {
+    const prevDbg = window.__tetrisRoomDebug;
+    window.__tetrisRoomDebug = () => Object.assign(prevDbg ? prevDbg() : {}, {
+      v35: V35_VERSION, padSize: V35.padSize, night: V35.night, autoRejoin: V35.autoRejoin,
+      recent: v35ReadRecent(), hostOverride: room.hostOverride || "", kicked: room.kicked ? Array.from(room.kicked) : [],
+      worker: { enabled: V35W.enabled, available: V35W.available(), requests: V35W.requests, replies: V35W.replies, errors: V35W.errors,
+        localPlans: V35W.localPlans, localFallback: V35W.localFallback, avgMs: Math.round(V35W.avgMs * 100) / 100, failedReason: V35W.failedReason },
+      cache: { refreshes: V35C.refreshes, hits: V35C.hits, bgKeys: V35C.bgKeys, settledKeys: V35C.settledKeys },
+      bgmPct: V35AUDIO.bgmPct,
+    });
+  } catch (e) {}
+})();
 
 </script>
 </body>
