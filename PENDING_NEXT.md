@@ -1,6 +1,6 @@
 # tetris-tv — v3 업데이트 목록 (6/6 완료 · 2026-12-26 배포) + v3.1 · v3.2 · v3.3 · v3.4 · v3.4.1 · v3.4.2 · v3.4.3 · v3.5.0 · v3.6.0 · v3.7.0 배포 완료
 
-## ✅ v3.7.0 완료 (`2027-01-01` 홍일님 배포 승인 · **3단계 25~28 + 30 TV 초고속 모드** + 눈 검수 보완 1건(초고속 배지 여백) + 버전 표기 `v3.7.0` 정식화 · 신규 검수 **135/135 PASS** + 회귀 **644/644 PASS** · 배포 커밋 `DEPLOY_SHA`, main · gh-pages 동일)
+## ✅ v3.7.0 완료 (`2027-01-01` 홍일님 배포 승인 · **3단계 25~28 + 30 TV 초고속 모드** + 눈 검수 보완 1건(초고속 배지 여백) + 버전 표기 `v3.7.0` 정식화 · 신규 검수 **135/135 PASS** + 회귀 **644/644 PASS** · 배포 커밋 `a9a0362`, main · gh-pages 동일)
 
 > `work/tetris_tv_v3_7_phase3/index.html` (`1,018,333 bytes`, SHA-256 `4a2deaaf4cb9ef09d00992e21e3de84aa914a98dcdf940d70270b609e132f357`) 배포. 홍일님 승인 시안(v3.7-phase3-mockup · `1,018,170 bytes` · SHA-256 `fa6cd0a476357985621fdf6754d3fd1500d0044c13de8d939a8a97bd6d88574c`, `work/tetris_tv_v3_7_phase3/index_v37phase3_approved.html` 로 보존) 위에 눈 검수 보완 1건과 버전 표기만 바꿈(`patch_v370.py`). 에셋 변경 없음, `star-*.png` 0장 · `noindex,nofollow` 유지. 버전 표기 정식화 `v3.7.0` (`<meta name="version">` · `V37_VERSION`/`window.__tetrisVersion` · TV 대기실 카드 `#v35VerTv`, `v3.7-phase3-mockup · 로컬 시안 (배포 전)` 문구 제거).
 
@@ -17,7 +17,7 @@
 ### 검증 (최종 파일 sha `4a2deaaf…e132f357` 기준, 0 FAIL)
 - `verify_v37_0.py all` → **135/135 PASS** (25:17 · 26:17 · 27:20 · 28:19 · 30:18 · **30B 배지 여백 실측:20** · 레이아웃·대비:24) · 콘솔·pageerror 0. 결과 `work/tetris_tv_v3_7_phase3/verify_v37_0.json`.
 - 회귀: `verify_v36_phase2` **111/111** · `verify_v35_phase1` **125/125** · `verify_v343` **103/103** · `verify_v341_deploy` **128/128** · `verify_v342_turn` **48/48** · `verify_v342_3p` **129/129** → **644/644 PASS**.
-- 라이브 스모크: LIVE_SMOKE_PLACEHOLDER
+- 라이브 스모크: GitHub Pages **12/12 PASS** · `mhi78` NAS **12/12 PASS** — 로컬 = 배포본 = GitHub = NAS **SHA-256 일치**(`4a2deaaf…e132f357`) · HTTP 200 · `1,018,333 bytes` (`work/tetris_tv_v3_7_phase3/live_smoke_github_pages.json` · `live_smoke_nas.json`). 실측: 폰 390×844 버전 v3.7.0·설정 v3.7 패널 정상, TV 대기실 v3.7.0·`⚡ 초고속` 배지, TV 둘이하기(초고속 자동 ON) 1280×720·1920×1080·1024×768 배지 왼쪽 10px·위 10px·첫 보드 열까지 15.2/27.8/39.8px·겹침 0px²·잘림 0, 콘솔·pageerror 0
 - 한계: 실기기(갤럭시 S23·아이패드·스마트TV) 실측 없음(Chromium 모의 Peer 에뮬레이터·Playwright 뷰포트만). 실제 블루투스/USB 게임패드는 Playwright 가짜 패드 스텁으로만 검증. 랭킹·업적 저장은 기기별 localStorage(기기 간 동기화 없음). 리플레이는 접속 중 메모리에만 보관(새로고침·종료 시 소실).
 
 ## ✅ v3.6.0 완료 (`2026-12-31` 홍일님 2단계 시안 승인 + 눈 검수 보완 3건 · **2단계 8건: 15~22** · 신규 검수 **111/111 PASS** + 회귀 **531/531 PASS** · 배포 커밋 `ef71418`, main · gh-pages 동일)
