@@ -51,7 +51,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="version" content="v3.6.0" />
+<meta name="version" content="v3.7.0" />
 <link rel="icon" href="data:," />
 <link rel="preload" as="image" href="assets/bg-kid-dino-tall.webp" media="(orientation: portrait)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/bg-kid-dino-wide.webp" media="(orientation: landscape)" fetchpriority="high" />
@@ -2493,6 +2493,304 @@ body[data-v36-theme] #homeSettings .panel-3d {
   .v36-team-chip { font-size: .74em; padding: 0 .34em; }
 }
 
+/* ============================================================================
+   tetris-tv v3.7.0 (3단계 25~28 + 30 TV 초고속 모드) — 덧붙이는 CSS
+   기존 규칙은 되도록 건드리지 않고 새 클래스(.v37-*)만 추가한다.
+   ============================================================================ */
+
+/* ---------- 공용: v3.7 작은 버튼 · 배지 ---------- */
+.v37-small-btn {
+  flex: none; min-height: 2.3rem; padding: .3rem .8rem; border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, .38); background: #1d4ed8;
+  color: #ffffff; font-weight: 900; font-size: .86rem; line-height: 1.25;
+  touch-action: manipulation; cursor: pointer; white-space: nowrap;
+}
+.v37-small-btn:active { transform: translateY(1px); }
+.v37-small-btn:disabled { background: #334155; border-color: rgba(148, 163, 184, .55); color: #cbd5e1; cursor: not-allowed; }
+.v37-small-btn.gold { background: linear-gradient(160deg, #b45309 0%, #78350f 100%); border-color: #fde047; color: #fffbe6; }
+.v37-small-btn.hidden { display: none !important; }
+
+/* ============================================================================
+   30) TV 2·3인 초고속 모드 — 배지 · 고정 그라데이션 배경 · 장식/애니메이션 0
+   ============================================================================ */
+.v37-turbo-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  white-space: nowrap; padding: .06rem .5rem; border-radius: 999px;
+  background: #0c2a45; border: 1px solid #7dd3fc; color: #bae6fd;
+  font-weight: 900; font-size: .72rem; line-height: 1.5; letter-spacing: 0;
+  text-shadow: none;
+}
+.v37-turbo-badge.hidden { display: none !important; }
+#v37TurboBadge {
+  /* v3.7.0: 화면 끝 잘림 방지 — 왼쪽·위 안쪽 여백 10px (좌우 패딩을 줄여 3인 첫 보드 열 앞에 들어간다) */
+  position: fixed; left: 10px; top: 10px; z-index: 41; pointer-events: none;
+  padding: .02rem .2rem; font-size: clamp(.56rem, 1.15vh, .8rem);
+}
+/* TV 4·5인은 상단 28px 슬림 바 오른쪽(버튼 없는 빈 자리)에 작게 — 오른쪽 10px·위 6px 안쪽, 바 높이 안에 들어가게 글씨 조금 작게 */
+body.v3-tv-game #screen-game[data-players="4"] #v37TurboBadge,
+body.v3-tv-game #screen-game[data-players="5"] #v37TurboBadge { left: auto; right: 10px; top: 6px; font-size: clamp(.54rem, 1.05vh, .76rem); }
+#v37TurboLobbyBadge { font-size: clamp(.62rem, 1.05vh, .82rem); padding: .1rem .55rem; }
+.v37-head-right { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; flex: none; }
+
+/* 초고속 모드 활성(TV + 2인 이상 + 토글 ON):
+   · 배경은 애니메이션 없는 고정 그라데이션 한 장 (사진·반딧불·걷는 동물·구름·새 없음)
+   · CSS 애니메이션·전환·backdrop-filter·box-shadow·text-shadow·filter 0
+   · 보드/게임 데이터·크기·조작은 그대로 (isPerfMode() 만 true 로 보태 정적 프레임 재사용) */
+body.v37-turbo {
+  background-color: #0b1a33 !important;
+  background-image: linear-gradient(180deg, #0b1a33 0%, #12294d 48%, #0a162b 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+body.v37-turbo .bg-wrap,
+body.v37-turbo .bg-shade,
+body.v37-turbo #fireflies,
+body.v37-turbo #walkers,
+body.v37-turbo #confetti,
+body.v37-turbo #v36Fireworks { display: none !important; }
+body.v37-turbo *, body.v37-turbo *::before, body.v37-turbo *::after {
+  animation: none !important;
+  transition: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+/* 관전 응원 이모지(짧은 DOM 1~2개)는 사용자 반응이라 그대로 둔다 (v3.6 17 회귀 유지) */
+body.v37-turbo .v36-emoji { animation: v36EmojiUp 1.9s ease-out forwards !important; }
+/* 팀전 색 테두리(게임 정보)는 inset 1겹만 남긴다 */
+body.v37-turbo .player-col.v36-team-0 { box-shadow: inset 0 0 0 3px rgba(248, 113, 113, .78) !important; }
+body.v37-turbo .player-col.v36-team-1 { box-shadow: inset 0 0 0 3px rgba(96, 165, 250, .82) !important; }
+/* 초고속 중에는 보드 위 위험 표시·착지 번쩍임 같은 1회성 장식도 CSS 상자 그림자 없이 */
+body.v37-turbo canvas.board { box-shadow: none !important; }
+
+/* ============================================================================
+   25) 가족 주간·월간 랭킹보드 (밝은 테마·어두운 테마 모두에서 선명한 불투명 카드)
+   ============================================================================ */
+.v37-rank-board {
+  background: linear-gradient(160deg, #16233f 0%, #0f1b33 55%, #0a1428 100%);
+  border: 2px solid rgba(125, 211, 252, .55);
+  border-radius: 18px; padding: .85rem .95rem;
+  color: #f1f7ff; display: flex; flex-direction: column; gap: .65rem;
+  box-sizing: border-box; max-width: 100%;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.v37-rank-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.v37-rank-title { font-weight: 900; font-size: clamp(1.05rem, 2.5vh, 1.5rem); color: #fde047; line-height: 1.2; }
+.v37-rank-title small { font-size: .66em; color: #bae6fd; font-weight: 800; margin-left: .25em; }
+.v37-rank-tools { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; min-width: 0; }
+.v37-rank-tabs { display: inline-flex; gap: .3rem; padding: .18rem; border-radius: 999px; background: #0a1428; border: 1px solid rgba(148, 163, 184, .45); }
+.v37-rank-tab {
+  min-height: 2.2rem; padding: .25rem .85rem; border-radius: 999px; border: 1px solid transparent;
+  background: #1e293b; color: #dbeafe; font-weight: 900; font-size: .92rem; white-space: nowrap;
+  touch-action: manipulation; cursor: pointer;
+}
+.v37-rank-tab.on { background: linear-gradient(160deg, #1d4ed8 0%, #3730a3 55%, #5b21b6 100%); border-color: #bfdbfe; color: #ffffff; }
+.v37-ach-open-btn {
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 2.2rem; padding: .25rem .8rem;
+  border-radius: 999px; border: 1px solid #fde047; background: #3b2f0b; color: #fffbe6;
+  font-weight: 900; font-size: .9rem; white-space: nowrap; cursor: pointer; touch-action: manipulation;
+}
+.v37-ach-open-btn b { color: #fde047; }
+
+.v37-rank-sort { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; font-size: .85rem; color: #c9dcff; font-weight: 800; }
+.v37-sort-chip {
+  min-height: 2rem; padding: .18rem .65rem; border-radius: 10px; border: 1px solid rgba(148, 163, 184, .5);
+  background: #1e293b; color: #dbeafe; font-weight: 900; font-size: .84rem; cursor: pointer; touch-action: manipulation;
+  white-space: nowrap;
+}
+.v37-sort-chip.on { background: linear-gradient(160deg, #1d4ed8 0%, #5b21b6 100%); border-color: #bfdbfe; color: #ffffff; }
+
+.v37-rank-table { display: flex; flex-direction: column; gap: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(148, 163, 184, .35); }
+.v37-rank-row {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+  align-items: center; gap: .25rem; padding: .42rem .55rem; font-size: .95rem; font-weight: 800;
+  background: #101c36; border-bottom: 1px solid rgba(148, 163, 184, .22); color: #f1f7ff;
+}
+.v37-rank-row:last-child { border-bottom: none; }
+.v37-rank-row.head { background: #16294a; color: #bae6fd; font-size: .8rem; font-weight: 900; padding: .34rem .55rem; }
+.v37-rank-row.top1 { background: #2b2508; color: #fffbe6; }
+.v37-rank-row .c { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.v37-rank-row .rk { text-align: center; color: #fde047; font-weight: 900; }
+.v37-rank-row .nm { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 900; }
+.v37-rank-row .st small { display: inline; font-weight: 800; color: #c9dcff; font-size: .8em; margin-left: 1px; }
+.v37-rank-empty { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1.1rem .8rem; text-align: center; background: #101c36; border-radius: 12px; border: 1px dashed rgba(148, 163, 184, .5); }
+.v37-rank-empty .ico { font-size: clamp(2rem, 6vh, 3rem); line-height: 1; }
+.v37-rank-empty b { color: #fde047; font-size: 1.05rem; font-weight: 900; }
+.v37-rank-empty span { color: #c9dcff; font-size: .86rem; font-weight: 800; line-height: 1.4; }
+
+.v37-rank-sub { font-weight: 900; font-size: .95rem; color: #f9a8d4; margin: .1rem 0 0; }
+.v37-cliplist { display: flex; flex-direction: column; gap: .35rem; }
+.v37-clip-row {
+  display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; border-radius: 10px;
+  background: #101c36; border: 1px solid rgba(148, 163, 184, .3); color: #f1f7ff; font-size: .86rem; font-weight: 800;
+}
+.v37-clip-row .who { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v37-clip-row .at { flex: none; color: #93c5fd; font-size: .78rem; }
+.v37-replay-btn {
+  flex: none; min-height: 2.1rem; padding: .22rem .75rem; border-radius: 999px;
+  border: 1px solid #7dd3fc; background: #0c4a6e; color: #f0f9ff; font-weight: 900; font-size: .84rem;
+  cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.v37-clip-empty { font-size: .84rem; color: #c9dcff; font-weight: 800; padding: .35rem .2rem; }
+
+/* ============================================================================
+   27) 업적 배지 도감 · 상단 토스트
+   ============================================================================ */
+#v37AchToast {
+  position: fixed; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translate(-50%, -16px) scale(.9);
+  z-index: 99; pointer-events: none; opacity: 0; display: flex; align-items: center; gap: .5rem;
+  padding: .45rem .95rem; border-radius: 999px; background: #221a02; border: 2px solid #fde047;
+  color: #fffbe6; font-weight: 900; font-size: clamp(.9rem, 2.2vh, 1.15rem); white-space: nowrap; max-width: 94vw;
+  box-sizing: border-box; box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  transition: opacity .18s ease, transform .18s ease;
+}
+#v37AchToast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+#v37AchToast .v37-ach-toast-ico { font-size: 1.35em; line-height: 1; }
+#v37AchToast small { display: block; font-size: .72em; color: #fde68a; font-weight: 800; }
+
+.v37-modal {
+  position: fixed; inset: 0; z-index: 96; display: none; align-items: center; justify-content: center;
+  padding: 10px; background: rgba(2, 8, 22, .8); box-sizing: border-box;
+}
+.v37-modal.show { display: flex; }
+.v37-modal-card {
+  width: min(760px, 97vw); max-height: 96vh; overflow-y: auto; box-sizing: border-box;
+  border-radius: 20px; padding: .8rem .95rem .9rem;
+  background: linear-gradient(160deg, #1a2b4d 0%, #101d38 55%, #0a1428 100%);
+  border: 2px solid rgba(147, 197, 253, .65); color: #f1f7ff;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .6);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.v37-modal-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
+.v37-modal-head h2 { margin: 0; font-size: clamp(1.05rem, 2.7vh, 1.45rem); font-weight: 900; color: #fde047; line-height: 1.2; }
+.v37-modal-close {
+  flex: none; min-height: 2.2rem; padding: .25rem .8rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .45); background: #1e293b; color: #e2e8f0;
+  font-weight: 900; font-size: .86rem; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.v37-ach-progress { display: flex; align-items: center; gap: .5rem; margin-bottom: .55rem; }
+.v37-ach-bar { flex: 1 1 auto; height: .55rem; border-radius: 999px; background: #1e293b; overflow: hidden; border: 1px solid rgba(148, 163, 184, .45); }
+.v37-ach-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fde047, #f97316); }
+.v37-ach-progress b { flex: none; color: #fde047; font-weight: 900; font-size: .92rem; white-space: nowrap; }
+
+.v37-ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (min-width: 640px) { .v37-ach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .v37-ach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.v37-ach-item {
+  display: flex; flex-direction: column; gap: 2px; padding: .42rem .5rem; border-radius: 12px;
+  background: #0f1b33; border: 1.5px dashed rgba(148, 163, 184, .55); min-width: 0; box-sizing: border-box;
+}
+.v37-ach-item.on { border-style: solid; border-color: #fde047; background: linear-gradient(160deg, #3b2f0b 0%, #1c2436 72%); }
+.v37-ach-item .top { display: flex; align-items: center; gap: .3rem; min-width: 0; }
+.v37-ach-item .ico { font-size: 1.5rem; line-height: 1.1; flex: none; }
+.v37-ach-item .tag { margin-left: auto; flex: none; font-size: .62rem; font-weight: 900; padding: .05rem .4rem; border-radius: 999px; background: #334155; color: #e2e8f0; white-space: nowrap; }
+.v37-ach-item.on .tag { background: #fde047; color: #3b2f0b; }
+.v37-ach-item .nm { font-size: .84rem; font-weight: 900; color: #f1f7ff; line-height: 1.2; }
+.v37-ach-item.locked .nm { color: #dbeafe; }
+.v37-ach-item .ds { font-size: .7rem; font-weight: 800; color: #c9dcff; line-height: 1.3; word-break: keep-all; }
+.v37-ach-item .when { font-size: .62rem; font-weight: 800; color: #fde68a; }
+
+/* ============================================================================
+   26) 명장면 10초 리플레이 모달
+   ============================================================================ */
+.v37-replay-card { width: min(700px, 97vw); }
+.v37-replay-head { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.v37-replay-head h2 { margin: 0; font-size: clamp(1.05rem, 2.7vh, 1.4rem); font-weight: 900; color: #fde047; }
+.v37-replay-sub { font-size: .82rem; font-weight: 800; color: #c9dcff; }
+.v37-replay-stage { display: flex; justify-content: center; align-items: center; padding: .2rem 0 .5rem; }
+#v37ReplayCanvas {
+  height: min(56vh, 520px); width: auto; aspect-ratio: 1 / 2; max-width: 72vw;
+  border-radius: 12px; border: 2px solid rgba(125, 211, 252, .7); background: #081226;
+  display: block;
+}
+.v37-replay-bar { height: .5rem; border-radius: 999px; background: #1e293b; overflow: hidden; border: 1px solid rgba(148, 163, 184, .45); }
+.v37-replay-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #a78bfa); }
+.v37-replay-ctrl { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-top: .55rem; }
+.v37-replay-ctrl button {
+  min-height: 2.5rem; padding: .3rem .9rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .4);
+  background: #1d4ed8; color: #ffffff; font-weight: 900; font-size: .92rem; cursor: pointer; touch-action: manipulation;
+  white-space: nowrap;
+}
+.v37-replay-ctrl .v37-spd { min-width: 2.8rem; background: #1e293b; color: #dbeafe; }
+.v37-replay-ctrl .v37-spd.on { background: linear-gradient(160deg, #1d4ed8 0%, #5b21b6 100%); border-color: #bfdbfe; color: #ffffff; }
+.v37-replay-ctrl #v37ReplayClose { margin-left: auto; background: #334155; }
+.v37-replay-time { font-size: .82rem; font-weight: 900; color: #bae6fd; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ============================================================================
+   28) 게임패드 설정 패널 · 공용 설정 v3.7 카드 (불투명 어두운 카드 → 대비 확보)
+   ============================================================================ */
+#v37SettingsPanel {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .03) 34%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(160deg, #2b3f63 0%, #16233f 46%, #0c1630 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-color: rgba(147, 197, 253, .55);
+}
+#v37SettingsPanel > h3 { color: #bae6fd !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+#v37SettingsPanel .v35-set-lbl b { display: block; color: #f1f7ff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+#v37SettingsPanel .v35-set-lbl small { color: #c9dcff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+#v37SettingsPanel .v35-set-row { border-bottom-color: rgba(255, 255, 255, .2); }
+#v37SettingsPanel .v35-toggle[aria-pressed="true"] { background: linear-gradient(180deg, #0369a1, #075985); border-color: #7dd3fc; color: #ffffff; }
+
+.v37-gp-status {
+  display: inline-flex; align-self: flex-start; align-items: center; padding: .16rem .7rem;
+  border-radius: 999px; font-size: .8rem; font-weight: 900; color: #e2e8f0;
+  background: #334155; border: 1px solid #94a3b8; line-height: 1.5;
+}
+.v37-gp-status.on { color: #052e16; background: linear-gradient(180deg, #34d399, #059669); border-color: #a7f3d0; }
+.v37-gp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.v37-gp-slot {
+  display: flex; align-items: center; gap: .4rem; padding: .3rem .5rem; border-radius: 10px;
+  background: #0f1b33; border: 1px solid rgba(148, 163, 184, .45); font-size: .78rem; color: #c9dcff; min-width: 0;
+}
+.v37-gp-slot b { flex: none; color: #fde68a; font-weight: 900; }
+.v37-gp-slot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-weight: 800; }
+.v37-gp-slot.on { border-color: #6ee7b7; background: #0b2a2a; color: #ecfdf5; }
+.v37-gp-slot.on b { color: #6ee7b7; }
+.v37-gp-guide {
+  display: flex; flex-direction: column; gap: .28rem; padding: .5rem .6rem; border-radius: 12px;
+  background: #0f1b33; border: 1px solid rgba(148, 163, 184, .4);
+}
+.v37-gp-guide > b { color: #fde68a; font-size: .82rem; font-weight: 900; }
+.v37-gp-map { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 800; color: #e0f2fe; line-height: 1.3; }
+.v37-gp-map .k {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 3.4rem;
+  padding: .05rem .4rem; border-radius: 7px; background: #1e3a5f; border: 1px solid #7dd3fc; color: #f0f9ff;
+  font-weight: 900; font-size: .74rem; white-space: nowrap;
+}
+.v37-ach-progress-row, .v37-replay-info { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.v37-replay-info span { flex: 1 1 auto; min-width: 0; font-size: .8rem; font-weight: 800; color: #c9dcff; }
+
+/* ---------- 결과 화면: 명장면 다시 보기 버튼 · 이번 판 업적 ---------- */
+.v37-result-ach {
+  margin: .35rem 0 0; font-size: clamp(.85rem, 2vh, 1.05rem); font-weight: 900; color: #fde047;
+  line-height: 1.35; text-shadow: 0 1px 3px rgba(0, 0, 0, .65); word-break: keep-all;
+}
+.v37-result-ach:empty { display: none; }
+.v37-result-replay {
+  margin-top: .6rem; min-height: 2.7rem; padding: .45rem 1.5rem; border-radius: 14px;
+  border: 2px solid #7dd3fc; background: linear-gradient(180deg, #0369a1, #0c4a6e);
+  color: #f0f9ff; font-weight: 900; font-size: clamp(.9rem, 2.1vh, 1.1rem);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .35); cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.v37-result-replay.hidden { display: none !important; }
+.v37-result-replay:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+
+/* ---------- 좁은 화면(폰 390 이하) 다듬기 ---------- */
+@media (max-width: 470px) {
+  .v37-rank-board { padding: .7rem .65rem; gap: .55rem; }
+  .v37-rank-row { font-size: .74rem; grid-template-columns: 1.45rem minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)); padding: .36rem .4rem; gap: .12rem; letter-spacing: -.01em; }
+  .v37-rank-row.head { font-size: .66rem; }
+  .v37-rank-row .nm { font-size: .96em; }
+  .v37-rank-row .st small { display: none; } /* 좁은 폰에서는 단위 생략 (표 머리글에 승리·최고콤보·테트리스·최고점수) */
+  .v37-rank-row .c { font-size: .98em; }
+  .v37-rank-tab { font-size: .84rem; padding: .22rem .68rem; }
+  .v37-ach-open-btn { font-size: .82rem; }
+}
+
 </style>
 </head>
 <body>
@@ -2511,7 +2809,10 @@ body[data-v36-theme] #homeSettings .panel-3d {
     <section id="homeTv" class="v3-tv" aria-label="TV 첫 화면 — QR·방 코드">
       <header class="v3-tv-head">
         <div class="v3-brand font-display">TETRIS <span>대전</span> <em>TV</em></div>
-        <div class="conn-badge badge-wait" id="tvSignalBadge">시그널링 준비 중…</div>
+        <div class="v37-head-right">
+          <span class="v37-turbo-badge hidden" id="v37TurboLobbyBadge" title="TV 초고속 모드 — TV에서 2명 이상 함께 할 때 효과·배경 자동 경량화">⚡ 초고속</span>
+          <div class="conn-badge badge-wait" id="tvSignalBadge">시그널링 준비 중…</div>
+        </div>
       </header>
       <div class="v3-tv-body">
         <div class="v3-qr-card">
@@ -2528,7 +2829,7 @@ body[data-v36-theme] #homeSettings .panel-3d {
           <ol class="v3-slots" id="tvSlotList"></ol>
           <p class="v3-banner hidden" id="tvLobbyBanner"></p>
           <p class="v3-hint" id="tvRoomHint">폰으로 QR을 찍으면 바로 연결돼요 · 먼저 들어온 폰이 방장(1P)이에요</p>
-          <p class="v35-ver-tv" id="v35VerTv">v3.6.0</p>
+          <p class="v35-ver-tv" id="v35VerTv">v3.7.0</p>
         </div>
       </div>
       <div class="v3-diag" id="tvDiagBadge" aria-live="off"></div>
@@ -2704,6 +3005,43 @@ body[data-v36-theme] #homeSettings .panel-3d {
             </div>
           </div>
         </section>
+        <!-- v3.7 phase3 (30·28·27·26): TV 초고속 모드 · 게임패드 · 업적 도감 · 명장면 리플레이 -->
+        <section class="panel-3d" id="v37SettingsPanel">
+          <h3 class="font-display" style="margin:0 0 .3rem">⚡ v3.7 새 기능 — 초고속·게임패드·업적</h3>
+          <div class="v35-set-row">
+            <div class="v35-set-lbl"><b>⚡ TV 초고속 모드 (2·3인 자동)</b><small>TV에서 2명 이상 함께 할 때 효과·배경을 자동으로 가볍게 — shadowBlur·폭죽·번개·꼬리·흔들림·배경 파티클 0, 단순 고정 배경. 게임 데이터·규칙·보드 크기·조작 응답은 그대로!</small></div>
+            <button type="button" class="v35-toggle" id="v37TurboToggle" aria-pressed="true">켜짐 ⚡</button>
+          </div>
+          <div class="v35-set-row v35-set-col" id="v37GpRow">
+            <div class="v35-set-lbl"><b>🎮 게임패드 (블루투스 · USB)</b><small id="v37GpHint">TV·PC에 게임패드를 연결하면 1P~4P에 자동 배정 — 폰 없이 조이스틱으로 플레이 (표준 Gamepad API)</small></div>
+            <div class="v37-gp-status" id="v37GpStatus" role="status" aria-live="polite" data-count="0">연결된 게임패드 없음</div>
+            <div class="v37-gp-list" id="v37GpList" aria-label="게임패드 1P~4P 연결 상태"></div>
+            <div class="v37-gp-guide" id="v37GpGuide" aria-label="게임패드 조작 안내">
+              <b>조작 안내 (1P~4P 동일)</b>
+              <div class="v37-gp-map"><span class="k">◀ ▶ / 스틱</span><span>좌우 이동 (길게 누르면 계속)</span></div>
+              <div class="v37-gp-map"><span class="k">▼ 아래 / 스틱↓</span><span>아래 꾹 — 소프트 드롭</span></div>
+              <div class="v37-gp-map"><span class="k">🅰 A / 십자↑</span><span>쾅! — 하드 드롭</span></div>
+              <div class="v37-gp-map"><span class="k">🅱 B / ❎ X</span><span>회전</span></div>
+              <div class="v37-gp-map"><span class="k">🅨 Y / LB</span><span>홀드</span></div>
+              <div class="v37-gp-map"><span class="k">Start</span><span>홈: 혼자 바로 시작 · 게임 중: 멈춤/계속 · 결과: 한 판 더!</span></div>
+            </div>
+          </div>
+          <div class="v35-set-row v35-set-col">
+            <div class="v35-set-lbl"><b>🏅 업적 배지 도감 (12종)</b><small>첫 승리 · 첫 테트리스 · 3연승 · 역전왕 · 콤보 마스터 등 스티커를 모아요</small></div>
+            <div class="v37-ach-progress-row">
+              <div class="v37-ach-bar"><i id="v37SetAchBar"></i></div>
+              <b id="v37SetAchCount" data-v37-ach-count>달성 0/12</b>
+              <button type="button" class="v37-small-btn gold" id="v37OpenAchFromSettings">도감 열기 🏅</button>
+            </div>
+          </div>
+          <div class="v35-set-row v35-set-col">
+            <div class="v35-set-lbl"><b>🎬 명장면 10초 리플레이</b><small>4줄 테트리스 · 역전승 · 게임오버 순간을 최근 10초 스냅샷으로 자동 보관 — 결과 화면·랭킹에서 ▶ 다시 보기</small></div>
+            <div class="v37-replay-info">
+              <span id="v37ReplayCount">이번 접속 명장면 0개 (최대 6)</span>
+              <button type="button" class="v37-small-btn" id="v37OpenReplayFromSettings" disabled>아직 명장면 없음</button>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -2747,6 +3085,7 @@ body[data-v36-theme] #homeSettings .panel-3d {
       <button type="button" id="pauseBtn"><span class="rail-ico" aria-hidden="true">⏸</span><span class="rail-lbl">멈춤</span></button>
       <button type="button" id="restartBtn"><span class="rail-ico" aria-hidden="true">↻</span><span class="rail-lbl">다시</span></button>
     </div>
+    <span id="v37TurboBadge" class="v37-turbo-badge hidden" title="TV 초고속 모드 — 효과·배경 자동 경량화">⚡ 초고속</span>
     <div class="game-main" id="gameMain"></div>
     <div id="touchArea"></div>
     <!-- v3.6 phase2 (18·16·17): 아이템 토스트 · 팀 응원 배너 · 응원 이모지 레이어 -->
@@ -3037,11 +3376,43 @@ body[data-v36-theme] #homeSettings .panel-3d {
   <p class="result-title font-display" id="resultTitle"></p>
   <p class="result-sub" id="resultSub"></p>
   <p class="v36-result-series" id="v36ResultSeries"></p>
+  <p class="v37-result-ach" id="v37ResultAch"></p>
   <p class="result-hint" id="resultHint">다음 판을 누르면 바로 이어서 해요</p>
   <div class="result-btns">
     <button type="button" class="btn-3d font-display" id="nextRoundBtn">🔥 한 판 더!</button>
     <button type="button" class="btn-3d font-display" id="resultHomeBtn">홈으로</button>
   </div>
+  <button type="button" class="v37-result-replay hidden" id="v37ResultReplayBtn">▶ 명장면 다시 보기</button>
+ </div>
+</div>
+
+<!-- v3.7 phase3: 업적 달성 토스트 · 업적 도감 모달 · 명장면 리플레이 모달 · 명장면 목록 모달 -->
+<div id="v37AchToast" role="status" aria-live="polite"></div>
+<div class="v37-modal" id="v37AchModal" role="dialog" aria-modal="true" aria-label="업적 배지 도감">
+ <div class="v37-modal-card v37-ach-card">
+  <div class="v37-modal-head"><h2>🏅 업적 배지 도감</h2><button type="button" class="v37-modal-close" id="v37AchClose">✕ 닫기</button></div>
+  <div class="v37-ach-progress"><div class="v37-ach-bar"><i id="v37AchModalBar"></i></div><b id="v37AchModalCount">달성 0/12</b></div>
+  <div class="v37-ach-grid" id="v37AchGrid"></div>
+ </div>
+</div>
+<div class="v37-modal" id="v37ReplayModal" role="dialog" aria-modal="true" aria-label="명장면 10초 리플레이">
+ <div class="v37-modal-card v37-replay-card">
+  <div class="v37-replay-head"><h2 id="v37ReplayTitle">🎬 명장면 10초 리플레이</h2><span class="v37-replay-sub" id="v37ReplaySub"></span></div>
+  <div class="v37-replay-stage"><canvas id="v37ReplayCanvas" width="300" height="600" aria-label="명장면 리플레이 보드"></canvas></div>
+  <div class="v37-replay-bar"><i id="v37ReplayFill"></i></div>
+  <div class="v37-replay-ctrl">
+   <button type="button" id="v37ReplayPlay" aria-pressed="true">⏸ 일시정지</button>
+   <button type="button" class="v37-spd on" data-v37speed="1" id="v37ReplaySpeed1" aria-pressed="true">1×</button>
+   <button type="button" class="v37-spd" data-v37speed="2" id="v37ReplaySpeed2" aria-pressed="false">2×</button>
+   <span class="v37-replay-time" id="v37ReplayTime">0.0 / 0.0초</span>
+   <button type="button" id="v37ReplayClose">✕ 닫기</button>
+  </div>
+ </div>
+</div>
+<div class="v37-modal" id="v37ClipListModal" role="dialog" aria-modal="true" aria-label="이번 접속 명장면 목록">
+ <div class="v37-modal-card">
+  <div class="v37-modal-head"><h2>🎬 이번 접속 명장면</h2><button type="button" class="v37-modal-close" id="v37ClipListClose">✕ 닫기</button></div>
+  <div class="v37-cliplist" id="v37ClipList"></div>
  </div>
 </div>
 
@@ -16020,6 +16391,1300 @@ function v36StartTicker(){ if (V36_TICK) return; V36_TICK = setInterval(() => { 
   } catch (e) {}
   window.__v36Item = { trigger: v36ItemTrigger, clear: v36ClearRush, tick: v36RushTick, items: V36_ITEMS };
   window.__v36Team = { of: v36TeamOf, mode: v36TeamMode, score: v36TeamScore };
+})();
+
+/* ============================================================================
+   tetris-tv v3.7.0 (3단계 25~28 + 30) — 덧붙이기 블록
+     25 가족 주간·월간 랭킹보드 (전체 · 이번 주 · 이번 달 · localStorage 자동 기록)
+     26 명장면 10초 리플레이 (경량 캔버스 스냅샷 링버퍼 · 다시 보기 모달 · 1×/2×)
+     27 업적 배지 도감 12종 (달성 토스트 + localStorage + 달성/12 진행률)
+     28 TV 1대 + 블루투스/USB 게임패드 (Gamepad API · 1P~4P 자동 배정 · 설정 상태/안내)
+     30 TV 2·3인 초고속 모드 (효과·배경 자동 경량화 · 데이터/규칙/보드 크기/조작 손실 0)
+   이 블록은 v3.6.0 위에 덧붙이기만 하며, 배포본(deploy/tetris-tv)과 무관하다.
+   ============================================================================ */
+const V37_VERSION = "v3.7.0";
+window.__tetrisVersion = V37_VERSION;
+
+const V37_LS = {
+  rank: "tfm-tetris-v37-rank",
+  ach: "tfm-tetris-v37-ach",
+  turbo: "tfm-tetris-v37-turbo",
+};
+
+/* 리플레이(26) 상수 — 메모리 안전 상한 */
+const V37_REPLAY_WINDOW_MS = 10000; // 최근 10초
+const V37_REPLAY_STEP_MS = 250;     // 초당 4컷 (10초 = 40컷)
+const V37_REPLAY_MAX_FRAMES = 40;   // 10,000 / 250
+const V37_REPLAY_MAX_CLIPS = 6;     // 이번 접속 전체 명장면 상한
+const V37_REPLAY_MAX_ROUND_CLIPS = 4;
+
+/* 업적(27) 12종 — 순서 = 도감 순서 */
+const V37_ACH = [
+  { id: "first_play", ico: "🎮", name: "첫 대국", desc: "가족 대전·혼자 하기에서 첫 판을 끝까지 마쳤어요" },
+  { id: "first_win", ico: "🌟", name: "첫 승리", desc: "한 판에서 처음으로 이겼어요" },
+  { id: "first_tetris", ico: "🧱", name: "첫 테트리스 (4줄)", desc: "한 번에 4줄을 지웠어요" },
+  { id: "first_allclear", ico: "🫧", name: "첫 올클리어", desc: "보드의 모든 블록을 한 번에 지웠어요" },
+  { id: "first_fever", ico: "🌈", name: "첫 피버 발동", desc: "피버 게이지를 가득 채워 피버를 터뜨렸어요" },
+  { id: "combo5", ico: "💥", name: "콤보 마스터", desc: "5콤보 이상 연속으로 줄을 지웠어요" },
+  { id: "streak3", ico: "🔥", name: "3연승", desc: "같은 사람이 가족 대전에서 3판 연속 이겼어요" },
+  { id: "streak5", ico: "👑", name: "5연승", desc: "같은 사람이 가족 대전에서 5판 연속 이겼어요" },
+  { id: "comeback", ico: "⚡", name: "역전왕", desc: "뒤지고 있다가 마지막에 역전해서 이겼어요" },
+  { id: "easy_finish", ico: "🛡", name: "쉬움 보호막 완주", desc: "쉬움 보호막을 켜고 한 판을 끝까지 마쳤어요" },
+  { id: "team_win", ico: "🤝", name: "팀전 우승", desc: "2:2 · 1 vs 가족 팀전에서 우리 팀이 이겼어요" },
+  { id: "score3000", ico: "💯", name: "3,000점 돌파", desc: "한 판에서 3,000점을 넘겼어요" },
+];
+const V37_ACH_BY_ID = {};
+V37_ACH.forEach(a => { V37_ACH_BY_ID[a.id] = a; });
+const V37_ACH_TOTAL = V37_ACH.length; // 12
+
+const V37 = {
+  rank: { v: 1, updatedAt: 0, players: {} },
+  rankView: "week",   // all | week | month
+  rankSort: "wins",   // wins | score | combo | tetris
+  ach: { unlocked: {}, streak: { name: "", count: 0 }, toastQueue: [], toastShowing: false, toastShown: 0, lastToast: null, _toastT: 0, _toastT2: 0 },
+  replay: { rec: null, clips: [], roundClips: [], uid: 0, samples: 0, totalCaptured: 0, bytes: 0, lastClip: null },
+  turbo: { on: true, active: false, since: 0, appliedAt: 0, log: [], toggles: 0 },
+  gp: { slots: [null, null, null, null], pads: {}, prev: [{}, {}, {}, {}], repeat: [null, null, null, null], raf: 0, polling: false, events: 0, connectedTotal: 0, actions: 0, applied: 0, starts: 0, errors: 0, overflow: 0, lastEvent: "", lastAction: null, lastStartAt: 0 },
+  round: { trailed: {}, achIds: [], tetrisClipAt: {}, koClipAt: {}, easySeen: false, teamSeen: false },
+  resultClipId: 0,
+  ui: { achOpen: false, clipListOpen: false, replayOpen: false },
+};
+window.__v37 = V37;
+
+/* ---------- 공용 작은 도우미 ---------- */
+function v37Esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function v37Pad2(n){ return String(n).padStart(2, "0"); }
+function v37DateKey(d){
+  d = (d instanceof Date) ? d : new Date(d || Date.now());
+  return d.getFullYear() + "-" + v37Pad2(d.getMonth() + 1) + "-" + v37Pad2(d.getDate());
+}
+function v37DateStr(ts){
+  const d = new Date(ts || Date.now());
+  return (d.getMonth() + 1) + "/" + d.getDate();
+}
+function v37Clock(ts){
+  const d = new Date(ts || Date.now());
+  return v37Pad2(d.getHours()) + ":" + v37Pad2(d.getMinutes()) + ":" + v37Pad2(d.getSeconds());
+}
+function v37WeekStart(now){
+  const d = new Date(now || Date.now());
+  const day = (d.getDay() + 6) % 7; // 월요일 시작
+  d.setDate(d.getDate() - day);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+function v37InPeriod(dayKey, period, now){
+  if (period === "all") return true;
+  if (period === "month") return String(dayKey).slice(0, 7) === v37DateKey(now).slice(0, 7);
+  if (period === "week") return String(dayKey) >= v37DateKey(v37WeekStart(now));
+  return true;
+}
+function v37Click(){
+  try { sound.ensure(); sound.click(); } catch (e) {}
+}
+
+/* ============================================================================
+   25) 가족 주간·월간 랭킹보드
+   데이터 구조(추후 NAS 동기화용으로 분리):
+     { v:1, updatedAt, players: { "<이름>": { name, wins, games, bestScore, maxCombo, tetris, lines,
+        days: { "YYYY-MM-DD": { wins, games, bestScore, maxCombo, tetris, lines } } } } }
+   ============================================================================ */
+function v37EmptyRankStore(){ return { v: 1, updatedAt: 0, players: {} }; }
+function v37LoadRank(){
+  try {
+    const raw = localStorage.getItem(V37_LS.rank);
+    if (!raw) return v37EmptyRankStore();
+    const o = JSON.parse(raw);
+    if (!o || typeof o !== "object" || !o.players || typeof o.players !== "object") return v37EmptyRankStore();
+    return { v: 1, updatedAt: +o.updatedAt || 0, players: o.players };
+  } catch (e) { return v37EmptyRankStore(); }
+}
+function v37SaveRank(){
+  try { localStorage.setItem(V37_LS.rank, JSON.stringify(V37.rank)); return true; } catch (e) { return false; }
+}
+function v37ResetRank(){
+  V37.rank = v37EmptyRankStore();
+  try { localStorage.removeItem(V37_LS.rank); } catch (e) {}
+  if (V3.screen === "guide" && $("v37RankBoard")) { try { v37RenderRanking(); } catch (e) {} }
+  return true;
+}
+function v37Aggregate(p, period, now){
+  const o = { name: p.name || "", wins: 0, games: 0, bestScore: 0, maxCombo: 0, tetris: 0, lines: 0 };
+  if (period === "all"){
+    o.wins = +p.wins || 0; o.games = +p.games || 0; o.bestScore = +p.bestScore || 0;
+    o.maxCombo = +p.maxCombo || 0; o.tetris = +p.tetris || 0; o.lines = +p.lines || 0;
+    return o;
+  }
+  const days = p.days || {};
+  for (const dk in days){
+    if (!v37InPeriod(dk, period, now)) continue;
+    const d = days[dk] || {};
+    o.wins += +d.wins || 0; o.games += +d.games || 0; o.tetris += +d.tetris || 0; o.lines += +d.lines || 0;
+    if ((+d.bestScore || 0) > o.bestScore) o.bestScore = +d.bestScore || 0;
+    if ((+d.maxCombo || 0) > o.maxCombo) o.maxCombo = +d.maxCombo || 0;
+  }
+  return o;
+}
+function v37SortCmp(a, b, sort){
+  if (sort === "score") return (b.bestScore - a.bestScore) || (b.wins - a.wins) || (b.maxCombo - a.maxCombo) || a.name.localeCompare(b.name);
+  if (sort === "combo") return (b.maxCombo - a.maxCombo) || (b.wins - a.wins) || (b.bestScore - a.bestScore) || a.name.localeCompare(b.name);
+  if (sort === "tetris") return (b.tetris - a.tetris) || (b.wins - a.wins) || (b.bestScore - a.bestScore) || a.name.localeCompare(b.name);
+  return (b.wins - a.wins) || (b.bestScore - a.bestScore) || (b.maxCombo - a.maxCombo) || a.name.localeCompare(b.name);
+}
+function v37RankRows(period, sort, now){
+  const ps = (V37.rank && V37.rank.players) || {};
+  const rows = [];
+  for (const k in ps){
+    const p = ps[k]; if (!p) continue;
+    const agg = v37Aggregate(p, period || "all", now || Date.now());
+    if (!agg.games) continue;
+    rows.push(agg);
+  }
+  rows.sort((a, b) => v37SortCmp(a, b, sort || V37.rankSort));
+  return rows;
+}
+function v37RecordRank(winner, loser){
+  if (!options.ranking || !players || !players.length) return 0;
+  const soloRoom = mode === "room" && players.length === 1;
+  const dayKey = v37DateKey(new Date());
+  let n = 0;
+  for (const pl of players){
+    if (!pl || !pl.human || !pl.game) continue;
+    const name = String(pl.name || "플레이어").trim() || "플레이어";
+    const g = pl.game;
+    let rec = V37.rank.players[name];
+    if (!rec){ rec = V37.rank.players[name] = { name, wins: 0, games: 0, bestScore: 0, maxCombo: 0, tetris: 0, lines: 0, days: {} }; }
+    if (!rec.days || typeof rec.days !== "object") rec.days = {};
+    const win = (pl === winner && !soloRoom) ? 1 : 0;
+    const score = Math.max(0, +g.score || 0);
+    const combo = Math.max(0, +g.maxCombo || 0);
+    const tet = Math.max(0, +g.tetrisCount || 0);
+    const lines = Math.max(0, +g.lines || 0);
+    rec.games = (+rec.games || 0) + 1; rec.wins = (+rec.wins || 0) + win;
+    rec.bestScore = Math.max(+rec.bestScore || 0, score);
+    rec.maxCombo = Math.max(+rec.maxCombo || 0, combo);
+    rec.tetris = (+rec.tetris || 0) + tet; rec.lines = (+rec.lines || 0) + lines;
+    let day = rec.days[dayKey];
+    if (!day){ day = rec.days[dayKey] = { wins: 0, games: 0, bestScore: 0, maxCombo: 0, tetris: 0, lines: 0 }; }
+    day.games = (+day.games || 0) + 1; day.wins = (+day.wins || 0) + win;
+    day.bestScore = Math.max(+day.bestScore || 0, score);
+    day.maxCombo = Math.max(+day.maxCombo || 0, combo);
+    day.tetris = (+day.tetris || 0) + tet; day.lines = (+day.lines || 0) + lines;
+    n++;
+  }
+  if (n){ V37.rank.updatedAt = Date.now(); v37SaveRank(); }
+  return n;
+}
+function v37EmptyTitle(period){
+  if (period === "week") return "이번 주 기록이 아직 없어요";
+  if (period === "month") return "이번 달 기록이 아직 없어요";
+  return "아직 기록이 없어요";
+}
+function v37EmptyDesc(period){
+  if (period === "week") return "한 판 끝나면 승리·최고 콤보·테트리스·최고 점수가 이번 주 칸에 쌓여요";
+  if (period === "month") return "한 판 끝나면 승리·최고 콤보·테트리스·최고 점수가 이번 달 칸에 쌓여요";
+  return "혼자 하기·둘이 하기·여럿이서·TV 방 대전을 한 판 끝내면 여기에 순위가 쌓여요";
+}
+function v37ClipRowHtml(c){
+  return '<div class="v37-clip-row" data-clip="' + c.id + '"><span class="who">' + v37Esc(c.label) + ' · <b>' + v37Esc(c.ownerName) + '</b></span>' +
+    '<span class="at">' + v37Clock(c.at) + '</span>' +
+    '<button type="button" class="v37-replay-btn" data-v37replay="' + c.id + '">▶ 다시 보기</button></div>';
+}
+function v37RankingHtml(period, sort){
+  const rows = v37RankRows(period, sort);
+  const tabs = [["all", "전체"], ["week", "이번 주"], ["month", "이번 달"]];
+  const sorts = [["wins", "승리순"], ["score", "점수순"], ["combo", "콤보순"], ["tetris", "테트리스순"]];
+  const achN = v37AchCount();
+  let h = '<div class="v37-rank-board" id="v37RankBoard">';
+  h += '<div class="v37-rank-head"><div class="v37-rank-title">🏆 가족 랭킹보드 <small>주간 · 월간</small></div><div class="v37-rank-tools">';
+  h += '<div class="v37-rank-tabs" role="tablist" aria-label="랭킹 기간">';
+  tabs.forEach(([k, label]) => {
+    h += '<button type="button" role="tab" class="v37-rank-tab' + (period === k ? " on" : "") + '" data-v37period="' + k + '" aria-selected="' + (period === k ? "true" : "false") + '">' + label + '</button>';
+  });
+  h += '</div><button type="button" class="v37-ach-open-btn" id="v37AchOpenBtn">🏅 업적 도감 <b data-v37-ach-count>' + achN + '/' + V37_ACH_TOTAL + '</b></button></div></div>';
+
+  if (!options.ranking){
+    h += '<div class="v37-rank-empty"><div class="ico">🔕</div><b>랭킹 저장이 꺼져 있어요</b><span>설정 → 게임 옵션에서 ‘랭킹·최고 점수 저장’을 켜면 한 판 끝날 때마다 여기에 쌓여요.</span></div>';
+  } else {
+    h += '<div class="v37-rank-sort"><span>정렬</span>';
+    sorts.forEach(([k, label]) => {
+      h += '<button type="button" class="v37-sort-chip' + (sort === k ? " on" : "") + '" data-v37sort="' + k + '" aria-pressed="' + (sort === k ? "true" : "false") + '">' + label + '</button>';
+    });
+    h += '</div>';
+    if (!rows.length){
+      h += '<div class="v37-rank-empty" id="v37RankEmpty"><div class="ico">🏆</div><b>' + v37EmptyTitle(period) + '</b><span>' + v37EmptyDesc(period) + '</span></div>';
+    } else {
+      h += '<div class="v37-rank-table" id="v37RankTable">';
+      h += '<div class="v37-rank-row head"><div class="rk">순위</div><div class="nm">이름</div><div class="c">승리</div><div class="c">최고콤보</div><div class="c">테트리스</div><div class="c">최고점수</div></div>';
+      rows.slice(0, 12).forEach((r, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+        h += '<div class="v37-rank-row' + (i === 0 ? " top1" : "") + '" data-rank-name="' + v37Esc(r.name) + '">' +
+          '<div class="rk">' + medal + '</div><div class="nm">' + v37Esc(r.name) + '</div>' +
+          '<div class="c st">' + r.wins + '<small>승</small></div>' +
+          '<div class="c st">' + r.maxCombo + '<small>콤보</small></div>' +
+          '<div class="c st">' + r.tetris + '<small>회</small></div>' +
+          '<div class="c st">' + r.bestScore.toLocaleString() + '<small>점</small></div></div>';
+      });
+      h += '</div>';
+    }
+  }
+  // 26) 이번 접속 명장면 리플레이 목록
+  h += '<p class="v37-rank-sub">🎬 이번 접속 명장면 (최근 10초 리플레이)</p>';
+  const clips = V37.replay.clips.slice().reverse();
+  if (!clips.length){
+    h += '<div class="v37-clip-empty" id="v37RankClipEmpty">아직 명장면이 없어요 — 4줄 테트리스 · 역전승 · 게임오버 순간이 자동으로 담겨요</div>';
+  } else {
+    h += '<div class="v37-cliplist" id="v37RankClipList">' + clips.map(v37ClipRowHtml).join("") + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function v37RenderRanking(){
+  const body = $("guideBody"), title = $("guideTitle");
+  if (!body) return false;
+  if (title) title.textContent = "🏆 가족 주간·월간 랭킹";
+  body.innerHTML = v37RankingHtml(V37.rankView, V37.rankSort);
+  return true;
+}
+function v37HandleGuideClick(ev){
+  const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+  if (!t) return false;
+  if (t.hasAttribute("data-v37period")){
+    V37.rankView = t.getAttribute("data-v37period") || "week";
+    v37RenderRanking(); v37Click(); return true;
+  }
+  if (t.hasAttribute("data-v37sort")){
+    V37.rankSort = t.getAttribute("data-v37sort") || "wins";
+    v37RenderRanking(); v37Click(); return true;
+  }
+  if (t.hasAttribute("data-v37replay")){
+    v37OpenReplay(+t.getAttribute("data-v37replay")); return true;
+  }
+  if (t.id === "v37AchOpenBtn"){ v37OpenAchModal(); return true; }
+  return false;
+}
+
+/* ============================================================================
+   27) 업적 배지 도감 (12종) — 저장 · 상단 토스트 · 결과 표시
+   ============================================================================ */
+function v37LoadAch(){
+  try {
+    const raw = localStorage.getItem(V37_LS.ach);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (!o || typeof o !== "object") return;
+    if (o.unlocked && typeof o.unlocked === "object"){
+      for (const id in o.unlocked){ if (V37_ACH_BY_ID[id]) V37.ach.unlocked[id] = +o.unlocked[id] || Date.now(); }
+    }
+    if (o.streak && typeof o.streak === "object") V37.ach.streak = { name: String(o.streak.name || ""), count: Math.max(0, +o.streak.count || 0) };
+  } catch (e) {}
+}
+function v37SaveAch(){
+  try {
+    localStorage.setItem(V37_LS.ach, JSON.stringify({ v: 1, unlocked: V37.ach.unlocked, streak: V37.ach.streak }));
+    return true;
+  } catch (e) { return false; }
+}
+function v37AchCount(){
+  let n = 0;
+  for (const id in V37.ach.unlocked){ if (V37_ACH_BY_ID[id]) n++; }
+  return n;
+}
+function v37Unlock(id){
+  const a = V37_ACH_BY_ID[id];
+  if (!a) return false;
+  if (V37.ach.unlocked[id]) return false;
+  V37.ach.unlocked[id] = Date.now();
+  if (V37.round.achIds.indexOf(id) < 0) V37.round.achIds.push(id);
+  v37SaveAch();
+  V37.ach.toastQueue.push(id);
+  v37PumpAchToast();
+  v37RefreshAchUi();
+  return true;
+}
+function v37PumpAchToast(){
+  if (V37.ach.toastShowing || !V37.ach.toastQueue.length) return;
+  const id = V37.ach.toastQueue.shift();
+  const a = V37_ACH_BY_ID[id]; if (!a) return;
+  V37.ach.toastShowing = true;
+  const el = $("v37AchToast");
+  if (el){
+    el.innerHTML = '<span class="v37-ach-toast-ico" aria-hidden="true">' + a.ico + '</span><span>업적 달성! <b>' + v37Esc(a.name) + '</b><small>' + v37Esc(a.desc) + '</small></span>';
+    el.dataset.ach = id;
+    el.classList.add("show");
+  }
+  V37.ach.toastShown++;
+  V37.ach.lastToast = { id, at: Date.now(), text: "업적 달성!" + " " + a.ico + " " + a.name, name: a.name };
+  clearTimeout(V37.ach._toastT);
+  V37.ach._toastT = setTimeout(() => {
+    const e2 = $("v37AchToast"); if (e2) e2.classList.remove("show");
+    V37.ach.toastShowing = false;
+    clearTimeout(V37.ach._toastT2);
+    V37.ach._toastT2 = setTimeout(() => { try { v37PumpAchToast(); } catch (e) {} }, 360);
+  }, 2400);
+}
+function v37AchItemHtml(a){
+  const ts = V37.ach.unlocked[a.id];
+  const on = !!ts;
+  return '<div class="v37-ach-item ' + (on ? "on" : "locked") + '" data-ach="' + a.id + '" data-on="' + (on ? "1" : "0") + '">' +
+    '<div class="top"><span class="ico" aria-hidden="true">' + a.ico + '</span><span class="tag">' + (on ? "달성!" : "미달성") + '</span></div>' +
+    '<div class="nm">' + v37Esc(a.name) + '</div><div class="ds">' + v37Esc(a.desc) + '</div>' +
+    (on ? '<div class="when">' + v37DateStr(ts) + ' 달성</div>' : '') +
+    '</div>';
+}
+function v37RenderAchModal(){
+  const grid = $("v37AchGrid"); if (!grid) return false;
+  grid.innerHTML = V37_ACH.map(v37AchItemHtml).join("");
+  const n = v37AchCount();
+  const c = $("v37AchModalCount"); if (c) c.textContent = "달성 " + n + "/" + V37_ACH_TOTAL;
+  const bar = $("v37AchModalBar"); if (bar) bar.style.width = ((n / V37_ACH_TOTAL) * 100).toFixed(1) + "%";
+  return true;
+}
+function v37OpenAchModal(){
+  const m = $("v37AchModal"); if (!m) return false;
+  v37RenderAchModal();
+  m.classList.add("show");
+  V37.ui.achOpen = true;
+  v37Click();
+  return true;
+}
+function v37CloseAchModal(){
+  const m = $("v37AchModal"); if (m) m.classList.remove("show");
+  V37.ui.achOpen = false;
+  return true;
+}
+function v37RefreshAchUi(){
+  const n = v37AchCount();
+  const pct = ((n / V37_ACH_TOTAL) * 100).toFixed(1) + "%";
+  document.querySelectorAll("[data-v37-ach-count]").forEach(e => { e.textContent = n + "/" + V37_ACH_TOTAL; });
+  const sb = $("v37SetAchBar"); if (sb) sb.style.width = pct;
+  const sc = $("v37SetAchCount"); if (sc) sc.textContent = "달성 " + n + "/" + V37_ACH_TOTAL;
+  if (V37.ui.achOpen) v37RenderAchModal();
+  if (V3.screen === "guide" && $("v37RankBoard")) { try { v37RenderRanking(); } catch (e) {} }
+}
+
+/* ============================================================================
+   26) 명장면 10초 리플레이 — 링버퍼(최근 10초) · 자동 보관 · 다시 보기 모달
+   ============================================================================ */
+const V37_PIECE_COLORS = { I: "#22d3ee", J: "#3b82f6", L: "#f97316", O: "#facc15", S: "#22c55e", T: "#a855f7", Z: "#ef4444", G: "#94a3b8" };
+
+function v37ResetRecorder(){
+  V37.replay.rec = { t0: Date.now(), frames: [] };
+  V37.replay.roundClips = [];
+  V37.round = { trailed: {}, achIds: [], tetrisClipAt: {}, koClipAt: {}, easySeen: false, teamSeen: false };
+  V37.resultClipId = 0;
+}
+function v37SnapshotFrame(){
+  if (!players || !players.length) return null;
+  try {
+    const ps = players.map(pl => {
+      const g = pl.game;
+      return {
+        n: String(pl.name || ""), h: pl.human ? 1 : 0,
+        b: g.board.map(row => row.map(c => c == null ? "." : c).join("")).join("/"),
+        p: g.current ? [g.current.type, g.current.x, g.current.y, g.current.rot] : null,
+        s: +g.score || 0, l: +g.lines || 0, c: +g.combo || 0, a: g.alive ? 1 : 0,
+      };
+    });
+    return { t: Date.now(), ps };
+  } catch (e) { return null; }
+}
+function v37TrackTrailing(f){
+  if (!f || !f.ps || f.ps.length < 2) return;
+  for (let i = 0; i < f.ps.length; i++){
+    const me = f.ps[i]; if (!me || !me.a) continue;
+    let otherMax = -1;
+    for (let j = 0; j < f.ps.length; j++){
+      if (j === i) continue;
+      const o = f.ps[j]; if (o && o.a && o.s > otherMax) otherMax = o.s;
+    }
+    if (otherMax >= 0 && me.s < otherMax) V37.round.trailed[i] = true;
+  }
+}
+function v37ReplaySample(){
+  try {
+    if (!players || !players.length) return false;
+    if (V3.screen !== "game" && V3.screen !== "controller") return false;
+    if (paused || counting || roundOver) return false;
+    const rec = V37.replay.rec; if (!rec) return false;
+    const f = v37SnapshotFrame(); if (!f) return false;
+    v37TrackTrailing(f);
+    rec.frames.push(f);
+    if (rec.frames.length > V37_REPLAY_MAX_FRAMES) rec.frames.splice(0, rec.frames.length - V37_REPLAY_MAX_FRAMES);
+    V37.replay.samples++;
+    return true;
+  } catch (e) { return false; }
+}
+function v37PushSnapshotNow(){
+  const rec = V37.replay.rec; if (!rec) return false;
+  const f = v37SnapshotFrame(); if (!f) return false;
+  v37TrackTrailing(f);
+  rec.frames.push(f);
+  if (rec.frames.length > V37_REPLAY_MAX_FRAMES) rec.frames.splice(0, rec.frames.length - V37_REPLAY_MAX_FRAMES);
+  return true;
+}
+function v37ClipBytes(frames){
+  try { return JSON.stringify(frames).length; } catch (e) { return frames.length * 200; }
+}
+function v37CaptureClip(kind, ownerIdx, opts){
+  opts = opts || {};
+  try {
+    const rec = V37.replay.rec; if (!rec) return null;
+    if (!players || !players[ownerIdx]) return null;
+    v37PushSnapshotNow();
+    if (!rec.frames.length) return null;
+    const frames = rec.frames.slice(-V37_REPLAY_MAX_FRAMES);
+    const owner = players[ownerIdx];
+    const labels = { tetris: "🧱 4줄 테트리스!", comeback: "⚡ 역전승!", gameover: "💀 게임오버" };
+    const clip = {
+      id: ++V37.replay.uid, kind, ownerIdx,
+      ownerName: String(owner.name || ""),
+      label: opts.label || labels[kind] || "🎬 명장면",
+      at: Date.now(), frames,
+      frameStep: V37_REPLAY_STEP_MS,
+      durationMs: Math.max(V37_REPLAY_STEP_MS, frames.length * V37_REPLAY_STEP_MS),
+      round: round,
+      bytes: v37ClipBytes(frames),
+    };
+    V37.replay.clips.push(clip);
+    while (V37.replay.clips.length > V37_REPLAY_MAX_CLIPS) V37.replay.clips.shift();
+    V37.replay.roundClips.push(clip);
+    while (V37.replay.roundClips.length > V37_REPLAY_MAX_ROUND_CLIPS) V37.replay.roundClips.shift();
+    V37.replay.bytes = V37.replay.clips.reduce((a, c) => a + (c.bytes || 0), 0);
+    V37.replay.totalCaptured++;
+    V37.replay.lastClip = { id: clip.id, kind, ownerName: clip.ownerName, at: clip.at, frames: frames.length, durationMs: clip.durationMs, bytes: clip.bytes };
+    v37RefreshSettingsUi();
+    if (V3.screen === "guide" && $("v37RankBoard")) { try { v37RenderRanking(); } catch (e) {} }
+    return clip;
+  } catch (e) { return null; }
+}
+function v37PickResultClip(){
+  const rc = V37.replay.roundClips || [];
+  if (!rc.length) return null;
+  for (const kind of ["comeback", "gameover", "tetris"]){
+    for (let i = rc.length - 1; i >= 0; i--) if (rc[i].kind === kind) return rc[i];
+  }
+  return rc[rc.length - 1];
+}
+function v37FindClip(id){
+  const list = V37.replay.clips || [];
+  for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+
+/* ---------- 재생 컨트롤러 ---------- */
+const V37_PLAY = { open: false, clip: null, playing: false, speed: 1, elapsed: 0, raf: 0, lastTs: 0, frameIdx: 0, playCount: 0, ended: 0, frames: 0 };
+function v37RoundRectPath(ctx, x, y, w, h, r){
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function v37ReplayRenderFrame(idx){
+  const clip = V37_PLAY.clip; const cv = $("v37ReplayCanvas");
+  if (!clip || !cv) return false;
+  const frames = clip.frames || []; if (!frames.length) return false;
+  const f = frames[Math.max(0, Math.min(frames.length - 1, idx | 0))]; if (!f) return false;
+  const ctx = cv.getContext("2d"); if (!ctx) return false;
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#081226"; ctx.fillRect(0, 0, W, H);
+  const pad = 10;
+  const cell = Math.min((W - pad * 2) / COLS, (H - pad * 2) / ROWS);
+  const bw = cell * COLS, bh = cell * ROWS;
+  const ox = (W - bw) / 2, oy = (H - bh) / 2;
+  ctx.strokeStyle = "rgba(148,163,184,.22)"; ctx.lineWidth = 1;
+  for (let x = 0; x <= COLS; x++){ ctx.beginPath(); ctx.moveTo(ox + x * cell, oy); ctx.lineTo(ox + x * cell, oy + bh); ctx.stroke(); }
+  for (let y = 0; y <= ROWS; y++){ ctx.beginPath(); ctx.moveTo(ox, oy + y * cell); ctx.lineTo(ox + bw, oy + y * cell); ctx.stroke(); }
+  const ps = (f.ps && f.ps[clip.ownerIdx]) || (f.ps && f.ps[0]);
+  if (!ps) return false;
+  const rows = String(ps.b || "").split("/");
+  const drawCellRect = (x, y, col, alpha) => {
+    const px = ox + x * cell + cell * 0.05, py = oy + y * cell + cell * 0.05, sz = cell * 0.9;
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = col; v37RoundRectPath(ctx, px, py, sz, sz, cell * 0.16); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.28)"; v37RoundRectPath(ctx, px + sz * 0.12, py + sz * 0.1, sz * 0.76, sz * 0.28, cell * 0.1); ctx.fill();
+    ctx.globalAlpha = 1;
+  };
+  for (let y = 0; y < ROWS; y++){
+    const row = rows[y] || "";
+    for (let x = 0; x < COLS; x++){
+      const ch = row[x];
+      if (!ch || ch === ".") continue;
+      drawCellRect(x, y, V37_PIECE_COLORS[ch] || "#94a3b8", 1);
+    }
+  }
+  if (ps.p && ps.a){
+    const type = ps.p[0], pxx = +ps.p[1], pyy = +ps.p[2], rot = +ps.p[3];
+    let cells = [];
+    try { cells = shapeCells(type, rot) || []; } catch (e) { cells = []; }
+    for (let i = 0; i < cells.length; i++){
+      const x = pxx + cells[i].x, y = pyy + cells[i].y;
+      if (y < 0 || y >= ROWS || x < 0 || x >= COLS) continue;
+      drawCellRect(x, y, V37_PIECE_COLORS[type] || "#94a3b8", 1);
+    }
+  }
+  if (!ps.a){
+    ctx.fillStyle = "rgba(8,18,38,.62)"; ctx.fillRect(ox, oy, bw, bh);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 " + Math.round(cell * 1.7) + "px system-ui, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("K.O.", W / 2, H / 2);
+  }
+  ctx.fillStyle = "rgba(2,8,22,.82)"; ctx.fillRect(ox, oy + bh - cell * 1.15, bw, cell * 1.15);
+  ctx.fillStyle = "#fde047"; ctx.font = "900 " + Math.max(8, Math.round(cell * 0.72)) + "px system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText("점수 " + (+ps.s || 0).toLocaleString() + " · " + (+ps.l || 0) + "줄", ox + cell * 0.3, oy + bh - cell * 0.56);
+  return true;
+}
+function v37ReplaySetPlayUi(){
+  const b = $("v37ReplayPlay"); if (!b) return;
+  const clip = V37_PLAY.clip;
+  const dur = clip ? (clip.durationMs || clip.frames.length * (clip.frameStep || V37_REPLAY_STEP_MS)) : 0;
+  const atEnd = !V37_PLAY.playing && clip && V37_PLAY.elapsed >= dur;
+  b.textContent = V37_PLAY.playing ? "⏸ 일시정지" : (atEnd ? "↻ 다시 재생" : "▶ 재생");
+  b.setAttribute("aria-pressed", V37_PLAY.playing ? "true" : "false");
+}
+function v37ReplaySetSpeedUi(){
+  document.querySelectorAll("#v37ReplayModal [data-v37speed]").forEach(b => {
+    const on = (+b.getAttribute("data-v37speed")) === V37_PLAY.speed;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function v37ReplayUpdate(){
+  const clip = V37_PLAY.clip; if (!clip) return false;
+  const step = clip.frameStep || V37_REPLAY_STEP_MS;
+  const dur = clip.durationMs || (clip.frames.length * step);
+  if (V37_PLAY.elapsed >= dur){ V37_PLAY.elapsed = dur; if (V37_PLAY.playing){ V37_PLAY.ended++; } V37_PLAY.playing = false; v37ReplaySetPlayUi(); }
+  const idx = Math.min(clip.frames.length - 1, Math.max(0, Math.floor(V37_PLAY.elapsed / step)));
+  V37_PLAY.frameIdx = idx;
+  v37ReplayRenderFrame(idx);
+  const fill = $("v37ReplayFill"); if (fill) fill.style.width = Math.min(100, (V37_PLAY.elapsed / dur) * 100).toFixed(1) + "%";
+  const tm = $("v37ReplayTime"); if (tm) tm.textContent = (V37_PLAY.elapsed / 1000).toFixed(1) + " / " + (dur / 1000).toFixed(1) + "초";
+  V37_PLAY.frames++;
+  return true;
+}
+function v37ReplayAdvance(dtMs){
+  if (!V37_PLAY.open || !V37_PLAY.clip || !V37_PLAY.playing) return false;
+  V37_PLAY.elapsed += Math.max(0, +dtMs || 0) * V37_PLAY.speed;
+  return v37ReplayUpdate();
+}
+function v37ReplayLoop(ts){
+  V37_PLAY.raf = 0;
+  if (!V37_PLAY.open) return;
+  const dt = V37_PLAY.lastTs ? Math.min(120, ts - V37_PLAY.lastTs) : 0;
+  V37_PLAY.lastTs = ts;
+  try { v37ReplayAdvance(dt); } catch (e) {}
+  if (V37_PLAY.open && V37_PLAY.playing) V37_PLAY.raf = requestAnimationFrame(v37ReplayLoop);
+}
+function v37ReplayStartLoop(){
+  if (V37_PLAY.raf || !V37_PLAY.open) return;
+  V37_PLAY.raf = requestAnimationFrame(v37ReplayLoop);
+}
+function v37OpenReplay(clipOrId){
+  const clip = typeof clipOrId === "number" ? v37FindClip(clipOrId) : clipOrId;
+  const modal = $("v37ReplayModal");
+  if (!modal || !clip) return false;
+  V37_PLAY.clip = clip; V37_PLAY.open = true; V37_PLAY.speed = 1; V37_PLAY.elapsed = 0;
+  V37_PLAY.frameIdx = 0; V37_PLAY.playing = true; V37_PLAY.ended = 0; V37_PLAY.playCount++;
+  V37_PLAY.lastTs = 0;
+  V37.ui.replayOpen = true;
+  const t = $("v37ReplayTitle"), s = $("v37ReplaySub");
+  if (t) t.textContent = "🎬 명장면 10초 리플레이";
+  if (s) s.textContent = clip.label + " · " + clip.ownerName + " · " + clip.frames.length + "컷 · " + (clip.durationMs / 1000).toFixed(1) + "초";
+  v37ReplaySetSpeedUi();
+  v37ReplaySetPlayUi();
+  modal.classList.add("show");
+  v37ReplayUpdate();
+  v37ReplayStartLoop();
+  v37Click();
+  return true;
+}
+function v37CloseReplay(){
+  const modal = $("v37ReplayModal"); if (modal) modal.classList.remove("show");
+  V37_PLAY.open = false; V37_PLAY.playing = false; V37_PLAY.clip = null;
+  V37.ui.replayOpen = false;
+  if (V37_PLAY.raf){ cancelAnimationFrame(V37_PLAY.raf); V37_PLAY.raf = 0; }
+  return true;
+}
+function v37ReplayTogglePlay(){
+  const clip = V37_PLAY.clip; if (!clip) return false;
+  if (V37_PLAY.playing){ V37_PLAY.playing = false; v37ReplaySetPlayUi(); return true; }
+  const dur = clip.durationMs || (clip.frames.length * (clip.frameStep || V37_REPLAY_STEP_MS));
+  if (V37_PLAY.elapsed >= dur){ V37_PLAY.elapsed = 0; V37_PLAY.frameIdx = 0; V37_PLAY.ended = 0; v37ReplayRenderFrame(0); }
+  V37_PLAY.playing = true; V37_PLAY.lastTs = 0;
+  v37ReplaySetPlayUi();
+  v37ReplayStartLoop();
+  return true;
+}
+function v37ReplaySetSpeed(sp){
+  V37_PLAY.speed = (+sp === 2) ? 2 : 1;
+  v37ReplaySetSpeedUi();
+  return V37_PLAY.speed;
+}
+
+/* ---------- 명장면 목록 모달(설정에서 열기) ---------- */
+function v37RenderClipListModal(){
+  const list = $("v37ClipList"); if (!list) return false;
+  const clips = V37.replay.clips.slice().reverse();
+  if (!clips.length){
+    list.innerHTML = '<div class="v37-clip-empty">아직 명장면이 없어요 — 4줄 테트리스 · 역전승 · 게임오버 순간이 최근 10초로 자동 보관돼요</div>';
+  } else {
+    list.innerHTML = clips.map(v37ClipRowHtml).join("");
+  }
+  return true;
+}
+function v37OpenClipListModal(){
+  const m = $("v37ClipListModal"); if (!m) return false;
+  v37RenderClipListModal();
+  m.classList.add("show");
+  V37.ui.clipListOpen = true;
+  v37Click();
+  return true;
+}
+function v37CloseClipListModal(){
+  const m = $("v37ClipListModal"); if (m) m.classList.remove("show");
+  V37.ui.clipListOpen = false;
+  return true;
+}
+
+/* ============================================================================
+   30) TV 2·3인 초고속 모드 — TV + 사람 2명 이상 + 토글 ON 일 때만 활성
+   ============================================================================ */
+function v37LoadTurbo(){ try { return localStorage.getItem(V37_LS.turbo) !== "0"; } catch (e) { return true; } }
+function v37TurboActive(){
+  if (!V37.turbo.on) return false;
+  if (typeof v3IsTv !== "function" || !v3IsTv()) return false;
+  if (typeof V3 === "undefined" || V3.screen !== "game") return false;
+  if (typeof players === "undefined" || !players || players.length < 2) return false;
+  let humans = 0;
+  for (let i = 0; i < players.length; i++){ if (players[i] && players[i].human) humans++; }
+  return humans >= 2; // '나 vs 컴퓨터' 1인 혼자 모드는 대상 아님 (TV 2·3인 대전)
+}
+function v37TurboClearFx(){
+  if (typeof players !== "undefined" && players){
+    players.forEach(pl => {
+      if (!pl || !pl.view) return;
+      const v = pl.view;
+      if (v.particles) v.particles.length = 0;
+      if (v.fx) v.fx.length = 0;
+      if (v.fireworks) v.fireworks.length = 0;
+      if (v.animalFx) v.animalFx.length = 0;
+      if (v.trails) v.trails.length = 0;
+      v.lockCells = []; v.lockAt = 0; v.danceUntil = 0;
+      if (pl.els && pl.els.shell) pl.els.shell.classList.remove("v36-hit-shake");
+    });
+  }
+  try { const c = $("confetti"); if (c) c.style.display = "none"; } catch (e) {}
+  try { const fw = $("v36Fireworks"); if (fw) fw.style.display = "none"; } catch (e) {}
+}
+function v37UpdateTurboBadge(){
+  const gb = $("v37TurboBadge");
+  if (gb) gb.classList.toggle("hidden", !V37.turbo.active);
+  const lb = $("v37TurboLobbyBadge");
+  if (lb){
+    const show = !!(V37.turbo.on && (typeof v3IsTv === "function" ? v3IsTv() : false) && V3.screen === "home");
+    lb.classList.toggle("hidden", !show);
+  }
+  if (V37.turbo.active && gb && v3IsTv()){ /* 배지 텍스트 고정 */ }
+}
+function v37UpdateTurbo(){
+  let want = false;
+  try { want = v37TurboActive(); } catch (e) { want = false; }
+  const has = document.body.classList.contains("v37-turbo");
+  if (want !== V37.turbo.active || want !== has){
+    V37.turbo.active = want;
+    document.body.classList.toggle("v37-turbo", want);
+    V37.turbo.appliedAt = Date.now();
+    if (want) V37.turbo.since = Date.now();
+    V37.turbo.log.push({ at: Date.now(), on: want, screen: V3.screen, players: players ? players.length : 0, round: typeof round !== "undefined" ? round : 0 });
+    if (V37.turbo.log.length > 30) V37.turbo.log.shift();
+    if (want){ v37TurboClearFx(); }
+    else { try { if (typeof applyPerfMode === "function") applyPerfMode(); } catch (e) {} }
+  }
+  v37UpdateTurboBadge();
+  return V37.turbo.active;
+}
+function v37SetTurbo(on, silent){
+  V37.turbo.on = !!on;
+  V37.turbo.toggles++;
+  try { localStorage.setItem(V37_LS.turbo, V37.turbo.on ? "1" : "0"); } catch (e) {}
+  const b = $("v37TurboToggle");
+  if (b){ b.setAttribute("aria-pressed", String(V37.turbo.on)); b.textContent = V37.turbo.on ? "켜짐 ⚡" : "꺼짐"; }
+  v37UpdateTurbo();
+  v37RefreshSettingsUi();
+  if (!silent) v37Click();
+  return V37.turbo.on;
+}
+
+/* ---------- 30) 초고속 모드에서 장식/효과 원천 차단 (뒤에 선언된 래퍼가 이김) ---------- */
+const _v37_isPerfMode = isPerfMode;
+isPerfMode = function(){
+  try { if (V37.turbo.active && v37TurboActive()) return true; } catch (e) {}
+  return _v37_isPerfMode.apply(this, arguments);
+};
+const _v37_drawBoard = drawBoard;
+drawBoard = function(view, now){
+  if (V37.turbo.active){
+    try {
+      if (view){
+        if (view.particles && view.particles.length) view.particles.length = 0;
+        if (view.fx && view.fx.length) view.fx.length = 0;
+        if (view.fireworks && view.fireworks.length) view.fireworks.length = 0;
+        if (view.animalFx && view.animalFx.length) view.animalFx.length = 0;
+        if (view.trails && view.trails.length) view.trails.length = 0;
+        if (view.lockCells && view.lockCells.length) view.lockCells = [];
+        view.lockAt = 0; view.danceUntil = 0;
+      }
+    } catch (e) {}
+  }
+  return _v37_drawBoard.apply(this, arguments);
+};
+const _v37_spawnClearFx = spawnClearFx;
+spawnClearFx = function(view, lines, tspin){
+  if (V37.turbo.active){
+    try {
+      if (view){
+        view.danceUntil = 0;
+        if (view.fx) view.fx.length = 0;
+        if (view.particles) view.particles.length = 0;
+        if (view.fireworks) view.fireworks.length = 0;
+      }
+    } catch (e) {}
+    return;
+  }
+  return _v37_spawnClearFx.apply(this, arguments);
+};
+const _v37_spawnHardDropFx = spawnHardDropFx;
+spawnHardDropFx = function(view){
+  if (V37.turbo.active){
+    try { if (view && view.trails) view.trails.length = 0; } catch (e) {}
+    return;
+  }
+  return _v37_spawnHardDropFx.apply(this, arguments);
+};
+const _v37_v36HitShake = v36HitShake;
+v36HitShake = function(view){
+  if (V37.turbo.active){
+    try { if (view && view.trails) view.trails.length = 0; } catch (e) {}
+    return;
+  }
+  return _v37_v36HitShake.apply(this, arguments);
+};
+const _v37_confettiBurst = confettiBurst;
+confettiBurst = function(){
+  if (V37.turbo.active){ try { const c = $("confetti"); if (c) c.style.display = "none"; } catch (e) {} return; }
+  return _v37_confettiBurst.apply(this, arguments);
+};
+const _v37_bgFireworks = bgFireworks;
+bgFireworks = function(){
+  if (V37.turbo.active){ try { const c = $("confetti"); if (c) c.style.display = "none"; } catch (e) {} return; }
+  return _v37_bgFireworks.apply(this, arguments);
+};
+const _v37_v36FireworksShow = v36FireworksShow;
+v36FireworksShow = function(){
+  if (V37.turbo.active) return;
+  return _v37_v36FireworksShow.apply(this, arguments);
+};
+
+/* ============================================================================
+   28) TV 1대 + 블루투스/USB 게임패드 (표준 Gamepad API)
+   ============================================================================ */
+function v37GpSupported(){
+  try { return typeof navigator !== "undefined" && typeof navigator.getGamepads === "function"; } catch (e) { return false; }
+}
+function v37GpGetPads(){
+  try {
+    if (!v37GpSupported()) return [];
+    const l = navigator.getGamepads();
+    return l ? Array.prototype.slice.call(l) : [];
+  } catch (e) { V37.gp.errors++; return []; }
+}
+function v37GpRead(pad){
+  if (!pad) return null;
+  const b = pad.buttons || [];
+  const ax = pad.axes || [];
+  const pressed = (i) => {
+    const v = b[i];
+    if (!v) return false;
+    if (typeof v === "object") return !!(v.pressed || (+v.value || 0) > 0.5);
+    return +v > 0.5;
+  };
+  const axX = +ax[0] || 0, axY = +ax[1] || 0;
+  return {
+    left: pressed(14) || axX < -0.55,
+    right: pressed(15) || axX > 0.55,
+    down: pressed(13) || axY > 0.55,
+    hard: pressed(0) || pressed(12),
+    rotate: pressed(1) || pressed(2),
+    hold: pressed(3) || pressed(4),
+    start: pressed(9),
+  };
+}
+function v37GpAssign(gp){
+  if (!gp) return false;
+  const idx = (typeof gp.index === "number") ? gp.index : 0;
+  if (V37.gp.slots.indexOf(idx) >= 0) return false;
+  const slot = V37.gp.slots.indexOf(null);
+  if (slot < 0){ V37.gp.overflow++; v37RefreshGpUi(); return false; }
+  V37.gp.slots[slot] = idx;
+  V37.gp.pads[idx] = { id: String(gp.id || "게임패드"), index: idx, mapping: String(gp.mapping || ""), connectedAt: Date.now(), slot };
+  V37.gp.prev[slot] = {}; V37.gp.repeat[slot] = null;
+  V37.gp.events++; V37.gp.connectedTotal++;
+  V37.gp.lastEvent = "connected:" + slot + ":" + idx;
+  v37GpStartPoll();
+  v37RefreshGpUi();
+  return true;
+}
+function v37GpOnConnect(ev){
+  try {
+    let gp = ev && ev.gamepad ? ev.gamepad : null;
+    if (!gp){
+      const list = v37GpGetPads();
+      for (let i = 0; i < list.length; i++){
+        if (list[i] && V37.gp.slots.indexOf(list[i].index) < 0){ gp = list[i]; break; }
+      }
+    }
+    if (!gp) return false;
+    return v37GpAssign(gp);
+  } catch (e) { V37.gp.errors++; return false; }
+}
+function v37GpOnDisconnect(ev){
+  try {
+    const gp = ev && ev.gamepad ? ev.gamepad : null;
+    let idx = gp && typeof gp.index === "number" ? gp.index : null;
+    let slot = idx != null ? V37.gp.slots.indexOf(idx) : -1;
+    if (slot < 0){
+      for (let i = 0; i < 4; i++){ if (V37.gp.slots[i] != null){ idx = V37.gp.slots[i]; slot = i; break; } }
+    }
+    if (slot < 0 || idx == null) return false;
+    V37.gp.slots[slot] = null;
+    delete V37.gp.pads[idx];
+    V37.gp.prev[slot] = {}; V37.gp.repeat[slot] = null;
+    if (typeof players !== "undefined" && players && players[slot]) players[slot].soft = false;
+    V37.gp.events++; V37.gp.lastEvent = "disconnected:" + slot + ":" + idx;
+    if (!V37.gp.slots.some(s => s !== null)){
+      V37.gp.polling = false;
+      if (V37.gp.raf){ try { cancelAnimationFrame(V37.gp.raf); } catch (e) {} V37.gp.raf = 0; }
+    }
+    v37RefreshGpUi();
+    return true;
+  } catch (e) { V37.gp.errors++; return false; }
+}
+function v37GpScan(){
+  const list = v37GpGetPads();
+  let added = 0;
+  for (let i = 0; i < list.length; i++){
+    const gp = list[i];
+    if (!gp) continue;
+    if (V37.gp.slots.indexOf(gp.index) >= 0) continue;
+    if (V37.gpAssign(gp)) added++;
+  }
+  return added;
+}
+function v37GpLoop(ts){
+  V37.gp.raf = 0;
+  try { v37GpPoll(ts); } catch (e) { V37.gp.errors++; }
+  if (V37.gp.slots.some(s => s !== null)) V37.gp.raf = requestAnimationFrame(v37GpLoop);
+  else V37.gp.polling = false;
+}
+function v37GpStartPoll(){
+  if (V37.gp.raf) return;
+  V37.gp.polling = true;
+  V37.gp.raf = requestAnimationFrame(v37GpLoop);
+}
+function v37GpStart(){
+  V37.gp.starts++;
+  V37.gp.lastStartAt = Date.now();
+  try {
+    if (V3.screen === "game" || V3.screen === "controller"){
+      if (!players || !players.length) return false;
+      if (roundOver){
+        if (performance.now() < resultUnlockAt) return false;
+        const nr = $("nextRoundBtn");
+        if (nr){ nr.click(); return true; }
+        return false;
+      }
+      togglePause();
+      return true;
+    }
+    if (V3.screen === "home" && V3.homeView !== "settings"){
+      v3TvSoloDirect();
+      return true;
+    }
+  } catch (e) { V37.gp.errors++; }
+  return false;
+}
+function v37GpPoll(ts){
+  if (!V37.gp.slots.some(s => s !== null)) return { connected: 0, applied: 0 };
+  ts = +ts || performance.now();
+  const list = v37GpGetPads();
+  const inGame = V3.screen === "game" || V3.screen === "controller";
+  const playable = inGame && mode !== "room" && !paused && !counting && !roundOver && !!players && players.length > 0;
+  let applied = 0;
+  for (let slot = 0; slot < 4; slot++){
+    const padIdx = V37.gp.slots[slot];
+    if (padIdx === null) continue;
+    let pad = null;
+    for (let i = 0; i < list.length; i++){ if (list[i] && list[i].index === padIdx){ pad = list[i]; break; } }
+    if (!pad) continue;
+    const act = v37GpRead(pad);
+    if (!act) continue;
+    const prev = V37.gp.prev[slot] || {};
+    V37.gp.prev[slot] = act;
+    const pl = players && players[slot];
+    // 시작 버튼은 게임 밖(홈·결과 화면)에서도 동작
+    if (act.start && !prev.start){
+      if (v37GpStart()) applied++;
+    }
+    const canAct = playable && pl && pl.human && pl.game && pl.game.alive;
+    if (!canAct){
+      if (pl && pl.soft && !act.down) pl.soft = false;
+      V37.gp.repeat[slot] = null;
+      continue;
+    }
+    const g = pl.game;
+    // 좌우 이동: 처음 누름 1칸 + 길게 누르면 230ms 뒤부터 85ms 간격
+    const dir = (act.left && !act.right) ? -1 : (act.right && !act.left) ? 1 : 0;
+    const prevDir = (prev.left && !prev.right) ? -1 : (prev.right && !prev.left) ? 1 : 0;
+    let rep = V37.gp.repeat[slot];
+    if (dir !== 0){
+      if (dir !== prevDir){
+        if (g.move(dir)){ applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: dir < 0 ? "left" : "right", at: Date.now() }; }
+        V37.gp.repeat[slot] = { dir, since: ts, nextAt: ts + 230 };
+      } else if (rep && rep.dir === dir && ts >= rep.nextAt){
+        if (g.move(dir)){ applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: dir < 0 ? "left" : "right", at: Date.now() }; }
+        rep.nextAt = ts + 85;
+      }
+    } else {
+      V37.gp.repeat[slot] = null;
+    }
+    // 아래 꾹 (소프트 드롭)
+    if (act.down){
+      if (!prev.down){ try { if (!pl.soft) g.softDropStep(); } catch (e) {} applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: "down", at: Date.now() }; }
+      if (!pl.soft) pl.soft = true;
+    } else if (pl.soft){
+      pl.soft = false;
+    }
+    // 쾅! · 회전 · 홀드 (누른 순간 1번)
+    if (act.hard && !prev.hard){ try { doHardDrop(pl); } catch (e) {} applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: "hard", at: Date.now() }; }
+    if (act.rotate && !prev.rotate){ let ok = false; try { ok = g.rotate(1); } catch (e) {} if (ok){ applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: "rotate", at: Date.now() }; } }
+    if (act.hold && !prev.hold){ if (options.hold){ try { g.holdPiece(); } catch (e) {} applied++; V37.gp.actions++; V37.gp.lastAction = { slot, act: "hold", at: Date.now() }; } }
+  }
+  if (applied){ V37.gp.applied += applied; try { sound.ensure(); } catch (e) {} }
+  return { connected: V37.gp.slots.filter(s => s !== null).length, applied };
+}
+function v37RefreshGpUi(){
+  const st = $("v37GpStatus"), list = $("v37GpList");
+  const n = V37.gp.slots.filter(s => s !== null).length;
+  if (st){
+    const names = [];
+    V37.gp.slots.forEach((s, i) => { if (s !== null) names.push((i + 1) + "P"); });
+    st.textContent = n ? ("🎮 게임패드 " + n + "대 연결됨 — " + names.join(" · ")) : "연결된 게임패드 없음";
+    st.classList.toggle("on", n > 0);
+    st.setAttribute("data-count", String(n));
+  }
+  if (list){
+    let h = "";
+    for (let i = 0; i < 4; i++){
+      const idx = V37.gp.slots[i];
+      const pad = idx !== null ? V37.gp.pads[idx] : null;
+      h += '<div class="v37-gp-slot' + (pad ? " on" : "") + '" data-slot="' + i + '"><b>' + (i + 1) + 'P</b><span>' +
+        (pad ? ('🎮 ' + v37Esc(String(pad.id).slice(0, 30))) : '— 비어 있음') + '</span></div>';
+    }
+    list.innerHTML = h;
+  }
+}
+function v37RefreshSettingsUi(){
+  const tb = $("v37TurboToggle");
+  if (tb){ tb.setAttribute("aria-pressed", String(V37.turbo.on)); tb.textContent = V37.turbo.on ? "켜짐 ⚡" : "꺼짐"; }
+  v37RefreshGpUi();
+  v37RefreshAchUi();
+  const rc = $("v37ReplayCount");
+  if (rc) rc.textContent = "이번 접속 명장면 " + V37.replay.clips.length + "개 (최대 " + V37_REPLAY_MAX_CLIPS + ")";
+  const rb = $("v37OpenReplayFromSettings");
+  if (rb){ rb.disabled = V37.replay.clips.length === 0; rb.textContent = V37.replay.clips.length ? "명장면 보기 ▶" : "아직 명장면 없음"; }
+  v37UpdateTurboBadge();
+}
+
+/* ============================================================================
+   게임 흐름 끼워 넣기 (뒤에 선언된 래퍼가 v3.6 래퍼 위에 한 겹 더 씌운다)
+   ============================================================================ */
+/* ---------- 25·27·26) 판 종료 ---------- */
+function v37CheckRoundAch(winner, loser, soloRoom, humanPls){
+  if (humanPls.length) v37Unlock("first_play");
+  for (const pl of humanPls){
+    const g = pl.game; if (!g) continue;
+    if ((+g.tetrisCount || 0) >= 1) v37Unlock("first_tetris");
+    if ((+g.maxCombo || 0) >= 5) v37Unlock("combo5");
+    if ((+g.score || 0) >= 3000) v37Unlock("score3000");
+  }
+  const winHuman = !!(winner && winner.human && !soloRoom);
+  if (winHuman) v37Unlock("first_win");
+  // 가족 연승(혼자 vs 컴퓨터 제외) — 서로 다른 사람이 있는 대전만
+  if (winner && winner.human && !soloRoom && mode !== "solo" && players.length >= 2){
+    if (V37.ach.streak.name === winner.name) V37.ach.streak.count = (+V37.ach.streak.count || 0) + 1;
+    else V37.ach.streak = { name: String(winner.name || ""), count: 1 };
+    v37SaveAch();
+    if (V37.ach.streak.count >= 3) v37Unlock("streak3");
+    if (V37.ach.streak.count >= 5) v37Unlock("streak5");
+  }
+  if (winHuman && players.length >= 2 && V37.round.trailed[winner.idx]) v37Unlock("comeback");
+  let teamOn = false;
+  try { teamOn = (mode === "room" && typeof v36TeamMode === "function" && v36TeamMode() !== "off") || (!!options.teamBattle && players.length >= 4); } catch (e) {}
+  if (teamOn && winHuman) v37Unlock("team_win");
+  let easySeen = false;
+  try { easySeen = mode === "room" && humanPls.some(pl => typeof v36IsEasyPl === "function" && v36IsEasyPl(pl)); } catch (e) {}
+  if (easySeen){ V37.round.easySeen = true; v37Unlock("easy_finish"); }
+}
+function v37ShowResultExtras(){
+  const achEl = $("v37ResultAch"), btn = $("v37ResultReplayBtn");
+  if (achEl){
+    const ids = (V37.round.achIds || []).filter(id => V37_ACH_BY_ID[id]);
+    if (ids.length){
+      achEl.innerHTML = "🏅 이번 판 업적: " + ids.map(id => { const a = V37_ACH_BY_ID[id]; return a.ico + " " + v37Esc(a.name); }).join(" · ");
+      achEl.dataset.ach = ids.join(",");
+    } else {
+      achEl.innerHTML = ""; delete achEl.dataset.ach;
+    }
+  }
+  const clip = v37PickResultClip();
+  V37.resultClipId = clip ? clip.id : 0;
+  if (btn){
+    btn.classList.toggle("hidden", !clip);
+    if (clip){ btn.textContent = "▶ 명장면 다시 보기"; btn.dataset.clip = String(clip.id); }
+    else delete btn.dataset.clip;
+  }
+}
+function v37HideResultExtras(){
+  const achEl = $("v37ResultAch"), btn = $("v37ResultReplayBtn");
+  if (achEl){ achEl.innerHTML = ""; delete achEl.dataset.ach; }
+  if (btn){ btn.classList.add("hidden"); delete btn.dataset.clip; }
+}
+function v37AfterEndRound(winner, loser){
+  if (!players || !players.length) return;
+  v37PushSnapshotNow();
+  const soloRoom = mode === "room" && players.length === 1;
+  const humanPls = players.filter(pl => pl && pl.human);
+  if (!humanPls.length) return;
+  try { v37RecordRank(winner, loser); } catch (e) {}
+  try { v37CheckRoundAch(winner, loser, soloRoom, humanPls); } catch (e) {}
+  try {
+    if (!soloRoom && winner && winner.human && players.length >= 2 && V37.round.trailed[winner.idx]){
+      v37CaptureClip("comeback", winner.idx);
+    }
+  } catch (e) {}
+  try { v37ShowResultExtras(); } catch (e) {}
+  try { v37RefreshSettingsUi(); } catch (e) {}
+  if (V3.screen === "guide" && $("v37RankBoard")) { try { v37RenderRanking(); } catch (e) {} }
+}
+const _v37_endRound = endRound;
+endRound = function(winner, loser){
+  const wasOver = roundOver;
+  const r = _v37_endRound.apply(this, arguments);
+  if (!wasOver){ try { v37AfterEndRound(winner, loser); } catch (e) {} }
+  return r;
+};
+
+/* ---------- 26·27) 게임 이벤트 ---------- */
+function v37AfterGameEvent(pl, opp, e){
+  if (!pl || !e) return;
+  if (e.kind === "clear"){
+    if (!pl.human) return;
+    if ((+e.lines || 0) >= 4){
+      v37Unlock("first_tetris");
+      const now = Date.now();
+      if (now - (V37.round.tetrisClipAt[pl.idx] || 0) >= 1200){
+        V37.round.tetrisClipAt[pl.idx] = now;
+        v37CaptureClip("tetris", pl.idx);
+      }
+    }
+    if (e.perfect) v37Unlock("first_allclear");
+    if ((+e.combo || 0) >= 5) v37Unlock("combo5");
+    if (pl.game && (+pl.game.score || 0) >= 3000) v37Unlock("score3000");
+  } else if (e.kind === "fever"){
+    if (pl.human) v37Unlock("first_fever");
+  } else if (e.kind === "ko"){
+    if (pl.human){
+      const now = Date.now();
+      if (now - (V37.round.koClipAt[pl.idx] || 0) >= 1200){
+        V37.round.koClipAt[pl.idx] = now;
+        v37CaptureClip("gameover", pl.idx);
+      }
+    }
+  }
+}
+const _v37_onGameEvent = onGameEvent;
+onGameEvent = function(pl, opp, e){
+  const r = _v37_onGameEvent.apply(this, arguments);
+  try { v37AfterGameEvent(pl, opp, e); } catch (err) {}
+  return r;
+};
+
+/* ---------- 라운드 시작/화면 전환 ---------- */
+function v37OnStartRound(){
+  try { v37ResetRecorder(); } catch (e) {}
+  try { v37HideResultExtras(); } catch (e) {}
+  try { v37CloseReplay(); } catch (e) {}
+}
+function v37AfterStartRound(){
+  try { v37UpdateTurbo(); } catch (e) {}
+  try { v37RefreshSettingsUi(); } catch (e) {}
+}
+const _v37_startRound = startRound;
+startRound = function(){
+  try { v37OnStartRound(); } catch (e) {}
+  const r = _v37_startRound.apply(this, arguments);
+  try { v37AfterStartRound(); } catch (e) {}
+  return r;
+};
+const _v37_showGuide = showGuide;
+showGuide = function(kind){
+  const r = _v37_showGuide.apply(this, arguments);
+  try { if (kind === "ranking") v37RenderRanking(); } catch (e) {}
+  return r;
+};
+const _v37_showScreen = showScreen;
+showScreen = function(name){
+  const r = _v37_showScreen.apply(this, arguments);
+  try {
+    if (name !== "game" && name !== "controller" && name !== "home" && name !== "guide"){ if (V37_PLAY.open) v37CloseReplay(); }
+    v37UpdateTurbo();
+    if (name === "home") v37RefreshSettingsUi();
+  } catch (e) {}
+  return r;
+};
+const _v37_roomLeaveAll = roomLeaveAll;
+roomLeaveAll = function(){
+  const r = _v37_roomLeaveAll.apply(this, arguments);
+  try { v37UpdateTurbo(); } catch (e) {}
+  return r;
+};
+
+/* ---------- 설정 패널 이벤트 · 모달 버튼 · 초기화 ---------- */
+function v37BindUi(){
+  const panel = $("v37SettingsPanel");
+  if (panel && !panel.dataset.v37Bound){
+    panel.dataset.v37Bound = "1";
+    panel.addEventListener("click", (ev) => {
+      const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!t || !panel.contains(t)) return;
+      if (t.id === "v37TurboToggle"){ v37SetTurbo(!V37.turbo.on); return; }
+      if (t.id === "v37OpenAchFromSettings"){ v37OpenAchModal(); return; }
+      if (t.id === "v37OpenReplayFromSettings"){ v37OpenClipListModal(); return; }
+    });
+  }
+  const body = $("guideBody");
+  if (body && !body.dataset.v37Bound){
+    body.dataset.v37Bound = "1";
+    body.addEventListener("click", (ev) => { try { v37HandleGuideClick(ev); } catch (e) {} });
+  }
+  const rb = $("v37ResultReplayBtn");
+  if (rb && !rb.dataset.v37Bound){
+    rb.dataset.v37Bound = "1";
+    rb.addEventListener("click", () => {
+      const id = +(rb.dataset.clip || 0);
+      if (id) v37OpenReplay(id);
+    });
+  }
+  const achModal = $("v37AchModal");
+  if (achModal && !achModal.dataset.v37Bound){
+    achModal.dataset.v37Bound = "1";
+    achModal.addEventListener("click", (ev) => { if (ev.target === achModal) v37CloseAchModal(); });
+  }
+  const achClose = $("v37AchClose"); if (achClose && !achClose.dataset.v37Bound){ achClose.dataset.v37Bound = "1"; achClose.addEventListener("click", v37CloseAchModal); }
+  const reModal = $("v37ReplayModal");
+  if (reModal && !reModal.dataset.v37Bound){
+    reModal.dataset.v37Bound = "1";
+    reModal.addEventListener("click", (ev) => {
+      const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!t){
+        if (ev.target === reModal) v37CloseReplay();
+        return;
+      }
+      if (t.id === "v37ReplayPlay"){ v37ReplayTogglePlay(); return; }
+      if (t.id === "v37ReplayClose"){ v37CloseReplay(); return; }
+      if (t.hasAttribute("data-v37speed")){ v37ReplaySetSpeed(t.getAttribute("data-v37speed")); return; }
+    });
+  }
+  const clModal = $("v37ClipListModal");
+  if (clModal && !clModal.dataset.v37Bound){
+    clModal.dataset.v37Bound = "1";
+    clModal.addEventListener("click", (ev) => {
+      const t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!t){
+        if (ev.target === clModal) v37CloseClipListModal();
+        return;
+      }
+      if (t.id === "v37ClipListClose"){ v37CloseClipListModal(); return; }
+      if (t.hasAttribute("data-v37replay")){ v37OpenReplay(+t.getAttribute("data-v37replay")); return; }
+    });
+  }
+}
+
+/* ---------- 리플레이 샘플러(250ms 간격, 최근 10초 링버퍼) ---------- */
+let V37_SAMPLE_TIMER = 0;
+function v37StartSampler(){
+  if (V37_SAMPLE_TIMER) return;
+  V37_SAMPLE_TIMER = setInterval(() => { try { v37ReplaySample(); } catch (e) {} }, V37_REPLAY_STEP_MS);
+}
+
+(function v37Init(){
+  window.__tetrisVersion = V37_VERSION;
+  V37.rank = v37LoadRank();
+  v37LoadAch();
+  V37.turbo.on = v37LoadTurbo();
+  V37.replay.rec = { t0: Date.now(), frames: [] };
+  window.addEventListener("gamepadconnected", (ev) => { try { v37GpOnConnect(ev); } catch (e) {} });
+  window.addEventListener("gamepaddisconnected", (ev) => { try { v37GpOnDisconnect(ev); } catch (e) {} });
+  window.addEventListener("resize", () => { try { v37UpdateTurbo(); } catch (e) {} });
+  try { v37BindUi(); } catch (e) {}
+  try { v37GpScan(); } catch (e) {}
+  try { v37RefreshSettingsUi(); } catch (e) {}
+  try { v37UpdateTurbo(); } catch (e) {}
+  try { v37StartSampler(); } catch (e) {}
+  // 디버그·검증용 공개 핸들 (앱 동작과 무관)
+  window.__v37Replay = {
+    sample: v37ReplaySample, push: v37PushSnapshotNow, capture: v37CaptureClip,
+    open: v37OpenReplay, close: v37CloseReplay, toggle: v37ReplayTogglePlay, setSpeed: v37ReplaySetSpeed,
+    advance: v37ReplayAdvance, update: v37ReplayUpdate, draw: v37ReplayRenderFrame,
+    clips: () => V37.replay.clips, state: V37.replay, pickResultClip: v37PickResultClip,
+    playState: () => ({ open: V37_PLAY.open, playing: V37_PLAY.playing, speed: V37_PLAY.speed, elapsed: Math.round(V37_PLAY.elapsed), frameIdx: V37_PLAY.frameIdx, ended: V37_PLAY.ended, playCount: V37_PLAY.playCount, clipId: V37_PLAY.clip ? V37_PLAY.clip.id : 0, clipKind: V37_PLAY.clip ? V37_PLAY.clip.kind : "" }),
+    constants: { windowMs: V37_REPLAY_WINDOW_MS, stepMs: V37_REPLAY_STEP_MS, maxFrames: V37_REPLAY_MAX_FRAMES, maxClips: V37_REPLAY_MAX_CLIPS },
+  };
+  window.__v37Ach = {
+    list: V37_ACH, unlock: v37Unlock, count: v37AchCount, open: v37OpenAchModal, close: v37CloseAchModal,
+    render: v37RenderAchModal,
+    state: () => ({ unlocked: Object.assign({}, V37.ach.unlocked), streak: Object.assign({}, V37.ach.streak), toastShown: V37.ach.toastShown, lastToast: V37.ach.lastToast ? Object.assign({}, V37.ach.lastToast) : null, queue: V37.ach.toastQueue.slice(), showing: V37.ach.toastShowing }),
+  };
+  window.__v37Rank = {
+    rows: v37RankRows, render: v37RenderRanking, record: v37RecordRank, reset: v37ResetRank,
+    store: () => V37.rank, save: v37SaveRank, constants: { periods: ["all", "week", "month"], sorts: ["wins", "score", "combo", "tetris"] },
+  };
+  window.__v37Gp = {
+    poll: v37GpPoll, scan: v37GpScan, connect: v37GpOnConnect, disconnect: v37GpOnDisconnect, read: v37GpRead,
+    state: () => ({ supported: v37GpSupported(), slots: V37.gp.slots.slice(), pads: Object.assign({}, V37.gp.pads), polling: V37.gp.polling, events: V37.gp.events, connectedTotal: V37.gp.connectedTotal, actions: V37.gp.actions, applied: V37.gp.applied, starts: V37.gp.starts, errors: V37.gp.errors, overflow: V37.gp.overflow, lastEvent: V37.gp.lastEvent, lastAction: V37.gp.lastAction ? Object.assign({}, V37.gp.lastAction) : null }),
+  };
+  window.__v37Turbo = {
+    active: v37TurboActive, update: v37UpdateTurbo, set: v37SetTurbo,
+    state: () => ({ on: V37.turbo.on, active: V37.turbo.active, since: V37.turbo.since, appliedAt: V37.turbo.appliedAt, bodyClass: document.body.classList.contains("v37-turbo"), toggles: V37.turbo.toggles, log: V37.turbo.log.slice(-6) }),
+  };
+  try {
+    const prevDbg4 = window.__tetrisRoomDebug;
+    window.__tetrisRoomDebug = () => Object.assign(prevDbg4 ? prevDbg4() : {}, {
+      v37: V37_VERSION,
+      rank: { period: V37.rankView, sort: V37.rankSort, players: Object.keys(V37.rank.players).length },
+      ach: { count: v37AchCount(), total: V37_ACH_TOTAL, streak: Object.assign({}, V37.ach.streak) },
+      replay: { clips: V37.replay.clips.length, roundClips: V37.replay.roundClips.length, frames: V37.replay.rec ? V37.replay.rec.frames.length : 0, bytes: V37.replay.bytes },
+      gp: { slots: V37.gp.slots.slice(), polling: V37.gp.polling, actions: V37.gp.actions },
+      turbo: { on: V37.turbo.on, active: V37.turbo.active },
+    });
+  } catch (e) {}
 })();
 
 </script>
